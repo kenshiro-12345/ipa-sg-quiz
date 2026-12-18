@@ -2,8 +2,11 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SG問題集" />
   <title>令和5〜8年度 情報セキュリティマネジメント試験 公開問題集（全60問）</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M32 12L14 20v12c0 11.5 7.7 21.8 18 24.5 10.3-2.7 18-13 18-24.5V20L32 12z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M24 33l5.5 5.5L41 27' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <script>
@@ -55,6 +58,17 @@
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, [role="button"] {
+      touch-action: manipulation;
+    }
+    .safe-bottom {
+      padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    }
+    .scroll-touch {
+      -webkit-overflow-scrolling: touch;
     }
     .blank-box {
       display: inline-flex;
@@ -104,96 +118,104 @@
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
-  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+  <div id="app" class="max-w-5xl mx-auto px-2.5 sm:px-6 pt-2.5 sm:pt-6 pb-24 lg:pb-8 space-y-3 sm:space-y-4">
     <!-- Header -->
-    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 no-print">
-      <div class="flex flex-wrap items-start justify-between gap-3">
-        <div class="space-y-1 min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-5 space-y-2.5 sm:space-y-3 no-print">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="hidden sm:flex flex-wrap items-center gap-2 mb-1">
             <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
               令和5〜8年度 公開問題
             </span>
             <span class="text-xs text-[var(--muted-foreground)]">全60問（科目A 48問・科目B 12問）</span>
           </div>
-          <h1 class="text-lg sm:text-xl font-bold tracking-tight">
-            情報セキュリティマネジメント試験 問題集
+          <h1 class="text-base sm:text-xl font-bold tracking-tight truncate">
+            <span class="sm:hidden">SG問題集 <span class="text-xs font-normal text-[var(--muted-foreground)]">R5〜8・60問</span></span>
+            <span class="hidden sm:inline">情報セキュリティマネジメント試験 問題集</span>
           </h1>
         </div>
-        <div class="flex items-center gap-2">
-          <button id="btn-toggle-nav" type="button"
-            class="sm:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-            問題一覧
-          </button>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button id="btn-theme" type="button" title="ライト／ダーク切替"
-            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">
+            class="inline-flex items-center justify-center gap-1.5 min-w-[36px] h-9 px-2 sm:px-2.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">
             <span id="theme-icon">🌙</span>
             <span class="hidden sm:inline" id="theme-label">ダーク</span>
           </button>
-          <button id="btn-reset" type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button id="btn-reset" type="button" title="記録リセット"
+            class="inline-flex items-center justify-center gap-1.5 min-w-[36px] h-9 px-2 sm:px-3 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">
+            <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
-            記録リセット
+            <span class="hidden sm:inline">記録リセット</span>
           </button>
         </div>
       </div>
 
       <!-- Mode Tabs & Stats -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[var(--card-border)]">
-        <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5" role="tablist">
-          <button data-view="study" role="tab" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
-            一問一答（即時解説）
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 pt-2 border-t border-[var(--card-border)]">
+        <div class="grid grid-cols-4 sm:flex items-center gap-1 sm:gap-1.5" role="tablist">
+          <button data-view="study" role="tab" class="tab-btn px-1.5 sm:px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-center transition-colors">
+            <span class="sm:hidden">一問一答</span>
+            <span class="hidden sm:inline">一問一答（即時解説）</span>
           </button>
-          <button data-view="exam" role="tab" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
-            模擬試験モード
+          <button data-view="exam" role="tab" class="tab-btn px-1.5 sm:px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-center transition-colors">
+            <span class="sm:hidden">模試</span>
+            <span class="hidden sm:inline">模擬試験モード</span>
           </button>
-          <button data-view="summary" role="tab" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
-            成績・分野分析
+          <button data-view="summary" role="tab" class="tab-btn px-1.5 sm:px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-center transition-colors">
+            <span class="sm:hidden">成績</span>
+            <span class="hidden sm:inline">成績・分野分析</span>
           </button>
-          <button data-view="all" role="tab" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
-            全問・解説一覧
+          <button data-view="all" role="tab" class="tab-btn px-1.5 sm:px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-center transition-colors">
+            <span class="sm:hidden">一覧</span>
+            <span class="hidden sm:inline">全問・解説一覧</span>
           </button>
         </div>
 
-        <div id="header-stats" class="flex flex-wrap items-center gap-3 text-xs tabular-nums text-[var(--muted-foreground)]"></div>
+        <div id="header-stats" class="flex flex-wrap items-center justify-between sm:justify-end gap-x-3 gap-y-1 text-xs tabular-nums text-[var(--muted-foreground)]"></div>
       </div>
     </header>
 
+    <!-- Mobile Backdrop for Bottom Sheet -->
+    <div id="nav-backdrop" class="hidden fixed inset-0 z-40 bg-black/50 lg:hidden no-print"></div>
+
     <!-- Main Layout -->
     <div id="main-layout" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      <!-- Sidebar Navigator -->
-      <aside id="nav-panel" class="hidden sm:block lg:col-span-4 xl:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 no-print">
+      <!-- Sidebar (Desktop) / Bottom Sheet Drawer (Mobile) -->
+      <aside id="nav-panel" class="hidden lg:block lg:col-span-4 xl:col-span-3 fixed inset-x-0 bottom-0 z-50 lg:static lg:z-auto max-h-[84vh] lg:max-h-none overflow-y-auto scroll-touch bg-[var(--card)] border-t lg:border border-[var(--border)] rounded-t-2xl lg:rounded-xl p-4 pb-8 lg:pb-4 space-y-3 shadow-2xl lg:shadow-none no-print">
+        <div class="w-10 h-1 rounded-full bg-[var(--border)] mx-auto mb-1 lg:hidden"></div>
         <div class="flex items-center justify-between">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">問題ナビゲーション</h2>
-          <span id="nav-count" class="text-xs font-mono text-[var(--muted-foreground)]">60問</span>
+          <div class="flex items-center gap-2">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">問題一覧・絞り込み</h2>
+            <span id="nav-count" class="text-xs font-mono text-[var(--muted-foreground)]">60問</span>
+          </div>
+          <button id="btn-close-nav" type="button"
+            class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--content)] border border-[var(--border)] text-sm font-bold">
+            ✕
+          </button>
         </div>
 
-        <!-- Year Filter (Study Mode) / Exam Scope Selector (Exam Mode) -->
+        <!-- Year Filter (Study Mode) -->
         <div id="year-filter-wrap" class="space-y-1.5">
           <div class="text-xs text-[var(--muted-foreground)] font-medium">年度</div>
-          <div class="flex flex-wrap gap-1" id="year-chips">
-            <button data-year="all" class="year-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">全年度</button>
-            <button data-year="R8" class="year-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">R8</button>
-            <button data-year="R7" class="year-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">R7</button>
-            <button data-year="R6" class="year-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">R6</button>
-            <button data-year="R5" class="year-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">R5</button>
+          <div class="flex flex-wrap gap-1.5" id="year-chips">
+            <button data-year="all" class="year-chip px-2.5 py-1.5 lg:py-1 rounded-md text-xs font-medium border transition-colors">全年度</button>
+            <button data-year="R8" class="year-chip px-2.5 py-1.5 lg:py-1 rounded-md text-xs font-medium border transition-colors">R8</button>
+            <button data-year="R7" class="year-chip px-2.5 py-1.5 lg:py-1 rounded-md text-xs font-medium border transition-colors">R7</button>
+            <button data-year="R6" class="year-chip px-2.5 py-1.5 lg:py-1 rounded-md text-xs font-medium border transition-colors">R6</button>
+            <button data-year="R5" class="year-chip px-2.5 py-1.5 lg:py-1 rounded-md text-xs font-medium border transition-colors">R5</button>
           </div>
         </div>
 
         <!-- Category / Status Filter Chips -->
         <div id="status-filter-wrap" class="space-y-1.5">
           <div class="text-xs text-[var(--muted-foreground)] font-medium">絞り込み</div>
-          <div class="flex flex-wrap gap-1" id="filter-chips">
-            <button data-filter="all" class="filter-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">全問</button>
-            <button data-filter="A" class="filter-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">科目A</button>
-            <button data-filter="B" class="filter-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">科目B</button>
-            <button data-filter="unanswered" class="filter-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">未解答</button>
-            <button data-filter="wrong" class="filter-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">不正解</button>
-            <button data-filter="flagged" class="filter-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">要復習</button>
+          <div class="flex flex-wrap gap-1.5" id="filter-chips">
+            <button data-filter="all" class="filter-chip px-2.5 py-1.5 lg:py-1 rounded-md text-xs font-medium border transition-colors">全問</button>
+            <button data-filter="A" class="filter-chip px-2.5 py-1.5 lg:py-1 rounded-md text-xs font-medium border transition-colors">科目A</button>
+            <button data-filter="B" class="filter-chip px-2.5 py-1.5 lg:py-1 rounded-md text-xs font-medium border transition-colors">科目B</button>
+            <button data-filter="unanswered" class="filter-chip px-2.5 py-1.5 lg:py-1 rounded-md text-xs font-medium border transition-colors">未解答</button>
+            <button data-filter="wrong" class="filter-chip px-2.5 py-1.5 lg:py-1 rounded-md text-xs font-medium border transition-colors">不正解</button>
+            <button data-filter="flagged" class="filter-chip px-2.5 py-1.5 lg:py-1 rounded-md text-xs font-medium border transition-colors">要復習</button>
           </div>
         </div>
 
@@ -201,7 +223,7 @@
         <div id="shuffle-wrap" class="flex items-center justify-between pt-1">
           <span class="text-xs text-[var(--muted-foreground)]">出題順</span>
           <button id="btn-shuffle" type="button"
-            class="px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--content)] hover:opacity-90 transition-colors">
+            class="px-3 py-1.5 lg:py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--content)] hover:opacity-90 transition-colors">
             順番どおり
           </button>
         </div>
@@ -211,7 +233,7 @@
           <div class="space-y-1">
             <label for="exam-scope-select" class="text-xs font-medium text-[var(--muted-foreground)]">模擬試験セット</label>
             <select id="exam-scope-select"
-              class="w-full px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+              class="w-full px-2.5 py-2 lg:py-1.5 rounded-lg text-base lg:text-xs border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
               <option value="all">全60問フル模試（本試験相当）</option>
               <option value="R8">令和8年度（15問）</option>
               <option value="R7">令和7年度（15問）</option>
@@ -224,17 +246,17 @@
             <span id="exam-timer" class="font-mono font-semibold text-[var(--foreground)]">00:00</span>
           </div>
           <button id="btn-submit-exam" type="button"
-            class="w-full py-2 px-3 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity">
+            class="w-full py-2.5 lg:py-2 px-3 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity">
             試験を終了して採点する
           </button>
           <button id="btn-restart-exam" type="button"
-            class="hidden w-full py-2 px-3 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition-opacity">
+            class="hidden w-full py-2.5 lg:py-2 px-3 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition-opacity">
             模擬試験をやり直す
           </button>
         </div>
 
         <!-- Question Grid (Grouped by Year) -->
-        <div id="question-grid" class="space-y-3 pt-2 border-t border-[var(--card-border)] max-h-[420px] overflow-y-auto pr-0.5"></div>
+        <div id="question-grid" class="space-y-3 pt-2 border-t border-[var(--card-border)] lg:max-h-[420px] lg:overflow-y-auto pr-0.5"></div>
 
         <!-- Legend -->
         <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap gap-x-3 gap-y-1 text-xs text-[var(--muted-foreground)]">
@@ -252,6 +274,29 @@
       出典：独立行政法人情報処理推進機構（IPA）「令和5年度〜令和8年度 情報セキュリティマネジメント試験 科目A・B 公開問題・解答例」
     </footer>
   </div>
+
+  <!-- Mobile Fixed Bottom Navigation Bar (Thumb-friendly for iPhone) -->
+  <nav id="mobile-bottom-bar" class="hidden lg:hidden fixed inset-x-0 bottom-0 z-30 bg-[var(--card)]/95 backdrop-blur border-t border-[var(--border)] px-2.5 pt-2 safe-bottom no-print">
+    <div class="max-w-lg mx-auto grid grid-cols-12 gap-1.5 items-center">
+      <button id="mb-prev" type="button"
+        class="col-span-3 h-11 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--content)] active:scale-95 disabled:opacity-35 disabled:cursor-not-allowed transition-transform">
+        ← 前へ
+      </button>
+      <button id="mb-list" type="button"
+        class="col-span-4 h-11 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--content)] active:scale-95 transition-transform flex flex-col items-center justify-center leading-tight">
+        <span>一覧・絞込</span>
+        <span id="mb-pos" class="text-[11px] font-mono text-[var(--muted-foreground)]">1/60</span>
+      </button>
+      <button id="mb-flag" type="button" title="要復習"
+        class="col-span-2 h-11 rounded-xl text-base font-bold border border-[var(--border)] bg-[var(--content)] active:scale-95 transition-transform flex items-center justify-center">
+        ☆
+      </button>
+      <button id="mb-next" type="button"
+        class="col-span-3 h-11 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] active:scale-95 transition-transform">
+        次へ →
+      </button>
+    </div>
+  </nav>
 
   <script>
     // =========================================================================
@@ -1903,10 +1948,28 @@
     // =========================================================================
     // レンダリング
     // =========================================================================
+    function openNavSheet() {
+      const panel = document.getElementById("nav-panel");
+      const backdrop = document.getElementById("nav-backdrop");
+      panel?.classList.remove("hidden");
+      backdrop?.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeNavSheet() {
+      const panel = document.getElementById("nav-panel");
+      const backdrop = document.getElementById("nav-backdrop");
+      if (window.innerWidth < 1024) {
+        panel?.classList.add("hidden");
+      }
+      backdrop?.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
     function renderHeader() {
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         const active = btn.dataset.view === state.view;
-        btn.className = `tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+        btn.className = `tab-btn px-1.5 sm:px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-center transition-colors ${
           active
             ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
             : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)]"
@@ -1948,15 +2011,20 @@
     function renderSidebar() {
       const navPanel = document.getElementById("nav-panel");
       const stage = document.getElementById("stage");
+      const bottomBar = document.getElementById("mobile-bottom-bar");
 
       if (state.view === "summary" || state.view === "all") {
         navPanel.classList.add("lg:hidden", "hidden");
-        navPanel.classList.remove("sm:block");
+        navPanel.classList.remove("lg:block");
+        document.getElementById("nav-backdrop")?.classList.add("hidden");
+        document.body.style.overflow = "";
+        bottomBar?.classList.add("hidden");
         stage.className = "lg:col-span-12 min-w-0 space-y-4";
         return;
       } else {
         navPanel.classList.remove("lg:hidden");
-        navPanel.classList.add("sm:block");
+        navPanel.classList.add("lg:block");
+        bottomBar?.classList.remove("hidden");
         stage.className = "lg:col-span-8 xl:col-span-9 min-w-0 space-y-4";
       }
 
@@ -2048,7 +2116,7 @@
 
                 return `
                   <button type="button" data-uid="${q.uid}"
-                    class="q-nav-btn relative h-8 rounded-md text-xs font-mono font-bold border transition-all ${statusClass} ${ringClass} ${dimClass}">
+                    class="q-nav-btn relative h-10 lg:h-8 rounded-lg lg:rounded-md text-xs font-mono font-bold border transition-all ${statusClass} ${ringClass} ${dimClass}">
                     ${q.num}
                     ${flagged ? `<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[var(--warning)] border border-[var(--card)]" title="要復習"></span>` : ""}
                   </button>
@@ -2063,10 +2131,8 @@
         btn.addEventListener("click", () => {
           state.currentUid = btn.dataset.uid;
           saveState();
+          closeNavSheet();
           render();
-          if (window.innerWidth < 640) {
-            document.getElementById("nav-panel").classList.add("hidden");
-          }
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
       });
@@ -2100,10 +2166,31 @@
 
       if (q.choiceType === "table") {
         const centerCls = q.tableCenter ? "text-center" : "text-left";
+        const isCompactCols = q.choices.every((c) => c.cols.every((col) => col.length <= 14));
         return `
-          <div class="space-y-1.5">
+          <div class="space-y-2">
             ${q.tableCaption ? `<div class="text-xs font-semibold text-[var(--muted-foreground)]">${q.tableCaption}</div>` : ""}
-            <div class="overflow-x-auto rounded-lg border border-[var(--border)]">
+            <!-- Mobile Card Layout (No horizontal scroll on iPhone) -->
+            <div class="sm:hidden space-y-2">
+              ${q.choices.map((c) => `
+                <button type="button" ${interactive ? `data-choice="${c.label}"` : "disabled"}
+                  class="choice-btn choice-row w-full text-left flex items-start gap-3 p-3 rounded-xl border active:scale-[0.99] ${rowStyle(c)} ${interactive ? "cursor-pointer" : "cursor-default"}">
+                  <span class="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-lg text-xs font-bold border mt-0.5 ${badgeClass(c)}">${c.label}</span>
+                  <div class="flex-1 min-w-0 ${isCompactCols ? "grid grid-cols-2 gap-x-3 gap-y-1.5" : "space-y-2"}">
+                    ${c.cols.map((col, idx) => `
+                      <div class="min-w-0">
+                        <div class="text-[11px] font-semibold text-[var(--muted-foreground)]">${q.tableHeaders[idx]}</div>
+                        <div class="text-[14px] leading-snug ${isCompactCols ? "font-semibold" : "leading-relaxed"}">${col}</div>
+                      </div>
+                    `).join("")}
+                  </div>
+                  ${statusTag(c)}
+                </button>
+              `).join("")}
+            </div>
+
+            <!-- Desktop Table Layout -->
+            <div class="hidden sm:block overflow-x-auto scroll-touch rounded-lg border border-[var(--border)]">
               <table class="w-full border-collapse text-xs sm:text-sm">
                 <thead>
                   <tr class="bg-[var(--content)] border-b border-[var(--border)]">
@@ -2145,15 +2232,15 @@
       }
 
       const gridCls = q.choiceType === "grid4" ? "grid grid-cols-2 sm:grid-cols-4 gap-2"
-        : q.choiceType === "grid2" ? "grid grid-cols-1 sm:grid-cols-2 gap-2" : "space-y-2";
+        : q.choiceType === "grid2" ? "grid grid-cols-1 sm:grid-cols-2 gap-2" : "space-y-2.5 sm:space-y-2";
 
       return `
         <div class="${gridCls}">
           ${q.choices.map((c) => `
             <button type="button" ${interactive ? `data-choice="${c.label}"` : "disabled"}
-              class="choice-btn choice-row w-full text-left flex items-start gap-3 p-3 rounded-lg border ${rowStyle(c)} ${interactive ? "cursor-pointer" : "cursor-default"}">
-              <span class="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-md text-xs font-bold border ${badgeClass(c)}">${c.label}</span>
-              <span class="text-sm leading-relaxed pt-0.5 ${c.mono ? "font-mono font-semibold" : ""}">${c.text}</span>
+              class="choice-btn choice-row w-full text-left flex items-start gap-3 min-h-[50px] p-3.5 sm:p-3 rounded-xl sm:rounded-lg border active:scale-[0.99] ${rowStyle(c)} ${interactive ? "cursor-pointer" : "cursor-default"}">
+              <span class="shrink-0 inline-flex items-center justify-center w-8 h-8 sm:w-7 sm:h-7 rounded-lg sm:rounded-md text-xs font-bold border ${badgeClass(c)}">${c.label}</span>
+              <span class="text-[15px] sm:text-sm leading-relaxed pt-0.5 ${c.mono ? "font-mono font-semibold" : ""}">${c.text}</span>
               ${statusTag(c)}
             </button>
           `).join("")}
@@ -2166,6 +2253,12 @@
       const filtered = getFilteredQuestions();
 
       if (filtered.length === 0) {
+        const mbPos = document.getElementById("mb-pos");
+        const mbPrev = document.getElementById("mb-prev");
+        const mbNext = document.getElementById("mb-next");
+        if (mbPos) mbPos.textContent = "0/0";
+        if (mbPrev) { mbPrev.disabled = true; mbPrev.onclick = null; }
+        if (mbNext) { mbNext.textContent = "解除"; mbNext.onclick = () => { state.filter = "all"; saveState(); render(); }; }
         stage.innerHTML = `
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center space-y-3">
             <p class="text-sm text-[var(--muted-foreground)]">現在の絞り込み条件に一致する問題がありません。</p>
@@ -2261,10 +2354,10 @@
           </div>
 
           <!-- Prompt -->
-          <div class="text-sm sm:text-base">${q.promptHtml}</div>
+          <div class="text-[15px] sm:text-base leading-[1.75]">${q.promptHtml}</div>
 
           <!-- Choices -->
-          <div class="space-y-2 pt-1">
+          <div class="space-y-2.5 pt-1">
             <div class="text-xs font-semibold text-[var(--muted-foreground)]">
               ${state.view === "exam" && !state.examSubmitted ? "解答を選択してください（何度でも変更できます）" : "解答群"}
             </div>
@@ -2273,7 +2366,7 @@
 
           <!-- Explanation -->
           ${revealed ? `
-            <div class="rounded-xl border p-4 space-y-2 ${
+            <div id="explanation-card" class="rounded-xl border p-4 space-y-2 ${
               selected === q.answer ? "border-[var(--success)] bg-[var(--content)]" : "border-[var(--error)] bg-[var(--content)]"
             }">
               <div class="flex flex-wrap items-center gap-2">
@@ -2285,14 +2378,14 @@
                 <span class="text-sm font-bold">正解：${q.answer}</span>
                 ${selected && selected !== q.answer ? `<span class="text-xs text-[var(--muted-foreground)]">（あなたの解答：${selected}）</span>` : ""}
               </div>
-              <div class="text-sm leading-relaxed pt-1 border-t border-[var(--card-border)]">
+              <div class="text-[14px] sm:text-sm leading-relaxed pt-1 border-t border-[var(--card-border)]">
                 ${q.explanationHtml}
               </div>
             </div>
           ` : ""}
 
-          <!-- Footer Nav -->
-          <div class="flex items-center justify-between gap-2 pt-3 border-t border-[var(--card-border)]">
+          <!-- Desktop Footer Nav (Mobile uses fixed bottom bar) -->
+          <div class="hidden lg:flex items-center justify-between gap-2 pt-3 border-t border-[var(--card-border)]">
             <button id="btn-prev" type="button" ${prevQ ? "" : "disabled"}
               class="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed">
               ← 前の問題
@@ -2322,6 +2415,7 @@
         const handler = () => {
           const val = el.dataset.choice;
           if (!val) return;
+          const wasStudyUnanswered = state.view === "study" && !state.studyAnswers[q.uid];
           if (state.view === "exam") {
             if (state.examSubmitted) return;
             state.examAnswers[q.uid] = val;
@@ -2330,6 +2424,17 @@
           }
           saveState();
           render();
+          if (wasStudyUnanswered) {
+            requestAnimationFrame(() => {
+              const exp = document.getElementById("explanation-card");
+              if (exp) {
+                const rect = exp.getBoundingClientRect();
+                if (rect.bottom > window.innerHeight - 76 || rect.top < 0) {
+                  exp.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                }
+              }
+            });
+          }
         };
         el.addEventListener("click", handler);
         el.addEventListener("keydown", (e) => {
@@ -2339,6 +2444,62 @@
           }
         });
       });
+
+      // Sync Mobile Fixed Bottom Bar
+      const mbPrev = document.getElementById("mb-prev");
+      const mbNext = document.getElementById("mb-next");
+      const mbPos = document.getElementById("mb-pos");
+      const mbFlag = document.getElementById("mb-flag");
+      if (mbPrev) {
+        mbPrev.disabled = !prevQ;
+        mbPrev.onclick = () => {
+          if (prevQ) {
+            state.currentUid = prevQ.uid;
+            saveState();
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        };
+      }
+      if (mbPos) mbPos.textContent = `${idx + 1}/${filtered.length}`;
+      if (mbFlag) {
+        mbFlag.textContent = flagged ? "★" : "☆";
+        mbFlag.className = `col-span-2 h-11 rounded-xl text-base font-bold border active:scale-95 transition-transform flex items-center justify-center ${
+          flagged
+            ? "bg-[var(--warning)] text-[var(--primary-foreground)] border-[var(--warning)]"
+            : "border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)]"
+        }`;
+        mbFlag.onclick = () => {
+          state.flags[q.uid] = !state.flags[q.uid];
+          saveState();
+          render();
+        };
+      }
+      if (mbNext) {
+        if (nextQ) {
+          mbNext.textContent = "次へ →";
+          mbNext.className = "col-span-3 h-11 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] active:scale-95 transition-transform";
+          mbNext.onclick = () => {
+            state.currentUid = nextQ.uid;
+            saveState();
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          };
+        } else if (state.view === "exam" && !state.examSubmitted) {
+          mbNext.textContent = "採点 ✓";
+          mbNext.className = "col-span-3 h-11 rounded-xl text-xs font-bold bg-[var(--success)] text-[var(--primary-foreground)] active:scale-95 transition-transform";
+          mbNext.onclick = submitExam;
+        } else {
+          mbNext.textContent = "成績 →";
+          mbNext.className = "col-span-3 h-11 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] active:scale-95 transition-transform";
+          mbNext.onclick = () => {
+            state.view = "summary";
+            saveState();
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          };
+        }
+      }
 
       document.getElementById("btn-flag")?.addEventListener("click", () => {
         state.flags[q.uid] = !state.flags[q.uid];
@@ -2661,6 +2822,7 @@
       }
       state.examSubmitted = true;
       saveState();
+      closeNavSheet();
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -2672,6 +2834,7 @@
       const examQs = getExamQuestions();
       state.currentUid = examQs[0]?.uid || "R8-1";
       saveState();
+      closeNavSheet();
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -2759,8 +2922,14 @@
       render();
     });
 
-    document.getElementById("btn-toggle-nav")?.addEventListener("click", () => {
-      document.getElementById("nav-panel").classList.toggle("hidden");
+    document.getElementById("mb-list")?.addEventListener("click", openNavSheet);
+    document.getElementById("btn-close-nav")?.addEventListener("click", closeNavSheet);
+    document.getElementById("nav-backdrop")?.addEventListener("click", closeNavSheet);
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 1024) {
+        document.getElementById("nav-backdrop")?.classList.add("hidden");
+        document.body.style.overflow = "";
+      }
     });
 
     document.getElementById("btn-submit-exam")?.addEventListener("click", submitExam);
