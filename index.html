@@ -1,0 +1,2809 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>令和5〜8年度 情報セキュリティマネジメント試験 公開問題集（全60問）</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M32 12L14 20v12c0 11.5 7.7 21.8 18 24.5 10.3-2.7 18-13 18-24.5V20L32 12z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M24 33l5.5 5.5L41 27' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem("sg_theme_v1");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (saved === "dark" || (!saved && prefersDark)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f1f5f9;
+      --content: #f8fafc;
+      --card: #ffffff;
+      --sidebar: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    html.dark {
+      --background: #0b1120;
+      --content: #1e293b;
+      --card: #111827;
+      --sidebar: #111827;
+      --border: #334155;
+      --card-border: #1e293b;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #1e293b;
+      --secondary-foreground: #f1f5f9;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    }
+    .blank-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.8rem;
+      padding: 0.05rem 0.45rem;
+      margin: 0 0.15rem;
+      border: 1.5px solid var(--foreground);
+      border-radius: 0.25rem;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85em;
+      line-height: 1.4;
+      background: var(--content);
+    }
+    .doc-box {
+      border: 1px solid var(--border);
+      background: var(--content);
+      border-radius: 0.5rem;
+      padding: 0.9rem 1rem;
+    }
+    .exam-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .exam-table th,
+    .exam-table td {
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.6rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .exam-table th {
+      background: var(--content);
+      font-weight: 600;
+    }
+    .choice-row {
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      article { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 no-print">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+              令和5〜8年度 公開問題
+            </span>
+            <span class="text-xs text-[var(--muted-foreground)]">全60問（科目A 48問・科目B 12問）</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">
+            情報セキュリティマネジメント試験 問題集
+          </h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-toggle-nav" type="button"
+            class="sm:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            問題一覧
+          </button>
+          <button id="btn-theme" type="button" title="ライト／ダーク切替"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">
+            <span id="theme-icon">🌙</span>
+            <span class="hidden sm:inline" id="theme-label">ダーク</span>
+          </button>
+          <button id="btn-reset" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            記録リセット
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode Tabs & Stats -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[var(--card-border)]">
+        <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5" role="tablist">
+          <button data-view="study" role="tab" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+            一問一答（即時解説）
+          </button>
+          <button data-view="exam" role="tab" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+            模擬試験モード
+          </button>
+          <button data-view="summary" role="tab" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+            成績・分野分析
+          </button>
+          <button data-view="all" role="tab" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+            全問・解説一覧
+          </button>
+        </div>
+
+        <div id="header-stats" class="flex flex-wrap items-center gap-3 text-xs tabular-nums text-[var(--muted-foreground)]"></div>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div id="main-layout" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- Sidebar Navigator -->
+      <aside id="nav-panel" class="hidden sm:block lg:col-span-4 xl:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 no-print">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">問題ナビゲーション</h2>
+          <span id="nav-count" class="text-xs font-mono text-[var(--muted-foreground)]">60問</span>
+        </div>
+
+        <!-- Year Filter (Study Mode) / Exam Scope Selector (Exam Mode) -->
+        <div id="year-filter-wrap" class="space-y-1.5">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">年度</div>
+          <div class="flex flex-wrap gap-1" id="year-chips">
+            <button data-year="all" class="year-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">全年度</button>
+            <button data-year="R8" class="year-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">R8</button>
+            <button data-year="R7" class="year-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">R7</button>
+            <button data-year="R6" class="year-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">R6</button>
+            <button data-year="R5" class="year-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">R5</button>
+          </div>
+        </div>
+
+        <!-- Category / Status Filter Chips -->
+        <div id="status-filter-wrap" class="space-y-1.5">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">絞り込み</div>
+          <div class="flex flex-wrap gap-1" id="filter-chips">
+            <button data-filter="all" class="filter-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">全問</button>
+            <button data-filter="A" class="filter-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">科目A</button>
+            <button data-filter="B" class="filter-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">科目B</button>
+            <button data-filter="unanswered" class="filter-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">未解答</button>
+            <button data-filter="wrong" class="filter-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">不正解</button>
+            <button data-filter="flagged" class="filter-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors">要復習</button>
+          </div>
+        </div>
+
+        <!-- Shuffle Toggle (Study mode only) -->
+        <div id="shuffle-wrap" class="flex items-center justify-between pt-1">
+          <span class="text-xs text-[var(--muted-foreground)]">出題順</span>
+          <button id="btn-shuffle" type="button"
+            class="px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--content)] hover:opacity-90 transition-colors">
+            順番どおり
+          </button>
+        </div>
+
+        <!-- Exam Mode Controls -->
+        <div id="exam-sidebar-controls" class="hidden pt-2 border-t border-[var(--card-border)] space-y-2.5">
+          <div class="space-y-1">
+            <label for="exam-scope-select" class="text-xs font-medium text-[var(--muted-foreground)]">模擬試験セット</label>
+            <select id="exam-scope-select"
+              class="w-full px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+              <option value="all">全60問フル模試（本試験相当）</option>
+              <option value="R8">令和8年度（15問）</option>
+              <option value="R7">令和7年度（15問）</option>
+              <option value="R6">令和6年度（15問）</option>
+              <option value="R5">令和5年度（15問）</option>
+            </select>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--muted-foreground)]">経過時間</span>
+            <span id="exam-timer" class="font-mono font-semibold text-[var(--foreground)]">00:00</span>
+          </div>
+          <button id="btn-submit-exam" type="button"
+            class="w-full py-2 px-3 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity">
+            試験を終了して採点する
+          </button>
+          <button id="btn-restart-exam" type="button"
+            class="hidden w-full py-2 px-3 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition-opacity">
+            模擬試験をやり直す
+          </button>
+        </div>
+
+        <!-- Question Grid (Grouped by Year) -->
+        <div id="question-grid" class="space-y-3 pt-2 border-t border-[var(--card-border)] max-h-[420px] overflow-y-auto pr-0.5"></div>
+
+        <!-- Legend -->
+        <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap gap-x-3 gap-y-1 text-xs text-[var(--muted-foreground)]">
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--success)] inline-block"></span>正解</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--error)] inline-block"></span>不正解</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--warning)] inline-block"></span>要復習</span>
+        </div>
+      </aside>
+
+      <!-- Main Stage -->
+      <main id="stage" class="lg:col-span-8 xl:col-span-9 min-w-0 space-y-4"></main>
+    </div>
+
+    <footer class="text-center text-xs text-[var(--muted-foreground)] py-3 border-t border-[var(--card-border)]">
+      出典：独立行政法人情報処理推進機構（IPA）「令和5年度〜令和8年度 情報セキュリティマネジメント試験 科目A・B 公開問題・解答例」
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 年度メタデータ
+    // =========================================================================
+    const YEARS = [
+      { code: "R8", label: "令和8年度", short: "R8" },
+      { code: "R7", label: "令和7年度", short: "R7" },
+      { code: "R6", label: "令和6年度", short: "R6" },
+      { code: "R5", label: "令和5年度", short: "R5" }
+    ];
+
+    // =========================================================================
+    // 全60問データ（令和8年度・令和7年度・令和6年度・令和5年度）
+    // =========================================================================
+    const QUESTIONS = [
+      // =======================================================================
+      // 令和8年度（15問）
+      // =======================================================================
+      {
+        uid: "R8-1", year: "R8", yearLabel: "令和8年度", num: 1, section: "A",
+        category: "セキュリティ・リスク管理", answer: "ウ",
+        promptHtml: `<p class="leading-relaxed">情報セキュリティのリスクマネジメントにおける残留リスクに関する記述のうち，適切なものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "経営者の意思決定に従って保有したリスクは，残留リスクに含まれない。" },
+          { label: "イ", text: "特定されていないリスクは，残留リスクに含まれない。" },
+          { label: "ウ", text: "リスク対応を行った後に残るリスクは，残留リスクである。" },
+          { label: "エ", text: "リスクを生じさせる活動を継続しないという決定によって回避したリスクは，残留リスクである。" }
+        ],
+        explanationHtml: `
+          <p class="mb-2"><strong>残留リスク（residual risk）</strong>とは、リスク対応（低減・回避・共有・保有）を実施した後に残るリスクを指します（JIS Q 31000 / JIS Q 27000）。</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ア（誤）</strong>：リスク保有という対応を選択して残ったリスクも、残留リスクに含まれます。</li>
+            <li><strong>イ（誤）</strong>：リスクアセスメントで特定されなかったリスクも、結果として残るため残留リスクに含まれ得ます。</li>
+            <li><strong>ウ（正）</strong>：残留リスクの定義どおりの正しい記述です。</li>
+            <li><strong>エ（誤）</strong>：活動を中止してリスクを回避した場合、そのリスク源がなくなるため残留リスクにはなりません。</li>
+          </ul>`
+      },
+      {
+        uid: "R8-2", year: "R8", yearLabel: "令和8年度", num: 2, section: "A",
+        category: "セキュリティ・組織体制", answer: "ア",
+        promptHtml: `<p class="leading-relaxed">組織的なインシデント対応体制の構築を支援する目的で JPCERT コーディネーションセンターが作成したものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "CSIRT マテリアル" },
+          { label: "イ", text: "ISMS ユーザーズガイド" },
+          { label: "ウ", text: "証拠保全ガイドライン" },
+          { label: "エ", text: "組織における内部不正防止ガイドライン" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ア（正）CSIRT マテリアル</strong>：JPCERT コーディネーションセンター（JPCERT/CC）が組織内 CSIRT の構築・運用を支援するために公開している資料群です。</li>
+            <li><strong>イ（誤）ISMS ユーザーズガイド</strong>：一般財団法人日本情報経済社会推進協会（JIPDEC）が作成しています。</li>
+            <li><strong>ウ（誤）証拠保全ガイドライン</strong>：特定非営利活動法人デジタル・フォレンジック研究会（IDF）が作成しています。</li>
+            <li><strong>エ（誤）組織における内部不正防止ガイドライン</strong>：独立行政法人情報処理推進機構（IPA）が作成しています。</li>
+          </ul>`
+      },
+      {
+        uid: "R8-3", year: "R8", yearLabel: "令和8年度", num: 3, section: "A",
+        category: "セキュリティ・ネットワーク", answer: "ア",
+        promptHtml: `<p class="leading-relaxed">DMZ はどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "インターネットと内部ネットワークとの間に設置されるネットワーク" },
+          { label: "イ", text: "外部から持ち込んだ PC がマルウェアなどに感染していないかどうかを社内ネットワークに接続する前にチェックするための，社内ネットワークとは隔離された専用のネットワーク" },
+          { label: "ウ", text: "通信内容を監視し，あらかじめ設定された不正な通信パターンと一致した場合に通信を遮断するネットワーク" },
+          { label: "エ", text: "不正通信を検知する際に利用するためにセキュリティベンダーから入手するシグネチャ情報" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ア（正）</strong>：<strong>DMZ（非武装地帯）</strong>は外部ネットワークと内部ネットワークの間に設けられる隔離領域で、公開 Web サーバなどを配置します。</li>
+            <li><strong>イ（誤）</strong>：検疫ネットワークの説明です。</li>
+            <li><strong>ウ（誤）</strong>：IPS（不正侵入防御システム）の機能説明に該当します。</li>
+            <li><strong>エ（誤）</strong>：シグネチャ（定義ファイル／パターンファイル）の説明です。</li>
+          </ul>`
+      },
+      {
+        uid: "R8-4", year: "R8", yearLabel: "令和8年度", num: 4, section: "A",
+        category: "セキュリティ・認証技術", answer: "エ",
+        promptHtml: `<p class="leading-relaxed">チャレンジレスポンス認証方式に該当するものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "固定パスワードを，TLS による暗号通信を使い，クライアントからサーバに送信して，サーバで検証する。" },
+          { label: "イ", text: "端末のシリアル番号を，クライアントで秘密鍵を使って暗号化し，サーバに送信して，サーバで検証する。" },
+          { label: "ウ", text: "トークンという機器が自動的に表示する，認証のたびに異なる数字列をパスワードとしてサーバに送信して，サーバで検証する。" },
+          { label: "エ", text: "利用者が入力したパスワードと，サーバから受け取ったランダムなデータとをクライアントで演算し，その結果をサーバに送信して，サーバで検証する。" }
+        ],
+        explanationHtml: `
+          <p class="mb-2"><strong>チャレンジレスポンス認証</strong>は、認証のたびにサーバがランダム値（チャレンジ）を送り、クライアントでパスワードと演算した結果（レスポンス）を返送する方式です。</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ア（誤）</strong>：TLS 上の固定パスワード認証。</li>
+            <li><strong>イ（誤）</strong>：秘密鍵を用いた端末認証（ランダムなチャレンジなし）。</li>
+            <li><strong>ウ（誤）</strong>：ハードウェアトークンによるワンタイムパスワード（OTP）。</li>
+            <li><strong>エ（正）</strong>：チャレンジレスポンス認証方式の説明です。</li>
+          </ul>`
+      },
+      {
+        uid: "R8-5", year: "R8", yearLabel: "令和8年度", num: 5, section: "A",
+        category: "セキュリティ・脆弱性診断", answer: "ウ",
+        promptHtml: `<p class="leading-relaxed">情報セキュリティでの<ruby>脆<rt>ぜい</rt></ruby>弱性の検出に用いられるホワイトボックステストに該当するものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "検査対象のソフトウェア製品に対して，外部仕様を基に，問題を引き起こしそうなデータを大量に送り込み，その応答や挙動を監視することによって脆弱性を検出する。" },
+          { label: "イ", text: "検査対象のネットワークに対して，ネットワークの構成図や機器名などの情報を得ずに，TCP/IP に係る既知の脆弱性を攻撃し，実際に侵入できるかどうかを確認することによって脆弱性を検出する。" },
+          { label: "ウ", text: "検査対象のプログラムの内部構造及び内部仕様を基に，脆弱性の可能性がある箇所の処理で使われる入力値を変化させて実行することによって脆弱性を検出する。" },
+          { label: "エ", text: "検査対象のプログラムの内部仕様を参照せずに，変数領域のあふれを見つけ出すツールを利用して，バッファオーバフローの脆弱性を検出する。" }
+        ],
+        explanationHtml: `
+          <p class="mb-2"><strong>ホワイトボックステスト</strong>は、ソースコードや設計書などの<strong>内部構造・内部仕様を参照して</strong>行うテストです。</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ア（誤）</strong>：ファジング（ブラックボックステスト）。</li>
+            <li><strong>イ（誤）</strong>：ブラックボックス型のペネトレーションテスト。</li>
+            <li><strong>ウ（正）</strong>：内部構造及び内部仕様を基にテストしているため該当します。</li>
+            <li><strong>エ（誤）</strong>：内部仕様を参照しないブラックボックステスト。</li>
+          </ul>`
+      },
+      {
+        uid: "R8-6", year: "R8", yearLabel: "令和8年度", num: 6, section: "A",
+        category: "セキュリティ・OS", answer: "ア",
+        promptHtml: `<p class="leading-relaxed">セキュア OS のアクセス制御と管理者権限管理を説明した適切な組みはどれか。</p>`,
+        choiceType: "table",
+        tableHeaders: ["アクセス制御", "管理者権限管理"],
+        choices: [
+          { label: "ア", cols: ["リソースやプログラムのアクセス権は，OS の管理者が定めたセキュリティポリシーの下で一元的に制御され，リソースやプログラムの所有者が変更できない。", "OS の管理の分野ごとに異なる管理用アカウントを作成し，各アカウントに必要最小限の管理者特権を与える。"] },
+          { label: "イ", cols: ["リソースやプログラムのアクセス権は，OS の管理者が定めたセキュリティポリシーの下で一元的に制御され，リソースやプログラムの所有者が変更できない。", "OS の管理用に特権アカウントを作成し，特権アカウントに全ての権限を与える。"] },
+          { label: "ウ", cols: ["リソースやプログラムのアクセス権は，リソースやプログラムの所有者が保持し，制御する。", "OS の管理の分野ごとに異なる管理用アカウントを作成し，各アカウントに必要最小限の管理者特権を与える。"] },
+          { label: "エ", cols: ["リソースやプログラムのアクセス権は，リソースやプログラムの所有者が保持し，制御する。", "OS の管理用に特権アカウントを作成し，特権アカウントに全ての権限を与える。"] }
+        ],
+        explanationHtml: `
+          <p class="mb-2"><strong>セキュア OS</strong>の主な特徴は、<strong>強制アクセス制御（MAC）</strong>と<strong>最小特権（管理者権限の細分化）</strong>です。</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>アクセス制御</strong>：OS 管理者が定めたセキュリティポリシーにより一元制御され、所有者でも変更できません。</li>
+            <li><strong>管理者権限管理</strong>：単一の万能アカウントに全権限を集中させず、分野ごとに必要最小限の特権を付与します。</li>
+          </ul>`
+      },
+      {
+        uid: "R8-7", year: "R8", yearLabel: "令和8年度", num: 7, section: "A",
+        category: "法務・コンプライアンス", answer: "エ",
+        promptHtml: `<p class="leading-relaxed">刑法の電子計算機損壊等業務妨害に該当する行為はどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "自社の Web サイトで海賊版のソフトウェアを故意に販売した。" },
+          { label: "イ", text: "存在しない商品をインターネットのオークションサイトに故意に出品し，落札者に現金を振り込ませてだまし取った。" },
+          { label: "ウ", text: "他人の著作物を著作者に許可なく，引用元の記載もせずに，営業目的の自社の Web サイトに故意に掲載した。" },
+          { label: "エ", text: "プロバイダのサーバに侵入し，サーバに保管されていたある企業が業務に使用している Web ページの内容を故意に消去したり，書き換えたりした。" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ア・ウ（誤）</strong>：著作権法違反に該当します。</li>
+            <li><strong>イ（誤）</strong>：詐欺罪（刑法第246条）に該当します。</li>
+            <li><strong>エ（正）</strong>：業務に使用する Web ページ（電磁的記録）を故意に消去・改ざんして業務を妨害しており、電子計算機損壊等業務妨害罪（刑法第234条の2）に該当します。</li>
+          </ul>`
+      },
+      {
+        uid: "R8-8", year: "R8", yearLabel: "令和8年度", num: 8, section: "A",
+        category: "マネジメント・システム監査", answer: "イ",
+        promptHtml: `<p class="leading-relaxed">システム監査におけるフォローアップの説明として，適切なものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "監査の品質管理体制を，システム監査人が事前に確かめておくこと" },
+          { label: "イ", text: "監査報告書の指摘事項に基づいて監査対象先が実施した改善措置を，システム監査人が確認すること" },
+          { label: "ウ", text: "システム監査の対象範囲に関する事項を，システム監査人が文書化すること" },
+          { label: "エ", text: "システム監査の目的に応じた適切な形式で作成した監査報告書を，監査の依頼者及び関係者に提出すること" }
+        ],
+        explanationHtml: `
+          <p class="mb-2">システム監査は「監査計画 → 監査の実施 → 監査報告 → <strong>フォローアップ</strong>」の順に進めます。</p>
+          <p>フォローアップは、監査報告書での指摘事項に対する改善措置の実施状況をシステム監査人が確認するプロセス（<strong>イ</strong>）です。</p>`
+      },
+      {
+        uid: "R8-9", year: "R8", yearLabel: "令和8年度", num: 9, section: "A",
+        category: "マネジメント・サービス管理", answer: "イ",
+        promptHtml: `<p class="leading-relaxed">サービスマネジメントにおける，サービスレベル目標の説明はどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "意図した結果を達成するために，知識及び技能を適用する能力" },
+          { label: "イ", text: "組織が約束する，具体的に測定可能なサービスの特性" },
+          { label: "ウ", text: "トップマネジメントによって正式に表明された組織の意図及び方向付け" },
+          { label: "エ", text: "明示されているか，通常，暗黙のうちに了解されているか，又は義務として要求されているニーズ又は期待" }
+        ],
+        explanationHtml: `
+          <p class="mb-2">JIS Q 20000-1 の用語定義です。</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ア</strong>：「力量」 / <strong>イ（正）</strong>：「サービスレベル目標（SLO）」 / <strong>ウ</strong>：「方針」 / <strong>エ</strong>：「要求事項」</li>
+          </ul>`
+      },
+      {
+        uid: "R8-10", year: "R8", yearLabel: "令和8年度", num: 10, section: "A",
+        category: "テクノロジ・ネットワーク", answer: "イ",
+        promptHtml: `
+          <p class="leading-relaxed mb-3">次の IP アドレスとサブネットマスクをもつ PC がある。この PC のネットワークアドレスとして，適切なものはどれか。</p>
+          <div class="doc-box font-mono text-sm space-y-1">
+            <div class="flex flex-wrap gap-2"><span class="text-[var(--muted-foreground)] w-36">IP アドレス：</span><span class="font-semibold">10.170.70.19</span></div>
+            <div class="flex flex-wrap gap-2"><span class="text-[var(--muted-foreground)] w-36">サブネットマスク：</span><span class="font-semibold">255.255.255.240</span></div>
+          </div>`,
+        choiceType: "grid2",
+        choices: [
+          { label: "ア", text: "10.170.70.0", mono: true },
+          { label: "イ", text: "10.170.70.16", mono: true },
+          { label: "ウ", text: "10.170.70.31", mono: true },
+          { label: "エ", text: "10.170.70.255", mono: true }
+        ],
+        explanationHtml: `
+          <p class="mb-2">IP アドレスとサブネットマスクのビットごとの論理積（AND）で求めます。第4オクテットを計算すると：</p>
+          <div class="doc-box font-mono text-xs sm:text-sm space-y-1">
+            <div>IP (19)　　：0001 0011</div>
+            <div>Mask (240) ：1111 0000</div>
+            <div class="border-t border-[var(--border)] pt-1 font-bold">AND 結果　 ：0001 0000 ＝ 16</div>
+          </div>
+          <p class="mt-2">よって <strong><code>10.170.70.16</code>（イ）</strong> です。</p>`
+      },
+      {
+        uid: "R8-11", year: "R8", yearLabel: "令和8年度", num: 11, section: "A",
+        category: "ストラテジ・データ活用", answer: "ア",
+        promptHtml: `
+          <p class="leading-relaxed mb-4">e コマース運営会社がビッグデータを用いて新たなニーズを発掘し，その後のビジネス戦略に生かそうとしている。ビッグデータの収集から活用までのフローを次の図のようにしたとき，データの分析で行うことはどれか。ここで，選択肢ア～エは，フロー図の a～d のいずれかに対応している。</p>
+          <div class="doc-box overflow-x-auto">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 min-w-0">
+              <div class="w-full sm:flex-1 border border-[var(--border)] rounded-lg bg-[var(--card)] p-3 text-center">
+                <div class="text-xs font-mono font-bold text-[var(--muted-foreground)] mb-1">a</div>
+                <div class="text-xs sm:text-sm font-semibold">ビッグデータの収集</div>
+              </div>
+              <div class="text-[var(--muted-foreground)] font-bold rotate-90 sm:rotate-0 select-none">→</div>
+              <div class="w-full sm:flex-1 border border-[var(--border)] rounded-lg bg-[var(--card)] p-3 text-center">
+                <div class="text-xs font-mono font-bold text-[var(--muted-foreground)] mb-1">b</div>
+                <div class="text-xs sm:text-sm font-semibold">必要なデータの整備</div>
+              </div>
+              <div class="text-[var(--muted-foreground)] font-bold rotate-90 sm:rotate-0 select-none">→</div>
+              <div class="w-full sm:flex-1 border-2 border-[var(--primary)] rounded-lg bg-[var(--card)] p-3 text-center">
+                <div class="text-xs font-mono font-bold text-[var(--primary)] mb-1">c</div>
+                <div class="text-xs sm:text-sm font-bold">データの分析</div>
+              </div>
+              <div class="text-[var(--muted-foreground)] font-bold rotate-90 sm:rotate-0 select-none">→</div>
+              <div class="w-full sm:flex-1 border border-[var(--border)] rounded-lg bg-[var(--card)] p-3 text-center">
+                <div class="text-xs font-mono font-bold text-[var(--muted-foreground)] mb-1">d</div>
+                <div class="text-xs sm:text-sm font-semibold">ビジネス戦略への活用</div>
+              </div>
+            </div>
+          </div>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "機械学習を用いて自然言語処理やクラスタリングを行い，新しい傾向を導き出す。" },
+          { label: "イ", text: "取扱い製品に関する SNS での評価などを自動プログラムで取得する。" },
+          { label: "ウ", text: "ノイズリダクション処理やデータクレンジング処理を行う。" },
+          { label: "エ", text: "発見した新しい傾向を見極めて，注力すべきビジネス戦略を立案する。" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>a（収集）→ イ</strong> / <strong>b（整備）→ ウ</strong> / <strong>c（分析）→ ア（正）</strong> / <strong>d（活用）→ エ</strong></li>
+          </ul>`
+      },
+      {
+        uid: "R8-12", year: "R8", yearLabel: "令和8年度", num: 12, section: "A",
+        category: "ストラテジ・意思決定", answer: "ウ",
+        promptHtml: `
+          <p class="leading-relaxed mb-3">良品である確率が 0.9，不良品である確率が 0.1 の外注部品について，受入検査を行いたい。受入検査には四つの案があり，それぞれの良品と不良品 1 個に掛かる諸費用は表のとおりである。期待費用が最も低い案はどれか。</p>
+          <div class="overflow-x-auto">
+            <div class="text-right text-xs text-[var(--muted-foreground)] mb-1">単位 円</div>
+            <table class="exam-table">
+              <thead><tr><th class="w-16 text-center">案</th><th class="text-right">良品に掛かる費用</th><th class="text-right">不良品に掛かる費用</th></tr></thead>
+              <tbody class="font-mono tabular-nums">
+                <tr><td class="text-center font-bold">A</td><td class="text-right">0</td><td class="text-right">1,500</td></tr>
+                <tr><td class="text-center font-bold">B</td><td class="text-right">40</td><td class="text-right">1,000</td></tr>
+                <tr><td class="text-center font-bold">C</td><td class="text-right">80</td><td class="text-right">500</td></tr>
+                <tr><td class="text-center font-bold">D</td><td class="text-right">120</td><td class="text-right">200</td></tr>
+              </tbody>
+            </table>
+          </div>`,
+        choiceType: "grid4",
+        choices: [
+          { label: "ア", text: "A" }, { label: "イ", text: "B" }, { label: "ウ", text: "C" }, { label: "エ", text: "D" }
+        ],
+        explanationHtml: `
+          <p class="mb-2">期待費用 ＝ 良品費用 × 0.9 ＋ 不良品費用 × 0.1</p>
+          <ul class="list-disc pl-5 space-y-1 font-mono text-xs sm:text-sm">
+            <li>案 A：0×0.9 ＋ 1,500×0.1 ＝ 150 円</li>
+            <li>案 B：40×0.9 ＋ 1,000×0.1 ＝ 136 円</li>
+            <li>案 C：80×0.9 ＋ 500×0.1 ＝ <strong>122 円（最小）</strong></li>
+            <li>案 D：120×0.9 ＋ 200×0.1 ＝ 128 円</li>
+          </ul>`
+      },
+      {
+        uid: "R8-13", year: "R8", yearLabel: "令和8年度", num: 13, section: "B",
+        category: "科目B・物理的セキュリティ", answer: "エ",
+        promptHtml: `
+          <div class="space-y-3 text-sm leading-relaxed">
+            <p>A 社は，従業員 300 名の専門商社であり，機密性の高い情報も取り扱っている。最近，A 社は，駅前の B ビルの 6 階に移転した。6 階には A 社だけが入居している。</p>
+            <p>B ビルの 2 階から最上階の 17 階には多数の企業が入居しており，通常時はエレベーターを使用して各階に移動することができる。B ビルのビル管理業務は B 社が行っている。B 社はビルの入退館と入居企業の執務エリアの入退室を管理するシステム（以下，C システムという）を導入している。各入居企業は，C システムが発行する IC カード（以下，B カードという）を従業員に貸与している。各入居企業の執務エリアの出入口のドアは，当該企業が従業員に貸与した B カードをドア横の IC カードリーダーにかざすことによって解錠できる。</p>
+            <p>B ビルのエントランスホールは 1 階にあり，エレベーターホールとの境界には，フラッパーゲートが設置されている。フラッパーゲートを通過するには，フラッパーゲートのリーダーに B カード又は入館用に一時的に発行された QR コードをかざす必要がある。フラッパーゲートを通過すれば，平日の昼間はエレベーターの行先階ボタンを押すことで各階に自由に移動ができる。夜間と休日は，行先階の入居企業が従業員に貸与した B カードをエレベーター内の IC カードリーダーにかざす必要がある。</p>
+            <p>フラッパーゲートのすぐ外には階段室に入るための階段口があり，階段口にある非常ドアは通常時，エントランスホールには出られるが，階段室には入れない仕組みになっている。ほかの階の階段口にある非常ドアは通常時，各フロアには出られないが，階段室には入れる仕組みになっている。ただし，どの階の非常ドアも清掃時などに一時的に出入り可能になることがある。また，非常時は自動的に出入り可能になる。フラッパーゲートの脇にはごみ箱が設置されている。</p>
+            <h3 class="font-bold pt-1">〔来訪者管理〕</h3>
+            <p>B ビルへの来訪者は，C システムで管理している。入居企業が C システムに，来訪者氏名，所属，来訪日，来訪者メールアドレスを登録すると，来訪日にだけ有効なゲスト入館用の QR コード付き入館証（以下，ゲスト入館証という）の画像ファイルが添付された電子メールが来訪者メールアドレスに送付される。来訪者は，来訪日当日に有効なゲスト入館証の QR コードを自身のスマートフォンの画面に表示するか又は印刷してフラッパーゲートのリーダーにかざすことによってフラッパーゲートを通過できる。当日に限り，同じ入館証で繰り返し入退館が可能なように C システムは設定されている。</p>
+            <h3 class="font-bold pt-1">〔B ビルの物理的セキュリティにおける課題と B 社への依頼〕</h3>
+            <p>ある日，突然，取引先の D 社の E 氏が予約なしに，A 社の情報セキュリティリーダーの F 部長を訪ねて 6 階の受付エリアにやって来た。驚いた F 部長は，E 氏が来たことをきっかけに B ビルの物理的セキュリティについて調査し，複数の課題があることを発見した。そして，F 部長はその課題と B 社への依頼を表 1 にまとめた。</p>
+            <div class="overflow-x-auto">
+              <div class="text-xs font-semibold text-center mb-1">表 1　B ビルの物理的セキュリティにおける課題と B 社への依頼（抜粋）</div>
+              <table class="exam-table">
+                <thead><tr><th class="w-12 text-center">項番</th><th>課題</th><th class="w-24 text-center">B 社への依頼</th></tr></thead>
+                <tbody>
+                  <tr><td class="text-center">1</td><td>フラッパーゲート脇に設置されたごみ箱から印刷された使用済のゲスト入館証を拾えば，1 階のフラッパーゲートを通過し入館できてしまう。</td><td class="text-center align-middle"><span class="blank-box">a1</span></td></tr>
+                  <tr><td class="text-center">2</td><td>6 階以外への来訪者が，ゲスト入館証で 1 階のフラッパーゲートを通過すれば，平日の昼間はエレベーターで 6 階に移動できてしまう。</td><td class="text-center align-middle"><span class="blank-box">a2</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="doc-box space-y-2">
+              <p class="font-semibold">設問　次の依頼のうち，表 1 中の <span class="blank-box">a1</span>，<span class="blank-box">a2</span> に入れるものの組合せはどれか。a に関する解答群のうち，最も適切なものを選べ。</p>
+              <ul class="space-y-1.5 pl-1">
+                <li><strong>(一)</strong> C システムの設定を変更し，ゲスト入館証の QR コードの誤り訂正レベルの設定を高くする。</li>
+                <li><strong>(二)</strong> C システムの設定を変更し，ゲスト入館証は 1 回限り入館可能にする。</li>
+                <li><strong>(三)</strong> エレベーターで行先階に移動するためには，平日の昼間も IC カードリーダーに B カードをかざすことを必要とする。そのため，各入居企業には，当該企業の従業員が 1 階のエレベーター前から当該企業まで来訪者をアテンドするよう要請する。</li>
+                <li><strong>(四)</strong> 警備員を 1 階のフラッパーゲート脇に配置し，不正に入館しようとしている者がいないかどうかを監視する。</li>
+              </ul>
+            </div>
+          </div>`,
+        choiceType: "table", tableCaption: "a に関する解答群", tableHeaders: ["a1", "a2"], tableCenter: true,
+        choices: [
+          { label: "ア", cols: ["(一)", "(二)"] }, { label: "イ", cols: ["(一)", "(三)"] },
+          { label: "ウ", cols: ["(二)", "(一)"] }, { label: "エ", cols: ["(二)", "(三)"] },
+          { label: "オ", cols: ["(二)", "(四)"] }, { label: "カ", cols: ["(三)", "(一)"] },
+          { label: "キ", cols: ["(三)", "(二)"] }, { label: "ク", cols: ["(三)", "(四)"] },
+          { label: "ケ", cols: ["(四)", "(一)"] }, { label: "コ", cols: ["(四)", "(二)"] }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>a1 ＝ (二)</strong>：当日中繰り返し入退館できる設定が原因のため、1 回限り入館可能に変更すれば使用済みの拾得による再入館を防げます。</li>
+            <li><strong>a2 ＝ (三)</strong>：平日の昼間もエレベーターで B カード認証を必須にし、従業員が来訪者をアテンドする運用により、他階への来訪者が 6 階へ移動することを防げます。</li>
+          </ul>`
+      },
+      {
+        uid: "R8-14", year: "R8", yearLabel: "令和8年度", num: 14, section: "B",
+        category: "科目B・事業継続・ISMS", answer: "ク",
+        promptHtml: `
+          <div class="space-y-3 text-sm leading-relaxed">
+            <p>A 社は従業員 200 名の電子機器メーカーである。東京に本社があり，新潟に工場がある。A 社では，ファイルサーバを図 1 のように運用している。</p>
+            <div class="doc-box space-y-2">
+              <ul class="list-disc pl-5 space-y-1">
+                <li>ファイルサーバは本社と工場のサーバルームに設置している。</li>
+                <li>ファイルサーバは，磁気テープを使用してファイルのバックアップを取得している。</li>
+                <li>土曜日の午前 2 時からフルバックアップを取得し，翌週の火曜日と木曜日の午前 2 時から増分バックアップを取得している。</li>
+                <li>情報システム部の担当者は毎週月曜日，火曜日，木曜日の朝 10 時頃，バックアップジョブの実行結果の確認と磁気テープの交換を行い，磁気テープは耐火金庫に保管している。</li>
+                <li>磁気テープには上書きモードでバックアップを取得し，1 か月分の磁気テープを世代管理している。</li>
+                <li>これまで，フルバックアップからのリストアには平均して 4 時間，1 回の増分バックアップからは平均して 0.25 時間掛かっている。</li>
+                <li>A 社は ICT 継続のための試験を実施しており，ファイルサーバも試験対象である。</li>
+              </ul>
+              <p class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">注記　事業影響度分析の結果に基づき，ファイルサーバは，72 時間の目標復旧時点（RPO）と 120 時間の目標復旧時間（RTO）が要求事項として定められている。</p>
+            </div>
+            <div class="text-xs font-semibold text-center text-[var(--muted-foreground)]">図 1　A 社のファイルサーバの運用</div>
+            <p>A 社は ISMS 認証を取得しており，最高情報セキュリティ責任者（CISO）を中心に情報セキュリティに取り組み，定期的に，情報セキュリティリスクアセスメントを行っている。今般，ISMS 認証基準が JIS Q 27001:2023 に改正されたことを受け，情報セキュリティリーダーの B さんは，新基準への移行審査に向けて準備することになった。改正によって新たに追加された情報セキュリティ管理策について，B さんは情報システム部の担当者に取組状況を確認し，その評価結果を表 1 にまとめた。</p>
+            <div class="overflow-x-auto">
+              <div class="text-xs font-semibold text-center mb-1">表 1　B さんの評価結果（抜粋）</div>
+              <table class="exam-table">
+                <thead><tr><th class="w-12 text-center">項番</th><th>情報セキュリティ管理策</th><th class="w-24 text-center">評価結果</th></tr></thead>
+                <tbody><tr><td class="text-center">1</td><td>（事業継続のための ICT の備え）事業継続の目的及び ICT 継続の要求事項に基づいて，ICT の備えを計画し，実施し，維持し，試験しなければならない。</td><td class="text-center">実施している</td></tr></tbody>
+              </table>
+            </div>
+            <p>B さんは，移行審査前の内部監査で，内部監査室から表 1 の項番 1 に関するファイルサーバの運用について何点か質問を受け，表 2 のとおり回答した。</p>
+            <div class="overflow-x-auto">
+              <div class="text-xs font-semibold text-center mb-1">表 2　内部監査室への B さんの回答（抜粋）</div>
+              <table class="exam-table">
+                <thead><tr><th class="w-12 text-center">項番</th><th>B さんの回答</th></tr></thead>
+                <tbody>
+                  <tr><td class="text-center">1</td><td>例えば，金曜日の正午に障害が発生した場合，少なくとも <span class="blank-box">a1</span> の時点のデータは復元しなければならない。</td></tr>
+                  <tr><td class="text-center">2</td><td>例えば，木曜日の正午に障害が発生し，ファイルサーバの全データが消失したとすると，バックアップからのリストアには <span class="blank-box">a2</span> 時間掛かると予想される。</td></tr>
+                  <tr><td class="text-center">3</td><td>ICT 継続の計画書は，<span class="blank-box">a3</span> が承認している。</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="font-semibold">設問　表 2 中の <span class="blank-box">a1</span> ～ <span class="blank-box">a3</span> に入れる字句の適切な組合せを，a に関する解答群の中から選べ。</p>
+          </div>`,
+        choiceType: "table", tableCaption: "a に関する解答群", tableHeaders: ["a1", "a2", "a3"], tableCenter: true,
+        choices: [
+          { label: "ア", cols: ["月曜日の正午", "4.25", "CISO"] }, { label: "イ", cols: ["月曜日の正午", "4.25", "情報システム部の担当者"] },
+          { label: "ウ", cols: ["月曜日の正午", "4.25", "内部監査室長"] }, { label: "エ", cols: ["月曜日の正午", "4.50", "CISO"] },
+          { label: "オ", cols: ["月曜日の正午", "4.50", "情報システム部の担当者"] }, { label: "カ", cols: ["火曜日の正午", "4.25", "情報システム部の担当者"] },
+          { label: "キ", cols: ["火曜日の正午", "4.25", "内部監査室長"] }, { label: "ク", cols: ["火曜日の正午", "4.50", "CISO"] },
+          { label: "ケ", cols: ["火曜日の正午", "4.50", "情報システム部の担当者"] }, { label: "コ", cols: ["火曜日の正午", "4.50", "内部監査室長"] }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>a1 ＝ 火曜日の正午</strong>：RPO は 72 時間（3 日間）。金曜正午の 72 時間前は火曜日の正午です。</li>
+            <li><strong>a2 ＝ 4.50</strong>：木曜正午時点で、土曜午前2時のフル（4h）＋火曜午前2時の増分（0.25h）＋木曜午前2時の増分（0.25h）＝ 4.50 時間。</li>
+            <li><strong>a3 ＝ CISO</strong>：計画書の承認は情報セキュリティ責任者である CISO が行います。</li>
+          </ul>`
+      },
+      {
+        uid: "R8-15", year: "R8", yearLabel: "令和8年度", num: 15, section: "B",
+        category: "科目B・文書管理ルール", answer: "エ",
+        promptHtml: `
+          <div class="space-y-3 text-sm leading-relaxed">
+            <p>A 社は従業員 300 名の商社である。総務部が定めた A 社の文書管理ルールを図 1 に示す。</p>
+            <div class="doc-box space-y-2.5">
+              <div>
+                <div class="font-bold mb-1">〔文書の機密区分〕</div>
+                <ul class="space-y-0.5 text-xs sm:text-sm">
+                  <li><strong>極秘</strong>：経営に関する重要な文書であり，経営企画に関わる者だけに開示する。経営企画書など。</li>
+                  <li><strong>関係者外秘</strong>：特定の関係者だけに開示する。議事メモ，顧客情報など。</li>
+                  <li><strong>社外秘</strong>：社内だけに開示する。クレーム情報，社内報など。</li>
+                  <li><strong>公開</strong>：社外に公開可能なもの。商品カタログなど。</li>
+                </ul>
+              </div>
+              <div>
+                <div class="font-bold mb-1">〔機密区分のラベリング〕</div>
+                <ul class="list-disc pl-5 space-y-0.5">
+                  <li>文書を作成した部署の責任者が，機密区分を判断する。</li>
+                  <li>“極秘”，“関係者外秘”及び“社外秘”の文書は，機密区分をその文書のヘッダー部に明記する。</li>
+                  <li>“極秘”と“関係者外秘”に関しては開示範囲を明示するため，“役員だけ 極秘”や“〇〇部だけ 関係者外秘”という形式で明記する。</li>
+                </ul>
+              </div>
+              <div>
+                <div class="font-bold mb-1">〔文書の保管〕</div>
+                <ul class="list-disc pl-5"><li>“極秘”及び“関係者外秘”の紙の文書は，使わないときや利用中に離席するときはキャビネットに保管する。キャビネットは常時施錠し，関係者だけが解錠できるようにする。</li></ul>
+              </div>
+              <div>
+                <div class="font-bold mb-1">〔文書の廃棄〕</div>
+                <ul class="list-disc pl-5"><li>“極秘”，“関係者外秘”及び“社外秘”の紙の文書を廃棄する際は，シュレッダーで細断する。</li></ul>
+              </div>
+            </div>
+            <div class="text-xs font-semibold text-center text-[var(--muted-foreground)]">図 1　文書管理ルール（抜粋）</div>
+            <p>総務部の情報セキュリティリーダーである S さんは，各部に対し年次の自己点検を指示した。その結果を基に，図 1 のルールに沿って文書を取り扱っているかを確認するために，A 社の一部の従業員にヒアリングしたところ，図 2 に示す事例が得られた。</p>
+            <div class="doc-box">
+              <ol class="space-y-1.5">
+                <li><strong>(1)</strong> 営業部の B さんの大学の後輩である C さんは，A 社の入社試験を受ける予定なので，B さんは C さんに社内報を見せた。</li>
+                <li><strong>(2)</strong> “営業部だけ 関係者外秘”の議事メモは，営業部員だけが解錠できるキャビネットに保管している。不要となったものは毎週水曜日に，シュレッダーで細断して廃棄している。</li>
+                <li><strong>(3)</strong> 昨年営業部に異動した元人事部の D さんが，営業部の事業計画の参考にするため，人事部の E さんから“人事部だけ 関係者外秘”の来年度の採用計画を見せてもらった。</li>
+                <li><strong>(4)</strong> 経営企画部の G さんは，来期の経営企画書のうち一部の作成を指示されていたが，机の上の本立てに最終原稿を差し込んで会議に向かった。</li>
+                <li><strong>(5)</strong> 人事部の I さんは就職セミナーで，営業部から借りた商品カタログを参加者に見せながら会社紹介をした。</li>
+              </ol>
+            </div>
+            <div class="text-xs font-semibold text-center text-[var(--muted-foreground)]">図 2　S さんが A 社の従業員へのヒアリングによって得た事例</div>
+            <p>S さんは図 2 の事例について，図 1 に沿っているかどうかを評価し，表 1 のとおりまとめた。</p>
+            <div class="overflow-x-auto max-w-md mx-auto">
+              <div class="text-xs font-semibold text-center mb-1">表 1　ヒアリングで得た事例に対する評価</div>
+              <table class="exam-table">
+                <thead><tr><th class="text-center w-1/2">図 2 の項番</th><th class="text-center w-1/2">評価</th></tr></thead>
+                <tbody>
+                  <tr><td class="text-center">(1)</td><td class="text-center text-[var(--muted-foreground)]">（省略）</td></tr>
+                  <tr><td class="text-center">(2)</td><td class="text-center"><span class="blank-box">a1</span></td></tr>
+                  <tr><td class="text-center">(3)</td><td class="text-center"><span class="blank-box">a2</span></td></tr>
+                  <tr><td class="text-center">(4)</td><td class="text-center"><span class="blank-box">a3</span></td></tr>
+                  <tr><td class="text-center">(5)</td><td class="text-center text-[var(--muted-foreground)]">（省略）</td></tr>
+                </tbody>
+              </table>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">注記　評価は，図 1 に沿っていれば“〇”，沿っていなければ“×”とする。</p>
+            </div>
+            <p class="font-semibold">設問　表 1 中の <span class="blank-box">a1</span> ～ <span class="blank-box">a3</span> に入れる評価の適切な組合せを解答群の中から選べ。</p>
+          </div>`,
+        choiceType: "table", tableCaption: "a に関する解答群", tableHeaders: ["a1", "a2", "a3"], tableCenter: true,
+        choices: [
+          { label: "ア", cols: ["〇", "〇", "〇"] }, { label: "イ", cols: ["〇", "〇", "×"] },
+          { label: "ウ", cols: ["〇", "×", "〇"] }, { label: "エ", cols: ["〇", "×", "×"] },
+          { label: "オ", cols: ["×", "〇", "〇"] }, { label: "カ", cols: ["×", "〇", "×"] },
+          { label: "キ", cols: ["×", "×", "〇"] }, { label: "ク", cols: ["×", "×", "×"] }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>a1（事例(2)）＝ 〇</strong>：ラベリング・施錠キャビネット保管・シュレッダー廃棄のすべてがルール適合。</li>
+            <li><strong>a2（事例(3)）＝ ×</strong>：営業部へ異動済みの元人事部員に“人事部だけ 関係者外秘”を開示しておりルール違反。</li>
+            <li><strong>a3（事例(4)）＝ ×</strong>：経営企画書（極秘）を離席時にキャビネットへしまわず机上に放置しておりルール違反。</li>
+          </ul>`
+      },
+
+      // =======================================================================
+      // 令和7年度（15問）
+      // =======================================================================
+      {
+        uid: "R7-1", year: "R7", yearLabel: "令和7年度", num: 1, section: "A",
+        category: "セキュリティ・リスク管理", answer: "エ",
+        promptHtml: `<p class="leading-relaxed">JIS Q 31000:2019（リスクマネジメント－指針）におけるリスクマネジメントプロセスに関する記述のうち，適切なものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "リスク対応の意義は，プロセスの設計，実施及び結末の質及び効果を保証し，改善することである。" },
+          { label: "イ", text: "リスク特定の意義は，リスクに対処するための選択肢を選定し，実施することである。" },
+          { label: "ウ", text: "リスク評価の意義は，組織の目的の達成を助ける又は妨害する可能性のあるリスクを発見し，認識し，記述することである。" },
+          { label: "エ", text: "リスク分析の意義は，必要に応じてリスクのレベルを含め，リスクの性質及び特徴を理解することである。" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ア（誤）</strong>：「モニタリング及びレビュー」の意義です。</li>
+            <li><strong>イ（誤）</strong>：「リスク対応」の意義です。</li>
+            <li><strong>ウ（誤）</strong>：「リスク特定」の意義です。</li>
+            <li><strong>エ（正）</strong>：「リスク分析」の意義として適切です。</li>
+          </ul>`
+      },
+      {
+        uid: "R7-2", year: "R7", yearLabel: "令和7年度", num: 2, section: "A",
+        category: "セキュリティ・監視運用", answer: "ア",
+        promptHtml: `<p class="leading-relaxed">SIEM 製品によるセキュリティ上の効果として，最も適切なものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "様々な機器のログを集中管理することによって，横断的な分析や相関分析が可能になり，単純な目視だけでは発見困難な兆候を検知，分析，可視化することが可能になる。" },
+          { label: "イ", text: "通信経路上を流れるパケットをキャプチャし，暗号化されたデータが改ざんされていないかどうかをチェックすることが可能になる。" },
+          { label: "ウ", text: "ファイアウォール，IDS，マルウェア対策といった複数のネットワークセキュリティ機能を一つの機器で実現することが可能になる。" },
+          { label: "エ", text: "ファイルの改ざんを検知すると，事前に取得済みのバックアップを用いて直ちに修復することが可能になる。" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ア（正）</strong>：<strong>SIEM（Security Information and Event Management）</strong>は、ファイアウォールやサーバなど多様な機器のログを一元収集し、相関分析によって脅威の兆候を検知・可視化する仕組みです。</li>
+            <li><strong>ウ（誤）</strong>：UTM（統合脅威管理）の説明です。</li>
+          </ul>`
+      },
+      {
+        uid: "R7-3", year: "R7", yearLabel: "令和7年度", num: 3, section: "A",
+        category: "セキュリティ・ネットワーク", answer: "イ",
+        promptHtml: `<p class="leading-relaxed">ゼロトラストの説明として，最も適切なものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "機器やソフトウェアの<ruby>脆<rt>ぜい</rt></ruby>弱性のうち，開発元から対策方法，修正プログラムなどが提供されていない脆弱性が残っている状態のこと" },
+          { label: "イ", text: "内部ネットワークであっても必ずしも安全ではないことを前提として対策を講じる考え方のこと" },
+          { label: "ウ", text: "秘密情報そのものは明かさずに，自分が秘密情報を知っていることを相手に知らせる方法のこと" },
+          { label: "エ", text: "マルウェア定義ファイルを用いず，PC の振る舞いからマルウェア感染を検知する手法のこと" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ア（誤）</strong>：ゼロデイ脆弱性の説明。</li>
+            <li><strong>イ（正）</strong>：<strong>ゼロトラスト</strong>（Never Trust, Always Verify）は、社内ネットワークであっても信頼せず、全てのアクセスを都度検証するセキュリティモデルです。</li>
+            <li><strong>ウ（誤）</strong>：ゼロ知識証明の説明。</li>
+            <li><strong>エ（誤）</strong>：ビヘイビア法（振る舞い検知）の説明。</li>
+          </ul>`
+      },
+      {
+        uid: "R7-4", year: "R7", yearLabel: "令和7年度", num: 4, section: "A",
+        category: "セキュリティ・内部不正対策", answer: "ア",
+        promptHtml: `<p class="leading-relaxed">不正が発生する際には“不正のトライアングル”の 3 要素全てが存在すると考えられている。“不正のトライアングル”の構成要素の説明として，適切なものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "“機会”とは，情報システムなどの技術や物理的な環境，組織のルールなど，内部者による不正行為の実行を可能又は容易にする環境の存在である。" },
+          { label: "イ", text: "“情報と伝達”とは，必要な情報が識別，把握及び処理され，組織内外及び関係者相互に正しく伝えられるようにすることである。" },
+          { label: "ウ", text: "“正当化”とは，ノルマによるプレッシャなどのことである。" },
+          { label: "エ", text: "“動機”とは，良心のかしゃくを乗り越える都合の良い解釈や他人への責任転嫁など，内部者が不正行為を自ら納得させるための自分勝手な理由付けである。" }
+        ],
+        explanationHtml: `
+          <p class="mb-2">不正のトライアングルの 3 要素は「<strong>機会</strong>」「<strong>動機（プレッシャ）</strong>」「<strong>正当化</strong>」です。</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ア（正）</strong>：「機会」の正しい説明です。</li>
+            <li><strong>イ（誤）</strong>：「情報と伝達」は内部統制の基本的要素の一つです。</li>
+            <li><strong>ウ（誤）</strong>：ノルマによるプレッシャは「動機」の説明です。</li>
+            <li><strong>エ（誤）</strong>：自分勝手な理由付けは「正当化」の説明です。</li>
+          </ul>`
+      },
+      {
+        uid: "R7-5", year: "R7", yearLabel: "令和7年度", num: 5, section: "A",
+        category: "セキュリティ・ネットワーク", answer: "イ",
+        promptHtml: `<p class="leading-relaxed">DNS キャッシュサーバでの DNS キャッシュポイズニング攻撃の対策はどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "DNS サービスの待ち受けポートを 53 番に固定する。" },
+          { label: "イ", text: "外部の DNS クライアントからの再帰的問合せを受け付けない設定にする。" },
+          { label: "ウ", text: "権威 DNS サーバへの問合せに使用するトランザクション ID を固定する。" },
+          { label: "エ", text: "権威 DNS サーバへの非再帰的問合せを行う設定にする。" }
+        ],
+        explanationHtml: `
+          <p class="mb-2">DNS キャッシュポイズニング対策としては、<strong>外部からの再帰的問合せの拒否（オープンリゾルバ防止）</strong>、送信元ポート番号およびトランザクション ID のランダム化、DNSSEC の導入などが有効です。</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>イ（正）</strong>：外部からの再帰的問合せを拒否することで、外部攻撃者から偽の応答を送り込まれる契機を断ちます。</li>
+            <li><strong>ウ（誤）</strong>：トランザクション ID は固定せずランダム化する必要があります。</li>
+          </ul>`
+      },
+      {
+        uid: "R7-6", year: "R7", yearLabel: "令和7年度", num: 6, section: "A",
+        category: "セキュリティ・脆弱性管理", answer: "ア",
+        promptHtml: `<p class="leading-relaxed">CVSS v3 について，基本評価基準，現状評価基準，環境評価基準のうち，現状評価基準の特徴はどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "攻撃コードの出現の有無，利用可能な対策のレベルなどに応じ，評価結果は時間の経過で変化する。" },
+          { label: "イ", text: "<ruby>脆<rt>ぜい</rt></ruby>弱性及び想定される脅威に応じ，製品利用者ごとに評価結果は異なる。" },
+          { label: "ウ", text: "製品利用者が脆弱性への対応を決めるための評価に用いる基準であり，評価結果は時間の経過で変化しない。" },
+          { label: "エ", text: "評価結果は利用環境によらず同じで，かつ，時間の経過でも変化しない。" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>基本評価基準（Base）</strong>：脆弱性そのものの特性を評価（環境や時間経過で不変＝エ）。</li>
+            <li><strong>現状評価基準（Temporal）</strong>：攻撃コードの出現や修正パッチの公開状況など<strong>時間経過で変化する</strong>要素を評価（<strong>アが正解</strong>）。</li>
+            <li><strong>環境評価基準（Environmental）</strong>：製品利用者ごとのシステム環境や脅威に応じて評価（イ）。</li>
+          </ul>`
+      },
+      {
+        uid: "R7-7", year: "R7", yearLabel: "令和7年度", num: 7, section: "A",
+        category: "法務・コンプライアンス", answer: "エ",
+        promptHtml: `<p class="leading-relaxed">特定電子メール法の説明として，適切なものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "特定電子メール法は，広告のための電子メールの送信を受託した事業者だけを規制している。" },
+          { label: "イ", text: "特定電子メール法の規制は，受信者から受信拒否の通知があった場合にだけ広告宣伝メールを禁止するオプトアウト方式を採用している。" },
+          { label: "ウ", text: "特定電子メール法の目的は，取引の公平の観点から広告宣伝メールを規制すること及び犯罪捜査のための通信傍受である。" },
+          { label: "エ", text: "特定電子メール法は，規制の対象となる電子メールの送信者及び送信委託者に対する義務を規定している。" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ア（誤）</strong>：送信者および送信委託者の双方に義務・規制がかかります。</li>
+            <li><strong>イ（誤）</strong>：原則として事前に受信者の同意を必要とする<strong>オプトイン方式</strong>を採用しています。</li>
+            <li><strong>ウ（誤）</strong>：通信傍受は関係ありません。</li>
+            <li><strong>エ（正）</strong>：送信者および送信委託者に対する表示義務・同意記録保存義務などを規定しています。</li>
+          </ul>`
+      },
+      {
+        uid: "R7-8", year: "R7", yearLabel: "令和7年度", num: 8, section: "A",
+        category: "マネジメント・システム監査", answer: "ア",
+        promptHtml: `<p class="leading-relaxed">情報セキュリティ違反を犯した従業員に対する懲戒手続を規定した就業規則を含む社内規程の内容について，情報セキュリティ管理基準（平成 28 年）に基づき監査を実施した。監査人が，指摘事項として監査報告書に記載すべきものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "従業員による情報セキュリティ違反の可能性を認識したら，直ちに懲戒手続を開始することを定めていた。" },
+          { label: "イ", text: "懲戒手続は，情報セキュリティ違反による業務への影響度，違反を犯した従業員に対する教育の実施状況などを考慮した段階別の対応を定めていた。" },
+          { label: "ウ", text: "懲戒手続は，情報セキュリティ違反を犯した従業員に対する恣意性を排除した公平な取扱いを定めていた。" },
+          { label: "エ", text: "懲戒手続を具体化した細則を策定すること，及び従業員に周知徹底することを定めていた。" }
+        ],
+        explanationHtml: `
+          <p>情報セキュリティ管理基準（平成 28 年）では、懲戒手続は「<strong>情報セキュリティ違反が発生したことを検証・確認してから</strong>開始すべき」とされています。「違反の可能性」の段階で直ちに懲戒手続を開始する規程（<strong>ア</strong>）は不適切であり、監査の指摘事項となります。</p>`
+      },
+      {
+        uid: "R7-9", year: "R7", yearLabel: "令和7年度", num: 9, section: "A",
+        category: "マネジメント・サービス管理", answer: "エ",
+        promptHtml: `
+          <p class="leading-relaxed mb-3">サービス満足度の目標値を“サービス満足度に関する調査アンケートの満足度の平均点が 5 点満点中 4.0 点”と設定したサービスがある。調査アンケートの集計結果が表のとおりであるとき，目標達成率は幾らか。ここで，目標達成率は次式で計算するものとする。</p>
+          <div class="doc-box font-semibold text-sm text-center mb-3">目標達成率 ＝ 満足度の平均点 ÷ 満足度の目標値</div>
+          <div class="overflow-x-auto max-w-xs mx-auto">
+            <div class="text-xs font-semibold mb-1">〔集計結果〕</div>
+            <table class="exam-table font-mono tabular-nums">
+              <thead><tr><th class="text-right">満足度（点）</th><th class="text-right">回答数</th></tr></thead>
+              <tbody>
+                <tr><td class="text-right">5</td><td class="text-right">50</td></tr>
+                <tr><td class="text-right">4</td><td class="text-right">250</td></tr>
+                <tr><td class="text-right">3</td><td class="text-right">150</td></tr>
+                <tr><td class="text-right">2</td><td class="text-right">50</td></tr>
+                <tr><td class="text-right">1</td><td class="text-right">0</td></tr>
+              </tbody>
+            </table>
+          </div>`,
+        choiceType: "grid4",
+        choices: [
+          { label: "ア", text: "0.6", mono: true }, { label: "イ", text: "0.72", mono: true },
+          { label: "ウ", text: "0.8", mono: true }, { label: "エ", text: "0.9", mono: true }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1 font-mono text-xs sm:text-sm">
+            <li>総回答数 ＝ 50 ＋ 250 ＋ 150 ＋ 50 ＋ 0 ＝ 500</li>
+            <li>合計点 ＝ 5×50 ＋ 4×250 ＋ 3×150 ＋ 2×50 ＋ 1×0 ＝ 250 ＋ 1,000 ＋ 450 ＋ 100 ＝ 1,800</li>
+            <li>平均点 ＝ 1,800 ÷ 500 ＝ 3.6 点</li>
+            <li>目標達成率 ＝ 3.6 ÷ 4.0 ＝ <strong>0.9（エ）</strong></li>
+          </ul>`
+      },
+      {
+        uid: "R7-10", year: "R7", yearLabel: "令和7年度", num: 10, section: "A",
+        category: "テクノロジ・システム構成", answer: "ア",
+        promptHtml: `<p class="leading-relaxed">システムの信頼性指標である RASIS の，安全性を除く四つに関する記述のうち，適切なものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "R の信頼性は，システムの MTBF によって表す。" },
+          { label: "イ", text: "A の可用性は，システムが稼働している時間の平均値によって表す。" },
+          { label: "ウ", text: "S の保守性は，システムの稼働率によって表す。" },
+          { label: "エ", text: "I の完全性は，システムの故障率によって表す。" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>R（Reliability：信頼性）</strong>：故障しにくさ。MTBF（平均故障間隔）や故障率で表す（<strong>アが正解</strong>）。</li>
+            <li><strong>A（Availability：可用性）</strong>：稼働率（MTBF ÷ (MTBF＋MTTR)）で表す。</li>
+            <li><strong>S（Serviceability：保守性）</strong>：修理のしやすさ。MTTR（平均修復時間）で表す。</li>
+            <li><strong>I（Integrity：完全性）</strong>：データの正確性・一貫性。</li>
+          </ul>`
+      },
+      {
+        uid: "R7-11", year: "R7", yearLabel: "令和7年度", num: 11, section: "A",
+        category: "ストラテジ・データ活用", answer: "イ",
+        promptHtml: `<p class="leading-relaxed">企業全体で使用するデータを統合・整理したデータウェアハウスから，特定の分析目的のためにデータを加工して構築したものはどれか。</p>`,
+        choiceType: "grid2",
+        choices: [
+          { label: "ア", text: "データカタログ" }, { label: "イ", text: "データマート" },
+          { label: "ウ", text: "データリネージ" }, { label: "エ", text: "データレイク" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>イ（正）データマート</strong>：データウェアハウス（DWH）から部門や特定用途向けに切り出し・加工した小規模なデータベースです。</li>
+            <li><strong>ア</strong>：データのメタデータ一覧 / <strong>ウ</strong>：データの生成から加工・移動までの履歴（系統） / <strong>エ</strong>：生データをそのまま蓄積する基盤。</li>
+          </ul>`
+      },
+      {
+        uid: "R7-12", year: "R7", yearLabel: "令和7年度", num: 12, section: "A",
+        category: "ストラテジ・DX", answer: "ウ",
+        promptHtml: `
+          <p class="leading-relaxed mb-3">経済産業省が取りまとめた“DX レポート 2”では，組織が DX 実現に至る段階をデジタイゼーション，デジタライゼーション，デジタルトランスフォーメーションに分けている。製造業のデジタル化事例において，デジタルトランスフォーメーションの段階に達しているものはどれか。</p>
+          <div class="overflow-x-auto">
+            <table class="exam-table">
+              <thead><tr><th class="w-44">DX 実現に至る段階</th><th>説明</th></tr></thead>
+              <tbody>
+                <tr><td class="font-semibold">デジタイゼーション</td><td>アナログ・物理データのデジタルデータ化</td></tr>
+                <tr><td class="font-semibold">デジタライゼーション</td><td>個別の業務・製造プロセスのデジタル化</td></tr>
+                <tr><td class="font-semibold">デジタルトランスフォーメーション</td><td>組織横断／全体の業務・製造プロセスのデジタル化，“顧客起点の価値創出”のための事業やビジネスモデルの変革</td></tr>
+              </tbody>
+            </table>
+          </div>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "3D 画像撮影用の高性能カメラを生産ラインに設置し，カメラの前を通過する製造物のデジタル画像をリアルタイムで記録して，出荷検査の証拠データとする。" },
+          { label: "イ", text: "技術継承のために，生産ラインに設置したカメラと，熟練工の手に装着したウェアラブルセンサーによって，熟練工の所作をデジタルデータとして保存した上で，AI を用いて熟練工の動きをモデル化する。" },
+          { label: "ウ", text: "顧客から販売・在庫情報を，部品メーカーから生産・在庫情報をデジタルデータで逐次入手し，AI を用いて複数の需給調整案を高速でシミュレーションすることによって，サプライチェーン全体を最適化する。" },
+          { label: "エ", text: "生産ラインで取得したデジタル画像データから良品，不良品の特徴を AI に学習させた上で，AI で画像解析を行うことによって，自社の出荷時検品作業を効率化する。" }
+        ],
+        explanationHtml: `
+          <p><strong>ウ（正）</strong>は顧客や部品メーカーとも連携して「組織横断／全体（サプライチェーン全体）」を最適化しており、デジタルトランスフォーメーションの段階に該当します。アはデジタイゼーション、イ・エは個別業務の改善にとどまるデジタライゼーションです。</p>`
+      },
+      {
+        uid: "R7-13", year: "R7", yearLabel: "令和7年度", num: 13, section: "B",
+        category: "科目B・リスク評価", answer: "ク",
+        promptHtml: `
+          <div class="space-y-3 text-sm leading-relaxed">
+            <p>A 社は従業員 300 名の IT サービス企業であり，ヘルプデスク業務のアウトソーシングサービスを提供している。A 社はオンプレミスのシステムを所有しておらず，顧客向けサービスのほか，社内業務でもクラウドサービスを利用している。A 社では，各従業員に PC 及びスマートフォンを貸与している。スマートフォンは勤怠管理などの社内業務だけに利用している。</p>
+            <p>A 社では，クラウドサービスについての可用性に関する重要度の評価（以下，可用性に関する重要度の評価を可用性評価という）を本来実施すべきであったが，実施できていなかった。そこで，A 社の情報セキュリティリーダーである B 主任が，表 1 のとおり，A 社がリスク評価で用いる可用性評価の基準を用いて可用性評価を実施することになった。</p>
+            <div class="overflow-x-auto">
+              <div class="text-xs font-semibold text-center mb-1">表 1　A 社がリスク評価で用いる可用性評価の基準</div>
+              <table class="exam-table">
+                <thead><tr><th class="w-16 text-center">重要度</th><th>可用性評価の基準</th><th>該当するサービスの例</th></tr></thead>
+                <tbody>
+                  <tr><td class="text-center font-bold">2</td><td>サービスが利用できなくなると自社だけではなく，顧客にも直ちに影響がある。</td><td>顧客に提供しているサービス，顧客にサービスを提供するために利用している外部のサービス</td></tr>
+                  <tr><td class="text-center font-bold">1</td><td>サービスが利用できなくなると自社にだけ，直ちに影響がある。</td><td>重要度 0 のサービスを除く，社内で利用しているサービス</td></tr>
+                  <tr><td class="text-center font-bold">0</td><td>サービスが利用できなくなっても自社及び顧客に，直ちに影響はない。</td><td>社内でデータの長期保存に利用しているサービス</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>B 主任は A 社が利用しているクラウドサービスについて可用性評価を実施し，利用方法及び可用性に関する重要度を表 2 のとおりまとめた。</p>
+            <div class="overflow-x-auto">
+              <div class="text-xs font-semibold text-center mb-1">表 2　B 主任がまとめた可用性評価の結果（抜粋）</div>
+              <table class="exam-table">
+                <thead><tr><th class="w-32">A 社が利用しているクラウドサービス</th><th>利用方法</th><th class="w-28 text-center">可用性に関する重要度</th></tr></thead>
+                <tbody>
+                  <tr><td class="font-semibold">電子メール</td><td>ヘルプデスク利用者からの電子メールによる問合せの受付及び回答に利用する。回答は原則として電子メールで行うが，回答に機密性の高い情報が含まれる場合は，あらかじめ登録されているヘルプデスク利用者の電話番号に A 社から電話する。</td><td class="text-center align-middle"><span class="blank-box">a1</span></td></tr>
+                  <tr><td class="font-semibold">人事・労務管理</td><td>マイナンバーを含む人事情報の管理及び労務管理に利用する。</td><td class="text-center align-middle"><span class="blank-box">a2</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>B 主任は，表 2 の内容を A 社の情報セキュリティ委員会に報告し，可用性に関する重要度が適切であることの承認を得た。</p>
+            <p class="font-semibold">設問　表 2 中の <span class="blank-box">a1</span>，<span class="blank-box">a2</span> に入れる数値の適切な組合せを，a に関する解答群の中から選べ。</p>
+          </div>`,
+        choiceType: "table", tableCaption: "a に関する解答群", tableHeaders: ["a1", "a2"], tableCenter: true,
+        choices: [
+          { label: "ア", cols: ["0", "0"] }, { label: "イ", cols: ["0", "1"] }, { label: "ウ", cols: ["0", "2"] },
+          { label: "エ", cols: ["1", "0"] }, { label: "オ", cols: ["1", "1"] }, { label: "カ", cols: ["1", "2"] },
+          { label: "キ", cols: ["2", "0"] }, { label: "ク", cols: ["2", "1"] }, { label: "ケ", cols: ["2", "2"] }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>a1（電子メール）＝ 2</strong>：ヘルプデスク利用者（顧客）へのサービス提供に利用しているため、停止すると顧客にも直ちに影響します。</li>
+            <li><strong>a2（人事・労務管理）＝ 1</strong>：マイナンバーを扱うため<strong>機密性</strong>は高いですが、本問で評価しているのは<strong>可用性</strong>です。社内で利用するサービスであり、停止しても顧客へ直ちに影響しないため重要度は 1 です。</li>
+          </ul>`
+      },
+      {
+        uid: "R7-14", year: "R7", yearLabel: "令和7年度", num: 14, section: "B",
+        category: "科目B・クラウドセキュリティ", answer: "ウ",
+        promptHtml: `
+          <div class="space-y-3 text-sm leading-relaxed">
+            <p>A 社は，従業員 300 名の部品メーカーである。A 社ではこれまで，業務に必要なファイルを他社との間で受け渡す場合には電子メール（以下，メールという）を利用してきた。最近になって，取引先の B 社から，ファイルの受渡しについては，C サービスというクラウドストレージサービスを利用して欲しいとの要請を受けた。図 1 は，C サービスを利用した場合のファイル受渡しの流れである。</p>
+            <div class="doc-box space-y-2">
+              <ol class="list-decimal pl-5 space-y-1">
+                <li>ファイルの送信者は，受信者に渡したいファイルを C サービス上にアップロードする。アップロードされたファイルは，C サービス上では暗号化されて保存される。</li>
+                <li>ファイルの送信者は，受信者をメールアドレスで指定して，ファイルのアクセス権を付与する。アクセス権の付与や取消しはいつでも行える。</li>
+                <li>受信者にアクセス権が付与されると，ファイルのダウンロード用 URL が生成され，指定されたメールアドレスにメールで通知される。なお，URL には推測困難な文字列が含まれている。</li>
+                <li>受信者が，メールに記載された URL にアクセスして自身のメールアドレスを入力すると，復号されたファイルがダウンロードされる。</li>
+                <li>ファイルがダウンロードされると，送信者の利用者 ID，アップロード日時，ファイル名，ファイルのダウンロード用 URL，ダウンロードの際のアクセス元 IP アドレス，4 で入力したメールアドレス及びダウンロード日時がログに記録される。</li>
+                <li>送信者は，自身のアップロードしたファイルについて，ダウンロードのログを確認できる。</li>
+              </ol>
+              <p class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">注記　C サービスとの通信には HTTPS（HTTP over TLS）が用いられている。</p>
+            </div>
+            <div class="text-xs font-semibold text-center text-[var(--muted-foreground)]">図 1　ファイル受渡しの流れ</div>
+            <p>そこで A 社では，C サービスを利用した場合のリスクを評価するために，検討会を開催した。検討会において，情報セキュリティリーダーの D 主任は，次のとおり説明した。</p>
+            <div class="doc-box">
+              C サービスを利用することによって，情報漏えいのリスクを低減でき，さらに情報漏えいの有無も確認できる。具体的には，ファイルの送信者は，誤ったメールアドレスを指定してメールを送信してしまった場合に，誤りに気付いた時点で，すぐに <span class="blank-box">a1</span> を行うことができる。次に，ファイルが <span class="blank-box">a2</span> されていないことがログによって確認できれば，<span class="blank-box">a3</span> していないと判断することができる。
+            </div>
+            <div class="doc-box space-y-1.5">
+              <p class="font-semibold">設問　本文中の <span class="blank-box">a1</span> ～ <span class="blank-box">a3</span> に入れる次の字句の組合せはどれか。a に関する解答群のうち，最も適切なものを選べ。</p>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1 pl-1">
+                <li><strong>(一)</strong> アクセス権の取消し</li>
+                <li><strong>(二)</strong> アップロード</li>
+                <li><strong>(三)</strong> 情報漏えい</li>
+                <li><strong>(四)</strong> ダウンロード</li>
+                <li><strong>(五)</strong> メールで通知</li>
+                <li><strong>(六)</strong> メールに記載された URL に受信者はまだアクセス</li>
+              </ul>
+            </div>
+          </div>`,
+        choiceType: "table", tableCaption: "a に関する解答群", tableHeaders: ["a1", "a2", "a3"], tableCenter: true,
+        choices: [
+          { label: "ア", cols: ["(一)", "(二)", "(三)"] }, { label: "イ", cols: ["(一)", "(二)", "(六)"] },
+          { label: "ウ", cols: ["(一)", "(四)", "(三)"] }, { label: "エ", cols: ["(一)", "(四)", "(六)"] },
+          { label: "オ", cols: ["(五)", "(二)", "(三)"] }, { label: "カ", cols: ["(五)", "(二)", "(六)"] },
+          { label: "キ", cols: ["(五)", "(四)", "(三)"] }, { label: "ク", cols: ["(五)", "(四)", "(六)"] }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>a1 ＝ (一) アクセス権の取消し</strong>：図 1 の 2 より、誤送信に気付いた時点でいつでもアクセス権を取り消せます。</li>
+            <li><strong>a2 ＝ (四) ダウンロード</strong>：図 1 の 5・6 より、ログで確認できるのはファイルの「ダウンロード」の有無です。</li>
+            <li><strong>a3 ＝ (三) 情報漏えい</strong>：ダウンロードされていなければファイル本体は渡っていないため、情報漏えいしていないと判断できます（URL への単なるアクセス有無はログに残らないため (六) は不適切）。</li>
+          </ul>`
+      },
+      {
+        uid: "R7-15", year: "R7", yearLabel: "令和7年度", num: 15, section: "B",
+        category: "科目B・匿名加工情報", answer: "キ",
+        promptHtml: `
+          <div class="space-y-3 text-sm leading-relaxed">
+            <p>A 社は，スマートフォン用ヘルスケア関連アプリケーションソフトウェア（以下，A アプリという）の開発，販売を行う会社である。A アプリは，ヘルスケアデータ収集機能によって，利用者の体重や歩数のデータを収集するとともに，アンケート機能によって，勤務先の業種，年収などのデータを収集している。</p>
+            <p>営業部は，保険会社である B 社と共同のビジネスを検討している。その中で，A アプリで収集したデータ及び今後収集するデータから匿名加工情報を作成した上で，その匿名加工情報を B 社に第三者提供することを検討している。B 社では，提供を受けた匿名加工情報を分析して，B 社の保険商品のマーケティングに活用しようとしている。分析の対象は，年代，性別，年収区分，住んでいる地域区分及び勤務先の業種と体重及び歩数との関係である。ここで，地域区分とは，北海道，東北，南関東などの区分のことをいう。</p>
+            <p>加工対象となる“個人情報データベース等”（以下，加工対象情報という）は，表 1 の顧客属性データと表 2 のヘルスケアデータの 2 種類からなり，利用者番号によって関連付けられている。</p>
+            <div class="overflow-x-auto">
+              <div class="text-xs font-semibold text-center mb-1">表 1　顧客属性データ</div>
+              <table class="exam-table text-xs">
+                <thead><tr><th>利用者番号</th><th>氏名</th><th>性別</th><th>生年月日</th><th>電子メールアドレス</th><th>住所</th><th>勤務先の業種</th><th>年収</th></tr></thead>
+                <tbody>
+                  <tr><td class="font-mono">114567</td><td>情報 一郎</td><td>男</td><td>1984年4月4日</td><td class="font-mono">ichiro@●●●.ne.jp</td><td>愛知県名古屋市中区上前津 X-X-X</td><td>金融業</td><td class="text-right">1,850万</td></tr>
+                  <tr><td class="font-mono">114568</td><td>積招 花子</td><td>女</td><td>2003年3月31日</td><td class="font-mono">sekimane@▲▲▲.ne.jp</td><td>東京都文京区本駒込 X-X-X</td><td>小売業</td><td class="text-right">380万</td></tr>
+                  <tr><td class="font-mono">114573</td><td>試験 五郎</td><td>男</td><td>1951年12月9日</td><td class="font-mono">shiken@■■■.ne.jp</td><td>東京都中央区月島 X-X-X</td><td>製造業</td><td class="text-right">630万</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="overflow-x-auto max-w-lg mx-auto">
+              <div class="text-xs font-semibold text-center mb-1">表 2　ヘルスケアデータ</div>
+              <table class="exam-table text-xs font-mono tabular-nums">
+                <thead><tr><th>利用者番号</th><th>記録日</th><th class="text-right">体重</th><th class="text-right">歩数</th></tr></thead>
+                <tbody>
+                  <tr><td>114567</td><td>202N年02月11日</td><td class="text-right">121.3</td><td class="text-right">5,321</td></tr>
+                  <tr><td>114568</td><td>202N年02月11日</td><td class="text-right">43.5</td><td class="text-right">33,012</td></tr>
+                  <tr><td>114568</td><td>202N年02月12日</td><td class="text-right">43.0</td><td class="text-right">12,007</td></tr>
+                  <tr><td>114573</td><td>202N年02月12日</td><td class="text-right">63.0</td><td class="text-right">7,604</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>営業部の情報セキュリティリーダーである C 課長は，加工対象情報に含まれる各情報の項目について，適用する匿名加工情報の作成に係る手法（以下，匿名加工情報の作成に係る手法を匿名加工手法という）を表 3 にまとめた。</p>
+            <div class="overflow-x-auto">
+              <div class="text-xs font-semibold text-center mb-1">表 3　匿名加工手法</div>
+              <table class="exam-table">
+                <thead><tr><th class="w-12 text-center">項番</th><th class="w-36">手法名</th><th>解説</th></tr></thead>
+                <tbody>
+                  <tr><td class="text-center">（一）</td><td class="font-semibold">項目削除</td><td>加工対象情報に含まれる個人情報の項目を削除すること。例えば，年齢のデータを加工対象情報から削除すること。</td></tr>
+                  <tr><td class="text-center">（二）</td><td class="font-semibold">一般化</td><td>加工対象情報に含まれる記述などについて，上位概念に置き換えること。例えば，購買履歴のデータで“きゅうり”を“野菜”に置き換えること。</td></tr>
+                  <tr><td class="text-center">（三）</td><td class="font-semibold">トップ（ボトム）コーディング</td><td>加工対象情報に含まれる数値について，特に大きい又は小さい数値をまとめること。例えば，年齢に関するデータで，“98 歳”，“115 歳”といった数値データを“80 歳以上”というデータにまとめること。</td></tr>
+                  <tr><td class="text-center">（四）</td><td class="font-semibold">丸め</td><td>加工対象情報に含まれる数値について，四捨五入などして丸めること。例えば，生年月日から“34 歳”とされる場合について，“30 代”のように年代に置き換えること。</td></tr>
+                </tbody>
+              </table>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">注記　本表は，個人情報保護委員会事務局“仮名加工情報・匿名加工情報 信頼ある個人情報の利活用に向けてー制度編ー(第 2 版)”を基に C 課長が作成した。</p>
+            </div>
+            <p>C 課長は，加工対象情報である表 1 及び表 2 に示す各データに対して，表 3 の匿名加工手法を必要に応じて適用し匿名加工情報を作成する案を用意した。その案を法務部の D 課長に報告したところ，D 課長からは，想定するマーケティング用途にも有効であり，匿名加工手法の適用も適切であるとの回答を得た。</p>
+            <p class="font-semibold">設問　解答群に示した 3 項目それぞれについて，C 課長が適用した匿名加工手法はどれか。表 3 の手法のうち，適用したものの組合せを，解答群の中から選べ。なお，各項目に対して複数の匿名加工手法を適用しても構わないし，一つも適用せずに“加工なし”としても構わない。</p>
+          </div>`,
+        choiceType: "table", tableCaption: "解答群", tableHeaders: ["電子メールアドレス", "勤務先の業種", "体重"], tableCenter: true,
+        choices: [
+          { label: "ア", cols: ["加工なし", "加工なし", "（三）"] }, { label: "イ", cols: ["加工なし", "加工なし", "（三），（四）"] },
+          { label: "ウ", cols: ["加工なし", "（一）", "（一）"] }, { label: "エ", cols: ["加工なし", "（一）", "（三）"] },
+          { label: "オ", cols: ["加工なし", "（一）", "（三），（四）"] }, { label: "カ", cols: ["（一）", "加工なし", "（三）"] },
+          { label: "キ", cols: ["（一）", "加工なし", "（三），（四）"] }, { label: "ク", cols: ["（一）", "（一）", "（一）"] },
+          { label: "ケ", cols: ["（一）", "（一）", "（三）"] }, { label: "コ", cols: ["（一）", "（一）", "（三），（四）"] }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>電子メールアドレス ＝ （一）項目削除</strong>：特定の個人を識別でき、分析対象にも含まれないため削除します。</li>
+            <li><strong>勤務先の業種 ＝ 加工なし</strong>：すでに「金融業」「小売業」「製造業」といった大分類であり分析対象のため、そのまま残します。</li>
+            <li><strong>体重 ＝ （三），（四）</strong>：<code>121.3</code> のような極端な値（特異値）をまとめる<strong>トップ（ボトム）コーディング（三）</strong>と、細かい小数点単位の値を大まかにする<strong>丸め（四）</strong>を組み合わせて個人特定を防ぎます。</li>
+          </ul>`
+      },
+
+      // =======================================================================
+      // 令和6年度（15問）
+      // =======================================================================
+      {
+        uid: "R6-1", year: "R6", yearLabel: "令和6年度", num: 1, section: "A",
+        category: "セキュリティ・リスク管理", answer: "イ",
+        promptHtml: `<p class="leading-relaxed">JIS Q 31000:2019（リスクマネジメント－指針）におけるリスクアセスメントを構成するプロセスの組合せはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "リスク特定，リスク評価，リスク受容" },
+          { label: "イ", text: "リスク特定，リスク分析，リスク評価" },
+          { label: "ウ", text: "リスク分析，リスク対応，リスク受容" },
+          { label: "エ", text: "リスク分析，リスク評価，リスク対応" }
+        ],
+        explanationHtml: `
+          <p>JIS Q 31000 において、<strong>リスクアセスメント</strong>は「<strong>リスク特定 → リスク分析 → リスク評価</strong>」の 3 つのプロセスで構成されます（<strong>イ</strong>）。リスク対応はリスクアセスメントの次のプロセスです。</p>`
+      },
+      {
+        uid: "R6-2", year: "R6", yearLabel: "令和6年度", num: 2, section: "A",
+        category: "セキュリティ・内部不正対策", answer: "エ",
+        promptHtml: `<p class="leading-relaxed">情報の取扱基準の中で，社外秘情報の持出しを禁じ，周知した上で，従業員に情報を不正に持ち出された場合に，“社外秘情報とは知らなかった”という言い訳をさせないことが目的の一つになっている対策はどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "権限がない従業員が文書にアクセスできないようにするペーパレス化" },
+          { label: "イ", text: "従業員との信頼関係の維持を目的にした職場環境の整備" },
+          { label: "ウ", text: "従業員に対する電子メールの外部送信データ量の制限" },
+          { label: "エ", text: "情報の管理レベルについてのラベル付け" }
+        ],
+        explanationHtml: `
+          <p>「社外秘」「極秘」など<strong>情報の管理レベルについてのラベル付け（エ）</strong>を行うことで、重要な情報であることが一目瞭然になり、「知らなかった」という言い訳（不正のトライアングルにおける正当化）を防ぎます。</p>`
+      },
+      {
+        uid: "R6-3", year: "R6", yearLabel: "令和6年度", num: 3, section: "A",
+        category: "セキュリティ・マルウェア対策", answer: "エ",
+        promptHtml: `<p class="leading-relaxed">マルウェアの検出方法のうち，検査対象のプログラムを実行する必要があるものはどれか。</p>`,
+        choiceType: "grid2",
+        choices: [
+          { label: "ア", text: "コンペア法" }, { label: "イ", text: "チェックサム法" },
+          { label: "ウ", text: "パターンマッチング法" }, { label: "エ", text: "ビヘイビア法" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>エ（正）ビヘイビア法</strong>：対象プログラムを実際に（サンドボックス等で）実行し、不審な振る舞いを監視して検知する動的手法です。</li>
+            <li><strong>ア・イ・ウ（誤）</strong>：いずれもプログラムを実行せずにファイル内容を比較・検査する静的手法です。</li>
+          </ul>`
+      },
+      {
+        uid: "R6-4", year: "R6", yearLabel: "令和6年度", num: 4, section: "A",
+        category: "セキュリティ・攻撃手法", answer: "ウ",
+        promptHtml: `<p class="leading-relaxed">サイバーキルチェーンに関する説明として，適切なものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "委託先の情報セキュリティリスクが委託元にも影響するという考え方を基にしたリスク分析のこと" },
+          { label: "イ", text: "攻撃者がクライアントとサーバとの間の通信を中継し，あたかもクライアントとサーバが直接通信しているかのように装うことによって情報を盗聴するサイバー攻撃手法のこと" },
+          { label: "ウ", text: "攻撃者の視点から，攻撃の手口を偵察から目的の実行までの段階に分けたもの" },
+          { label: "エ", text: "取引データを複数の取引ごとにまとめ，それらを時系列につなげたチェーンに保存することによって取引データの改ざんを検知可能にしたもの" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ウ（正）</strong>：サイバーキルチェーンは、標的型攻撃などを「偵察 → 武器化 → 配送 → 攻撃 → インストール → 遠隔操作 → 目的の実行」の 7 段階に整理したモデルです。</li>
+            <li><strong>ア</strong>：サプライチェーンリスク分析 / <strong>イ</strong>：中間者攻撃（MITM） / <strong>エ</strong>：ブロックチェーンの説明。</li>
+          </ul>`
+      },
+      {
+        uid: "R6-5", year: "R6", yearLabel: "令和6年度", num: 5, section: "A",
+        category: "セキュリティ・認証技術", answer: "イ",
+        promptHtml: `<p class="leading-relaxed">リスクベース認証の説明として，適切なものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "機器の画面に表示された点を正しい順序に一筆書きでなぞった場合，認証が成功し，機器のロックが解除される。" },
+          { label: "イ", text: "通常とは異なる IP アドレス，Web ブラウザなどから認証要求があった場合に，追加の認証を行う。" },
+          { label: "ウ", text: "認証局が，Web サイトへのサーバ証明書発行において，サーバ証明書に記載される組織のドメイン利用権，法的及び物理的実在性を確認する。" },
+          { label: "エ", text: "ゆがんだ文字を含む画像を表示し，その文字が正しく入力された場合に認証が成功する。" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>イ（正）</strong>：<strong>リスクベース認証</strong>は、普段と異なる環境（IP アドレス、端末、時間帯など）からのアクセス時に高リスクと判断し、追加認証を求める仕組みです。</li>
+            <li><strong>ア</strong>：パターン認証 / <strong>ウ</strong>：EV SSL 証明書の発行審査 / <strong>エ</strong>：CAPTCHA の説明。</li>
+          </ul>`
+      },
+      {
+        uid: "R6-6", year: "R6", yearLabel: "令和6年度", num: 6, section: "A",
+        category: "セキュリティ・暗号技術", answer: "ウ",
+        promptHtml: `<p class="leading-relaxed">A 社の Web サーバは，サーバ証明書を使って TLS 通信を行っている。PC から A 社の Web サーバへの TLS を用いたアクセスにおいて，当該 PC がサーバ証明書を入手した後に，認証局の公開鍵を利用して行う動作はどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "暗号化通信に利用する共通鍵を，認証局の公開鍵を使って復号する。" },
+          { label: "イ", text: "暗号化通信に利用する共通鍵を生成し，認証局の公開鍵を使って暗号化する。" },
+          { label: "ウ", text: "サーバ証明書の正当性を，認証局の公開鍵を使って検証する。" },
+          { label: "エ", text: "利用者が入力して送付する秘匿データを，認証局の公開鍵を使って暗号化する。" }
+        ],
+        explanationHtml: `
+          <p>サーバ証明書には、発行元の認証局（CA）の秘密鍵によるデジタル署名が付与されています。PC（ブラウザ）はあらかじめ組み込まれている<strong>認証局の公開鍵を使って、サーバ証明書の正当性（改ざんされていないこと・正規の認証局が発行したこと）を検証（ウ）</strong>します。</p>`
+      },
+      {
+        uid: "R6-7", year: "R6", yearLabel: "令和6年度", num: 7, section: "A",
+        category: "法務・コンプライアンス", answer: "ウ",
+        promptHtml: `<p class="leading-relaxed">個人情報保護法が保護の対象としている個人情報に関する記述のうち，適切なものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "企業が管理している顧客に関する情報に限られる。" },
+          { label: "イ", text: "個人が秘密にしているプライバシーに関する情報に限られる。" },
+          { label: "ウ", text: "生存する個人に関する情報に限られる。" },
+          { label: "エ", text: "日本国籍を有する個人に関する情報に限られる。" }
+        ],
+        explanationHtml: `
+          <p>個人情報保護法における「個人情報」は、<strong>生存する個人に関する情報（ウ）</strong>と定義されています。顧客だけでなく従業員情報も含まれ、公知の情報や外国籍の個人に関する情報も対象です。</p>`
+      },
+      {
+        uid: "R6-8", year: "R6", yearLabel: "令和6年度", num: 8, section: "A",
+        category: "マネジメント・内部統制", answer: "ウ",
+        promptHtml: `<p class="leading-relaxed">内部統制の基本的要素の一つである“統制活動”に該当するものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "経営目的を達成するための経営方針及び経営戦略" },
+          { label: "イ", text: "個人情報保護に関する脅威と<ruby>脆<rt>ぜい</rt></ruby>弱性の分析" },
+          { label: "ウ", text: "受注から出荷に至る業務プロセスに組み込まれた処理結果の検証" },
+          { label: "エ", text: "定期的に計画して実施する内部業務監査" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ア</strong>：統制環境 / <strong>イ</strong>：リスクの評価と対応 / <strong>ウ（正）</strong>：統制活動（権限・職責の付与や業務プロセス内の承認・検証など） / <strong>エ</strong>：モニタリング。</li>
+          </ul>`
+      },
+      {
+        uid: "R6-9", year: "R6", yearLabel: "令和6年度", num: 9, section: "A",
+        category: "テクノロジ・システム構成", answer: "ウ",
+        promptHtml: `<p class="leading-relaxed">システムの信頼性指標として RASIS がある。そのうちの A は可用性を表し，システムのサービス時間など，ある一定期間でのシステムの機能を維持する度合いを表している。この A を向上させるものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "MTBF と MTTR をともに 2 倍にする。" },
+          { label: "イ", text: "MTBF は変えず，MTTR を 2 倍にする。" },
+          { label: "ウ", text: "MTBF を 2 倍にして，MTTR は変えない。" },
+          { label: "エ", text: "MTBF を半分にして，MTTR は 2 倍にする。" }
+        ],
+        explanationHtml: `
+          <p class="mb-2">可用性の指標である稼働率は <code>MTBF ÷ (MTBF ＋ MTTR)</code> で表されます。</p>
+          <p>MTBF（平均故障間隔）を長くし、MTTR（平均修復時間）を短くするほど稼働率は高まります。したがって <strong>MTBF を 2 倍にして MTTR を変えない（ウ）</strong>と可用性が向上します。（アは分母・分子ともに 2 倍になり不変。）</p>`
+      },
+      {
+        uid: "R6-10", year: "R6", yearLabel: "令和6年度", num: 10, section: "A",
+        category: "テクノロジ・ネットワーク", answer: "エ",
+        promptHtml: `<p class="leading-relaxed">社内ネットワークからインターネットへのアクセスを中継し，Web コンテンツをキャッシュすることによってアクセスを高速にする仕組みで，セキュリティ確保にも利用されるものはどれか。</p>`,
+        choiceType: "grid2",
+        choices: [
+          { label: "ア", text: "DMZ" }, { label: "イ", text: "IP マスカレード（NAPT）" },
+          { label: "ウ", text: "ファイアウォール" }, { label: "エ", text: "プロキシサーバ" }
+        ],
+        explanationHtml: `
+          <p><strong>プロキシサーバ（エ）</strong>は、クライアントに代わってインターネットへ代理アクセスする中継サーバで、キャッシュによる高速化や URL フィルタリング・ログ記録などのセキュリティ対策に活用されます。</p>`
+      },
+      {
+        uid: "R6-11", year: "R6", yearLabel: "令和6年度", num: 11, section: "A",
+        category: "ストラテジ・業務改善", answer: "ア",
+        promptHtml: `<p class="leading-relaxed">全社的な推進体制で RPA を導入するときの留意点として，適切なものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "各業務部門が連携して，RPA の対象業務に対して業務プロセス全体の可視化と業務プロセスの見直しを行った上で，RPA の導入を行う。" },
+          { label: "イ", text: "業務フローが固定的で画面の変更が少ない業務よりも，業務フローの変更や画面の変更が多い業務から優先的に導入する。" },
+          { label: "ウ", text: "情報システム部門や他部門との連携は行わずに，個々の業務部門が主導して，RPA ツールの選定，ソフトウェアロボットの作成，活用及び運用を推進する。" },
+          { label: "エ", text: "ルール化された処理や繰返し処理が多い業務よりも，例外処理が多い業務や条件が複雑な業務に対して，優先的に RPA の導入を行う。" }
+        ],
+        explanationHtml: `
+          <p>RPA は「ルール化され繰り返しが多く、画面やフローの変更が少ない定型業務」に向いています。また、非効率な業務をそのまま自動化せず、<strong>業務プロセス全体の可視化と見直しを行った上で導入する（ア）</strong>ことが重要です。（ウは管理されない「野良ロボット」を生む原因になります。）</p>`
+      },
+      {
+        uid: "R6-12", year: "R6", yearLabel: "令和6年度", num: 12, section: "A",
+        category: "ストラテジ・品質管理", answer: "ア",
+        promptHtml: `<p class="leading-relaxed">特性要因図を説明したものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "原因と結果の関連を魚の骨のような形態に整理して体系的にまとめ，結果に対してどのような原因が関連しているかを明確にする。" },
+          { label: "イ", text: "時系列的に発生するデータのばらつきを折れ線グラフで表し，管理限界線を利用して客観的に管理する。" },
+          { label: "ウ", text: "収集したデータを幾つかの区間に分類し，各区間に属するデータの個数を棒グラフとして描き，品質のばらつきを捉える。" },
+          { label: "エ", text: "データを幾つかの項目に分類し，出現頻度の大きさの順に棒グラフとして並べ，累積和を折れ線グラフで描き，問題点を絞り込む。" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ア（正）</strong>：特性要因図（フィッシュボーンチャート）の説明。</li>
+            <li><strong>イ</strong>：管理図 / <strong>ウ</strong>：ヒストグラム / <strong>エ</strong>：パレート図の説明。</li>
+          </ul>`
+      },
+      {
+        uid: "R6-13", year: "R6", yearLabel: "令和6年度", num: 13, section: "B",
+        category: "科目B・認証強化・SaaS", answer: "ア",
+        promptHtml: `
+          <div class="space-y-3 text-sm leading-relaxed">
+            <p>A 社は，従業員 100 名の食品製造・販売会社である。A 社では，営業部が取り扱う顧客情報を X 社の SaaS である X 顧客管理サービス（以下，X サービスという）を利用して管理している。また，A 社は，X サービスの不正アクセス対策として，X サービスへのログインは，A 社の社内ネットワークからだけ許可しており，A 社の社外からはできないように設定している。</p>
+            <p>X サービスに備わっている不正ログインを防止するための機能と，A 社が X サービスに適用している現在の設定を表 1 に示す。</p>
+            <div class="overflow-x-auto">
+              <div class="text-xs font-semibold text-center mb-1">表 1　不正ログインを防止するための機能と現在の設定（抜粋）</div>
+              <table class="exam-table">
+                <thead><tr><th class="w-16 text-center">機能</th><th>不正ログインを防止するための機能</th><th class="w-24 text-center">現在の設定</th></tr></thead>
+                <tbody>
+                  <tr><td class="text-center font-semibold">機能 1</td><td>指定した IP アドレスからアクセスした場合だけ，ログインできるよう制限する。</td><td class="text-center">有効 <sup>1)</sup></td></tr>
+                  <tr><td class="text-center font-semibold">機能 2</td><td>利用者 ID とパスワードによって認証する。</td><td class="text-center">有効</td></tr>
+                  <tr><td class="text-center font-semibold">機能 3</td><td>英字，数字，記号の 3 種類全てを含む 8 文字以上のパスワードを強制する。</td><td class="text-center">有効</td></tr>
+                  <tr><td class="text-center font-semibold">機能 4</td><td>ワンタイムパスワードによって認証する。</td><td class="text-center">無効</td></tr>
+                  <tr><td class="text-center font-semibold">機能 5</td><td>ログイン画面に CAPTCHA を表示し，回答させる。</td><td class="text-center">無効</td></tr>
+                </tbody>
+              </table>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">注 <sup>1)</sup>　A 社が使用しているグローバル IP アドレスを指定している。</p>
+            </div>
+            <p>A 社では，昨今の社会情勢を鑑みて，営業部員を対象にテレワーク制度の導入を検討することにした。社外からも X サービスを利用できるようにしたい。また，社外から不正アクセスされるリスクを低減するために，利用者認証を強化したい。そこで，機能 1～5 の設定について，必要な変更を二つ実施することにした。</p>
+            <p class="font-semibold">設問　A 社が実施することにした設定変更の組合せはどれか。解答群のうち，最も適切なものを選べ。</p>
+          </div>`,
+        choiceType: "table", tableCaption: "解答群", tableHeaders: ["有効から無効に変更する機能", "無効から有効に変更する機能"], tableCenter: true,
+        choices: [
+          { label: "ア", cols: ["機能 1", "機能 4"] }, { label: "イ", cols: ["機能 1", "機能 5"] },
+          { label: "ウ", cols: ["機能 2", "機能 4"] }, { label: "エ", cols: ["機能 2", "機能 5"] },
+          { label: "オ", cols: ["機能 3", "機能 4"] }, { label: "カ", cols: ["機能 3", "機能 5"] }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>有効 → 無効：機能 1</strong>：A 社のグローバル IP からのアクセスのみ許可する制限を解除しなければ、テレワーク（社外）から利用できません。</li>
+            <li><strong>無効 → 有効：機能 4</strong>：ワンタイムパスワードを有効化することで、ID・パスワードとの組み合わせによる多要素認証となり、利用者認証を強化できます（機能 5 の CAPTCHA は自動プログラム／ボット対策であり、本人認証の強化ではありません）。</li>
+          </ul>`
+      },
+      {
+        uid: "R6-14", year: "R6", yearLabel: "令和6年度", num: 14, section: "B",
+        category: "科目B・バックアップ・可用性", answer: "エ",
+        promptHtml: `
+          <div class="space-y-3 text-sm leading-relaxed">
+            <p>A 社は医療品の販売を行う従業員 100 名の企業である。営業部では，オンプレミスのデータベースに顧客情報を格納している。営業部では，図 1 に示すバックアップポリシーを順守している。</p>
+            <div class="doc-box">
+              <ol class="list-decimal pl-5 space-y-1">
+                <li>データベースは毎週日曜日にフルバックアップを，それ以外の日は毎日の増分バックアップを毎日，別のテープメディアに取得する。</li>
+                <li>バックアップは 1 週間分保存する。</li>
+                <li>データベースの目標復旧時点（RPO）は 24 時間とする。</li>
+                <li>バックアップからの目標復旧時間（RTO）は 6 時間とする。</li>
+                <li>バックアップを保存しているテープメディア（以下，バックアップテープという）は鍵付きのキャビネットに保管する。</li>
+                <li>バックアップはシステムを停止せずに取得する。</li>
+              </ol>
+            </div>
+            <div class="text-xs font-semibold text-center text-[var(--muted-foreground)]">図 1　営業部におけるバックアップポリシー</div>
+            <p>先日，金曜日に営業部では，アプリケーションの不具合によってデータベースの内部構造の破損（以下，論理破損という）が生じたので，データベースを復旧する必要が生じた。しかし，火曜日のバックアップテープが物理的に破損していたので，データベースをバックアップポリシーどおりには復旧できなかった。</p>
+            <p>そのため，営業部の情報セキュリティリーダーである B 課長は，論理破損が起き，かつ，バックアップテープが物理的に破損していたとしてもデータベースを復旧できるようにする再発防止策を検討し，効果の高いものを選んだ。</p>
+            <p class="font-semibold">設問　B 課長が選んだ再発防止策はどれか。解答群のうち，最も適切なものを選べ。</p>
+          </div>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "DBMS を IaaS 上に構築したサーバで稼働させ，データベースも IaaS 上に格納する。" },
+          { label: "イ", text: "データベースのレプリケーションを行って，データベースのコピーを確保する。" },
+          { label: "ウ", text: "データベースを格納しているディスクを RAID5 構成にする。" },
+          { label: "エ", text: "テープメディアに加え，NAS にもバックアップを 1 週間分保存する。" },
+          { label: "オ", text: "毎日 1 回システムを停止させ，フルバックアップを取得する。" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>エ（正）</strong>：テープメディアとは別の媒体（NAS）にも 1 週間分のバックアップを多重保存しておくことで、論理破損かつテープの物理破損が同時に起きても NAS 側から復旧できます。</li>
+            <li><strong>イ（誤）</strong>：レプリケーションではアプリケーション不具合による論理破損もそのまま同期されてしまいます。</li>
+            <li><strong>ウ（誤）</strong>：RAID5 はディスクの物理故障対策であり、論理破損は防げません。</li>
+            <li><strong>オ（誤）</strong>：ポリシー 6（システムを停止せずに取得）に違反し、テープ単体の物理破損対策にもなりません。</li>
+          </ul>`
+      },
+      {
+        uid: "R6-15", year: "R6", yearLabel: "令和6年度", num: 15, section: "B",
+        category: "科目B・偽警告対応", answer: "イ",
+        promptHtml: `
+          <div class="space-y-3 text-sm leading-relaxed">
+            <p>A 社は，飲食店へのコンサルティングを行う従業員 50 名の企業である。A 社の全ての PC では，マルウェア対策ソフト（以下，X ソフトという）が有効にされている。ある日，総務部の情報セキュリティリーダーである C 課長は，部下の D さんから，次の連絡を受けた。</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>A 社の PC の Web ブラウザで Web サイトを閲覧していたところ，PC がマルウェアに感染しているとの警告画面（以下，警告画面という）が全画面に表示された。</li>
+              <li>警告画面が表示されたあと何も PC の操作をせずに直ちに C 課長に連絡をした。</li>
+            </ul>
+            <p>C 課長は，情報システム部に報告した。情報システム部は D さんの PC を確認し，数時間後，図 1 のとおり報告した。</p>
+            <div class="doc-box space-y-1.5">
+              <ol class="list-decimal pl-5 space-y-1.5">
+                <li>警告画面には，次が表示されていた。
+                  <ul class="list-disc pl-5 mt-1 space-y-0.5">
+                    <li>X ソフトの製品のロゴ</li>
+                    <li>マルウェアを削除するためのツールをインストールする指示</li>
+                    <li>サポートが必要な場合の電話番号とチャットウィンドウ</li>
+                  </ul>
+                </li>
+                <li>念のため，X ソフトを使って D さんの PC をスキャンしたが，マルウェアは検出されなかった。また，警告画面の表示は，X ソフトによるものではないことを確認した。</li>
+                <li>昨今，類似した警告画面の事例の報告が日本国内で増えている。</li>
+              </ol>
+            </div>
+            <div class="text-xs font-semibold text-center text-[var(--muted-foreground)]">図 1　情報システム部からの報告</div>
+            <p>A 社では，警告画面が表示された場合の適切な対応について全従業員に周知することにした。</p>
+            <p class="font-semibold">設問　周知すべきことはどれか。解答群のうち，最も適切なものを選べ。</p>
+          </div>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "警告画面に，急いで対応する必要があるとの表示がある場合は，直ちに警告画面に表示された指示に従ってツールをインストールすること及びその具体的方法" },
+          { label: "イ", text: "警告画面に表示された指示には従わずに，直ちに Web ブラウザを終了すること及びその具体的方法" },
+          { label: "ウ", text: "警告画面に表示されたツールと競合しないように，X ソフトをアンインストールし，警告画面に表示された指示に従ってツールをインストールすること及びその具体的方法" },
+          { label: "エ", text: "警告画面に表示された電話番号に直ちに連絡し，サポートオペレーターの指示に従うこと" },
+          { label: "オ", text: "警告画面に表示されている，X ソフトの製品のロゴが，製品開発元の Web サイトに掲載されている正規の製品のロゴと同じである場合は，警告画面に表示された指示に従ってツールをインストールすること及びその具体的方法" }
+        ],
+        explanationHtml: `
+          <p>Web ブラウザ上に偽のウイルス感染警告を全画面表示して電話やツール導入へ誘導する典型的な<strong>サポート詐欺</strong>です。表示された指示や電話番号には一切従わず、<strong>直ちに Web ブラウザを終了する（全画面解除やタスクマネージャからの強制終了などの具体的方法を含む）（イ）</strong>ことが適切な対応です。</p>`
+      },
+
+      // =======================================================================
+      // 令和5年度（15問）
+      // =======================================================================
+      {
+        uid: "R5-1", year: "R5", yearLabel: "令和5年度", num: 1, section: "A",
+        category: "セキュリティ・管理基準", answer: "イ",
+        promptHtml: `<p class="leading-relaxed">情報セキュリティ管理基準（平成 28 年）に関する記述のうち，適切なものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "“ガバナンス基準”，“管理策基準”及び“マネジメント基準”の三つの基準で構成されている。" },
+          { label: "イ", text: "JIS Q 27001:2014（情報セキュリティマネジメントシステム－要求事項）及び JIS Q 27002:2014（情報セキュリティ管理策の実践のための規範）との整合性をとっている。" },
+          { label: "ウ", text: "情報セキュリティ対策は，“管理策基準”に挙げられた管理策の中から選択することとしている。" },
+          { label: "エ", text: "トップマネジメントは，“マネジメント基準”に挙げられている事項の中から，自組織に合致する事項を選択して実施することとしている。" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ア（誤）</strong>：「マネジメント基準」と「管理策基準」の 2 つで構成されます。</li>
+            <li><strong>イ（正）</strong>：JIS Q 27001:2014 および JIS Q 27002:2014 との整合性をとっています。</li>
+            <li><strong>ウ（誤）</strong>：管理策基準は参考例であり、それ以外の管理策を選択しても構いません。</li>
+            <li><strong>エ（誤）</strong>：マネジメント基準に挙げられた事項は選択ではなく、原則すべて実施します。</li>
+          </ul>`
+      },
+      {
+        uid: "R5-2", year: "R5", yearLabel: "令和5年度", num: 2, section: "A",
+        category: "セキュリティ・物理的セキュリティ", answer: "イ",
+        promptHtml: `<p class="leading-relaxed">入室時と退室時に ID カードを用いて認証を行い，入退室を管理する。このとき，入室時の認証に用いられなかった ID カードでの退室を許可しない，又は退室時の認証に用いられなかった ID カードでの再入室を許可しないコントロールを行う仕組みはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "TPMOR（Two Person Minimum Occupancy Rule）" },
+          { label: "イ", text: "アンチパスバック" },
+          { label: "ウ", text: "インターロックゲート" },
+          { label: "エ", text: "パニックオープン" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>イ（正）アンチパスバック</strong>：入室記録と退室記録の整合性をチェックし、共連れや ID カードの使い回しを防ぐ仕組みです。</li>
+            <li><strong>ア</strong>：常時 2 名以上が在室するルール / <strong>ウ</strong>：片方が閉まらないともう片方が開かない二重扉 / <strong>エ</strong>：非常時に自動的に解錠される機能。</li>
+          </ul>`
+      },
+      {
+        uid: "R5-3", year: "R5", yearLabel: "令和5年度", num: 3, section: "A",
+        category: "セキュリティ・インシデント対応", answer: "ウ",
+        promptHtml: `<p class="leading-relaxed">デジタルフォレンジックスの説明はどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "サイバー攻撃に関連する脅威情報を標準化された方法で記述し，その脅威情報をセキュリティ対策機器に提供すること" },
+          { label: "イ", text: "受信メールに添付された実行ファイルを動作させたときに，不正な振る舞いがないかどうかをメールボックスへの保存前に確認すること" },
+          { label: "ウ", text: "情報セキュリティインシデント発生時に，法的な証拠となるデータを収集し，保管し，調査分析すること" },
+          { label: "エ", text: "内部ネットワークにおいて，通信データを盗聴されないように暗号化すること" }
+        ],
+        explanationHtml: `
+          <p><strong>デジタルフォレンジックス（ウ）</strong>は、不正アクセスや情報漏えいなどのインシデント発生時に、原因究明や法的証拠の保全を目的としてデジタルデータを収集・保全・解析する技術および手順のことです。</p>`
+      },
+      {
+        uid: "R5-4", year: "R5", yearLabel: "令和5年度", num: 4, section: "A",
+        category: "セキュリティ・暗号技術", answer: "エ",
+        promptHtml: `<p class="leading-relaxed">暗号方式に関する記述のうち，適切なものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "公開鍵暗号方式，共通鍵暗号方式ともに，大きな合成数の素因数分解が困難であることが安全性の根拠である。" },
+          { label: "イ", text: "公開鍵暗号方式では原則としてセッションごとに異なる鍵を利用するが，共通鍵暗号方式では一度生成した鍵を複数のセッションに繰り返し利用する。" },
+          { label: "ウ", text: "公開鍵暗号方式は仕様が標準化されているが，共通鍵暗号方式はベンダーによる独自の仕様で実装されることが一般的である。" },
+          { label: "エ", text: "大量のデータを短い時間で暗号化する場合には，公開鍵暗号方式よりも共通鍵暗号方式が適している。" }
+        ],
+        explanationHtml: `
+          <p><strong>共通鍵暗号方式</strong>（AES 等）は、公開鍵暗号方式（RSA 等）に比べて暗号化・復号の処理速度が非常に高速なため、大量データの暗号化に適しています（<strong>エ</strong>）。</p>`
+      },
+      {
+        uid: "R5-5", year: "R5", yearLabel: "令和5年度", num: 5, section: "A",
+        category: "セキュリティ・暗号技術", answer: "エ",
+        promptHtml: `
+          <p class="leading-relaxed mb-3">セキュアハッシュ関数 SHA-256 を用いてファイル A 及びファイル B のハッシュ値を算出すると，どちらも全く同じ次に示すハッシュ値 n（16 進数で示すと 64 桁）となった。この結果から考えられることとして，適切なものはどれか。</p>
+          <div class="doc-box font-mono text-xs sm:text-sm break-all">
+            ハッシュ値 n：86620f2f 152524d7 dbed4bcb b8119bb6 d493f734 0b4e7661 88565353 9e6d2074
+          </div>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "ファイル A とファイル B の各内容を変更せずに再度ハッシュ値を算出すると，ファイル A とファイル B のハッシュ値が異なる。" },
+          { label: "イ", text: "ファイル A とファイル B のハッシュ値 n のデータ量は 64 バイトである。" },
+          { label: "ウ", text: "ファイル A とファイル B を連結させたファイル C のハッシュ値の桁数は 16 進数で示すと 128 桁である。" },
+          { label: "エ", text: "ファイル A の内容とファイル B の内容は同じである。" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ア（誤）</strong>：同じ入力からは常に同じハッシュ値が得られます。</li>
+            <li><strong>イ（誤）</strong>：SHA-256 は 256 ビット ＝ <strong>32 バイト</strong>です（16 進数 64 桁）。</li>
+            <li><strong>ウ（誤）</strong>：入力データの長さにかかわらず出力は常に 256 ビット（16 進数 64 桁）の固定長です。</li>
+            <li><strong>エ（正）</strong>：SHA-256 は強衝突耐性が高いため、ハッシュ値が一致すれば両ファイルの内容は同じと考えられます。</li>
+          </ul>`
+      },
+      {
+        uid: "R5-6", year: "R5", yearLabel: "令和5年度", num: 6, section: "A",
+        category: "セキュリティ・メール", answer: "ア",
+        promptHtml: `<p class="leading-relaxed">迷惑メール対策の SPF（Sender Policy Framework）の仕組みはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "送信側ドメインの管理者が，正規の送信側メールサーバの IP アドレスを DNS に登録し，受信側メールサーバでそれを参照して，IP アドレスの判定を行う。" },
+          { label: "イ", text: "送信側メールサーバでメッセージにデジタル署名を施し，受信側メールサーバでそのデジタル署名を検証する。" },
+          { label: "ウ", text: "第三者によって提供されている，スパムメールの送信元 IP アドレスのデータベースを参照して，スパムメールの判定を行う。" },
+          { label: "エ", text: "ファイアウォールを通過した要求パケットに対する応答パケットかどうかを判断して，動的に迷惑メールの通信を制御する。" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ア（正）SPF</strong>：送信元ドメインの DNS（SPF レコード）に正規の送信メールサーバ IP アドレスを登録し、受信側で照合してなりすましを検知します。</li>
+            <li><strong>イ（誤）</strong>：DKIM の説明です。</li>
+            <li><strong>ウ（誤）</strong>：DNSBL（ブラックリスト参照）の説明です。</li>
+          </ul>`
+      },
+      {
+        uid: "R5-7", year: "R5", yearLabel: "令和5年度", num: 7, section: "A",
+        category: "セキュリティ・Webセキュリティ", answer: "イ",
+        promptHtml: `<p class="leading-relaxed">Web アプリケーションにおけるセキュリティ上の脅威とその対策に関する記述のうち，適切なものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "OS コマンドインジェクションを防ぐために，Web アプリケーションが発行するセッション ID に推測困難な乱数を使用する。" },
+          { label: "イ", text: "SQL インジェクションを防ぐために，Web アプリケーション内でデータベースへの問合せを作成する際にプレースホルダを使用する。" },
+          { label: "ウ", text: "クロスサイトスクリプティングを防ぐために，Web サーバ内のファイルを外部から直接参照できないようにする。" },
+          { label: "エ", text: "セッションハイジャックを防ぐために，Web アプリケーションからシェルを起動できないようにする。" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>イ（正）</strong>：SQL 文の組み立てに<strong>プレースホルダ（バインド機構）</strong>を用いることは、SQL インジェクションの最も根本的な対策です。</li>
+            <li><strong>ア（誤）</strong>：セッション ID の乱数化はセッションハイジャック対策です。</li>
+            <li><strong>ウ（誤）</strong>：ディレクトリトラバーサル対策です。</li>
+            <li><strong>エ（誤）</strong>：シェル起動の禁止は OS コマンドインジェクション対策です。</li>
+          </ul>`
+      },
+      {
+        uid: "R5-8", year: "R5", yearLabel: "令和5年度", num: 8, section: "A",
+        category: "法務・コンプライアンス", answer: "イ",
+        promptHtml: `<p class="leading-relaxed">電子署名法に関する記述のうち，適切なものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "電子署名には，電磁的記録ではなく，かつ，コンピュータで処理できないものも含まれる。" },
+          { label: "イ", text: "電子署名には，民事訴訟法における押印と同様の効力が認められる。" },
+          { label: "ウ", text: "電子署名の認証業務を行うことができるのは，政府が運営する認証局に限られる。" },
+          { label: "エ", text: "電子署名は共通鍵暗号技術によるものに限られる。" }
+        ],
+        explanationHtml: `
+          <p>電子署名法（第3条）により、本人による一定の要件を満たす電子署名が行われた電磁的記録は真正に成立したものと推定され、<strong>民事訴訟法における手書き署名や押印と同様の効力（イ）</strong>が認められます。</p>`
+      },
+      {
+        uid: "R5-9", year: "R5", yearLabel: "令和5年度", num: 9, section: "A",
+        category: "マネジメント・システム監査", answer: "ウ",
+        promptHtml: `<p class="leading-relaxed">情報システムのインシデント管理に対する監査で判明した状況のうち，監査人が，指摘事項として監査報告書に記載すべきものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "インシデント対応手順が作成され，関係者への周知が図られている。" },
+          { label: "イ", text: "インシデントによってデータベースが被害を受けた場合の影響を最小にするために，規程に従ってデータのバックアップをとっている。" },
+          { label: "ウ", text: "インシデントの種類や発生箇所，影響度合いに関係なく，連絡・報告ルートが共通になっている。" },
+          { label: "エ", text: "全てのインシデントについて，インシデント記録を残し，責任者の承認を得ることが定められている。" }
+        ],
+        explanationHtml: `
+          <p>インシデントの連絡・報告ルート（エスカレーション経路）は、重大度や種類、影響範囲（個人情報漏えい時の外部機関への報告などを含む）に応じて適切に区分して定めておくべきです。全て一律に共通となっている状況（<strong>ウ</strong>）は不適切であり、指摘事項となります。</p>`
+      },
+      {
+        uid: "R5-10", year: "R5", yearLabel: "令和5年度", num: 10, section: "A",
+        category: "テクノロジ・ネットワーク", answer: "ア",
+        promptHtml: `<p class="leading-relaxed">HTTP の cookie に関する記述のうち，適切なものはどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "cookie に含まれる情報は HTTP ヘッダの一部として送信される。" },
+          { label: "イ", text: "cookie に含まれる情報は Web サーバだけに保存される。" },
+          { label: "ウ", text: "cookie に含まれる情報は Web ブラウザが全て暗号化して送信する。" },
+          { label: "エ", text: "クライアントが cookie に含まれる情報の有効期限を設定する。" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ア（正）</strong>：サーバからは <code>Set-Cookie</code> ヘッダ、クライアントからは <code>Cookie</code> ヘッダとして HTTP ヘッダの一部で送受信されます。</li>
+            <li><strong>イ（誤）</strong>：クライアント（Web ブラウザ）側に保存されます。</li>
+            <li><strong>ウ（誤）</strong>：ブラウザが自動で暗号化するわけではありません（HTTPS 通信で保護します）。</li>
+            <li><strong>エ（誤）</strong>：有効期限は Web サーバ側が指定します。</li>
+          </ul>`
+      },
+      {
+        uid: "R5-11", year: "R5", yearLabel: "令和5年度", num: 11, section: "A",
+        category: "ストラテジ・業務改善", answer: "イ",
+        promptHtml: `<p class="leading-relaxed">BPM の説明はどれか。</p>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "企業活動の主となる生産，物流，販売，財務，人事などの業務の情報を一元管理することによって，経営資源の全体最適を実現する。" },
+          { label: "イ", text: "業務プロセスに分析，設計，実行，改善のマネジメントサイクルを取り入れ，業務プロセスの改善見直しや最適なプロセスへの統合を継続的に実施する。" },
+          { label: "ウ", text: "顧客データベースを基に，商品の販売から保守サービス，問合せやクレームへの対応など顧客に関する業務プロセスを一貫して管理する。" },
+          { label: "エ", text: "部品の供給から製品の販売までの一連の業務プロセスの情報をリアルタイムで交換することによって，在庫の削減とリードタイムの短縮を実現する。" }
+        ],
+        explanationHtml: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ア</strong>：ERP / <strong>イ（正）</strong>：BPM（Business Process Management） / <strong>ウ</strong>：CRM / <strong>エ</strong>：SCM の説明です。</li>
+          </ul>`
+      },
+      {
+        uid: "R5-12", year: "R5", yearLabel: "令和5年度", num: 12, section: "A",
+        category: "ストラテジ・品質管理", answer: "イ",
+        promptHtml: `<p class="leading-relaxed">品質管理において，結果と原因との関連を整理して，魚の骨のような図にまとめたものはどれか。</p>`,
+        choiceType: "grid4",
+        choices: [
+          { label: "ア", text: "管理図" }, { label: "イ", text: "特性要因図" },
+          { label: "ウ", text: "パレート図" }, { label: "エ", text: "ヒストグラム" }
+        ],
+        explanationHtml: `
+          <p>結果（特性）と原因（要因）の関連を魚の骨のように整理した図は<strong>特性要因図（イ）</strong>（フィッシュボーンチャート）です。</p>`
+      },
+      {
+        uid: "R5-13", year: "R5", yearLabel: "令和5年度", num: 13, section: "B",
+        category: "科目B・リスクアセスメント", answer: "エ",
+        promptHtml: `
+          <div class="space-y-3 text-sm leading-relaxed">
+            <p>A 社は，分析・計測機器などの販売及び機器を利用した試料の分析受託業務を行う分析機器メーカーである。A 社では，図 1 の“情報セキュリティリスクアセスメント手順”に従い，年一度，情報セキュリティリスクアセスメントを行っている。</p>
+            <div class="doc-box">
+              <ul class="list-disc pl-5 space-y-1">
+                <li>情報資産の機密性，完全性，可用性の評価値は，それぞれ 0〜2 の 3 段階とする。</li>
+                <li>情報資産の機密性，完全性，可用性の評価値の最大値を，その情報資産の重要度とする。</li>
+                <li>脅威及び<ruby>脆<rt>ぜい</rt></ruby>弱性の評価値は，それぞれ 0〜2 の 3 段階とする。</li>
+                <li>情報資産ごとに，様々な脅威に対するリスク値を算出し，その最大値を当該情報資産のリスク値として情報資産管理台帳に記載する。ここで，情報資産の脅威ごとのリスク値は，次の式によって算出する。<br />
+                <span class="font-semibold">リスク値 ＝ 情報資産の重要度 × 脅威の評価値 × 脆弱性の評価値</span></li>
+                <li>情報資産のリスク値のしきい値を 5 とする。</li>
+                <li>情報資産ごとのリスク値がしきい値以下であれば受容可能なリスクとする。</li>
+                <li>情報資産ごとのリスク値がしきい値を超えた場合は，保有以外のリスク対応を行う。</li>
+              </ul>
+            </div>
+            <div class="text-xs font-semibold text-center text-[var(--muted-foreground)]">図 1　情報セキュリティリスクアセスメント手順</div>
+            <p>A 社の情報セキュリティリーダーである B さんは，年次の情報セキュリティリスクアセスメントを行い，結果を情報資産管理台帳に表 1 のとおり記載した。</p>
+            <div class="overflow-x-auto">
+              <div class="text-xs font-semibold text-center mb-1">表 1　A 社の情報資産管理台帳（抜粋）</div>
+              <table class="exam-table text-xs">
+                <thead>
+                  <tr>
+                    <th>情報資産</th>
+                    <th class="text-center">機密性</th>
+                    <th class="text-center">完全性</th>
+                    <th class="text-center">可用性</th>
+                    <th class="text-center">重要度</th>
+                    <th class="text-center">脅威</th>
+                    <th class="text-center">脆弱性</th>
+                    <th class="text-center">リスク値</th>
+                  </tr>
+                </thead>
+                <tbody class="font-mono tabular-nums">
+                  <tr><td class="font-sans">(一) 従業員の健康診断の情報</td><td class="text-center">2</td><td class="text-center">2</td><td class="text-center">2</td><td class="text-center text-[var(--muted-foreground)] font-sans">（省略）</td><td class="text-center">2</td><td class="text-center">2</td><td class="text-center text-[var(--muted-foreground)] font-sans">（省略）</td></tr>
+                  <tr><td class="font-sans">(二) 行動規範などの社内ルール</td><td class="text-center">1</td><td class="text-center">2</td><td class="text-center">1</td><td class="text-center text-[var(--muted-foreground)] font-sans">（省略）</td><td class="text-center">1</td><td class="text-center">1</td><td class="text-center text-[var(--muted-foreground)] font-sans">（省略）</td></tr>
+                  <tr><td class="font-sans">(三) 自社 Web サイトに掲載している会社情報</td><td class="text-center">0</td><td class="text-center">2</td><td class="text-center">2</td><td class="text-center text-[var(--muted-foreground)] font-sans">（省略）</td><td class="text-center">2</td><td class="text-center">2</td><td class="text-center text-[var(--muted-foreground)] font-sans">（省略）</td></tr>
+                  <tr><td class="font-sans">(四) 分析結果の精度を向上させるために開発した技術</td><td class="text-center">2</td><td class="text-center">2</td><td class="text-center">1</td><td class="text-center text-[var(--muted-foreground)] font-sans">（省略）</td><td class="text-center">2</td><td class="text-center">1</td><td class="text-center text-[var(--muted-foreground)] font-sans">（省略）</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="font-semibold">設問　表 1 中の各情報資産のうち，保有以外のリスク対応を行うべきものはどれか。該当するものだけを全て挙げた組合せを，解答群の中から選べ。</p>
+          </div>`,
+        choiceType: "grid2",
+        choices: [
+          { label: "ア", text: "(一)，(二)" }, { label: "イ", text: "(一)，(二)，(三)" },
+          { label: "ウ", text: "(一)，(二)，(四)" }, { label: "エ", text: "(一)，(三)" },
+          { label: "オ", text: "(一)，(三)，(四)" }, { label: "カ", text: "(一)，(四)" },
+          { label: "キ", text: "(二)，(三)" }, { label: "ク", text: "(二)，(三)，(四)" },
+          { label: "ケ", text: "(二)，(四)" }, { label: "コ", text: "(三)，(四)" }
+        ],
+        explanationHtml: `
+          <p class="mb-2">「重要度 ＝ max(機密性, 完全性, 可用性)」、「リスク値 ＝ 重要度 × 脅威 × 脆弱性」を計算し、しきい値 5 を超えるもの（6 以上）を選びます。</p>
+          <ul class="list-disc pl-5 space-y-1 font-mono text-xs sm:text-sm">
+            <li>(一)：重要度 2 × 脅威 2 × 脆弱性 2 ＝ <strong>8（＞5：対応必要）</strong></li>
+            <li>(二)：重要度 2 × 脅威 1 × 脆弱性 1 ＝ 2（≦5：受容可）</li>
+            <li>(三)：重要度 2 × 脅威 2 × 脆弱性 2 ＝ <strong>8（＞5：対応必要）</strong></li>
+            <li>(四)：重要度 2 × 脅威 2 × 脆弱性 1 ＝ 4（≦5：受容可）</li>
+          </ul>
+          <p class="mt-2">よって <strong>(一)，(三)（エ）</strong> が正解です。</p>`
+      },
+      {
+        uid: "R5-14", year: "R5", yearLabel: "令和5年度", num: 14, section: "B",
+        category: "科目B・バックアップ対策", answer: "オ",
+        promptHtml: `
+          <div class="space-y-3 text-sm leading-relaxed">
+            <p>A 社は旅行商品を販売しており，業務の中で顧客情報を取り扱っている。A 社が保有する顧客情報は，A 社のファイルサーバ 1 台に保存されている。ファイルサーバは，顧客情報を含むフォルダにある全てのデータを磁気テープに毎週土曜日にバックアップするよう設定されている。バックアップは 2 世代分が保存され，ファイルサーバの隣にあるキャビネットに保管されている。</p>
+            <p>A 社では年に一度，情報セキュリティに関するリスクの見直しを実施している。情報セキュリティリーダーである E 主任は，A 社のデータ保管に関するリスクを見直して図 1 にまとめた。</p>
+            <div class="doc-box">
+              <ol class="list-decimal pl-5 space-y-1">
+                <li class="text-[var(--muted-foreground)]">（省略）</li>
+                <li class="text-[var(--muted-foreground)]">（省略）</li>
+                <li class="text-[var(--muted-foreground)]">（省略）</li>
+                <li class="font-semibold">バックアップ対象とするフォルダの設定ミスによって，データが復旧できなくなる。</li>
+              </ol>
+            </div>
+            <div class="text-xs font-semibold text-center text-[var(--muted-foreground)]">図 1　A 社のデータ保管に関するリスク（抜粋）</div>
+            <p>E 主任は，図 1 の 4 のリスクを低減するための対策を検討し，効果が期待できるものを選んだ。</p>
+            <div class="doc-box space-y-1.5">
+              <p class="font-semibold">設問　次の対策のうち，効果が期待できるものを二つ挙げた組合せを，解答群の中から選べ。</p>
+              <ul class="space-y-1 pl-1">
+                <li><strong>(一)</strong> 週 1 回バックアップを取得する代わりに，毎日 1 回バックアップを取得して 7 世代分保存する。</li>
+                <li><strong>(二)</strong> バックアップ後に，磁気テープ中のファイルのリストと，ファイルサーバのバックアップ対象ファイルのリストとを比較し，合致しているかを確認する。</li>
+                <li><strong>(三)</strong> バックアップ対象とするフォルダの設定を，必ず 2 名で行うようにする。</li>
+                <li><strong>(四)</strong> バックアップ用の媒体を磁気テープから外付けハードディスクに変更する。</li>
+                <li><strong>(五)</strong> バックアップを二組み取得し，うち一組みを遠隔地に保管する。</li>
+              </ul>
+            </div>
+          </div>`,
+        choiceType: "grid2",
+        choices: [
+          { label: "ア", text: "(一)，(二)" }, { label: "イ", text: "(一)，(三)" },
+          { label: "ウ", text: "(一)，(四)" }, { label: "エ", text: "(一)，(五)" },
+          { label: "オ", text: "(二)，(三)" }, { label: "カ", text: "(二)，(四)" },
+          { label: "キ", text: "(二)，(五)" }, { label: "ク", text: "(三)，(四)" },
+          { label: "ケ", text: "(三)，(五)" }, { label: "コ", text: "(四)，(五)" }
+        ],
+        explanationHtml: `
+          <p class="mb-2">対象リスクは「<strong>バックアップ対象とするフォルダの設定ミス</strong>」です。</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>(二)（有効）</strong>：バックアップ後に実際のファイルリストと照合することで、設定ミスによる対象漏れを早期に発見できます。</li>
+            <li><strong>(三)（有効）</strong>：設定作業を必ず 2 名で行う（ダブルチェック）ことで、設定ミス自体の発生を防げます。</li>
+            <li>(一)・(四)・(五) は頻度・媒体・災害対策であり、フォルダ設定ミスに対する効果はありません。</li>
+          </ul>`
+      },
+      {
+        uid: "R5-15", year: "R5", yearLabel: "令和5年度", num: 15, section: "B",
+        category: "科目B・マルウェア感染対応", answer: "ウ",
+        promptHtml: `
+          <div class="space-y-3 text-sm leading-relaxed">
+            <p>消費者向けの化粧品販売を行う A 社では，電子メール（以下，メールという）の送受信にクラウドサービスプロバイダ B 社が提供するメールサービス（以下，B サービスという）を利用している。A 社が利用する B サービスのアカウントは，A 社の情報システム部が管理している。</p>
+            <h3 class="font-bold">〔B サービスでの認証〕</h3>
+            <p>B サービスでの認証は，利用者 ID とパスワードに加え，あらかじめ登録しておいたスマートフォンの認証アプリを利用した 2 要素認証である。入力された利用者 ID とパスワードが正しかったときは，スマートフォンに承認のリクエストが来る。リクエストを 1 分以内に承認した場合は，B サービスにログインできる。</p>
+            <h3 class="font-bold">〔社外のネットワークからの利用〕</h3>
+            <p>社外のネットワークから社内システム又はファイルサーバを利用する場合，従業員は貸与された PC から社内ネットワークに VPN 接続する。</p>
+            <h3 class="font-bold">〔PC でのマルウェア対策〕</h3>
+            <p>従業員に貸与された PC には，マルウェア対策ソフトが導入されており，マルウェア定義ファイルを毎日 16 時に更新するように設定されている。マルウェア対策ソフトは，毎日 17 時に，各 PC のマルウェア定義ファイルが更新されたかどうかをチェックし，更新されていない場合は情報システム部のセキュリティ担当者に更新されていないことをメールで知らせる。</p>
+            <h3 class="font-bold">〔メールに関する報告〕</h3>
+            <p>ある日の 15 時頃，販売促進部の情報セキュリティリーダーである C 課長は，在宅で勤務していた部下の D さんから，メールに関する報告を受けた。報告を図 1 に示す。</p>
+            <div class="doc-box">
+              <ul class="list-disc pl-5 space-y-1">
+                <li>販売促進キャンペーンを委託している E 社の F さんから 9 時 30 分にメールが届いた。</li>
+                <li>F さんとは直接会ったことがある。この数か月頻繁にやり取りもしていた。</li>
+                <li>そのメールは，これまでのメールに返信する形で作成されており，メールの本文には販売キャンペーンの内容や F さんがよく利用する挨拶文が記載されていた。</li>
+                <li>急ぎの対応を求める旨が記載されていたので，メールに添付されていたファイルを開いた。</li>
+                <li>メールの添付ファイルを開いた際，特に見慣れないエラーなどは発生せず，ファイルの内容も閲覧できた。</li>
+                <li>ファイルの内容を確認した後，返信した。</li>
+                <li>11 時頃，D さんのスマートフォンに，承認のリクエストが来たが，B サービスにログインしようとしたタイミングではなかったので，リクエストを承認しなかった。</li>
+                <li>12 時までと急いでいた割にその後の返信がなく不審に思ったので，14 時 50 分に F さんに電話で確認したところ，今日はメールを送っていないと言われた。</li>
+                <li>現在までのところ，PC の処理速度が遅くなったり，見慣れないウィンドウが表示されたりするなどの不具合や不審な事象は発生していない。</li>
+                <li>現在，PC は，インターネットには接続しているが，社内ネットワークへの VPN 接続は切断している。</li>
+                <li>D さんはすぐに会社に向かうことは可能で，D さんの自宅から会社までは 1 時間掛かる。</li>
+              </ul>
+            </div>
+            <div class="text-xs font-semibold text-center text-[var(--muted-foreground)]">図 1　D さんからの報告</div>
+            <p>C 課長は，すぐに PC を会社に持参し，オフラインでマルウェア対策ソフトの定義ファイルを最新版に更新した後，フルスキャンを実施するよう，D さんに指示をした。スキャンを実行した結果，D さんの PC からマルウェアが検出された。このマルウェアは，マルウェア対策ソフトのベンダーが 9 時に公開した最新の定義ファイルで検出可能であることが判明した。</p>
+            <p>A 社では，今回のマルウェア感染による情報セキュリティインシデントの問題点を整理し，再発を防止するための対策を講じることにした。</p>
+            <p class="font-semibold">設問　A 社が講じることにした対策はどれか。解答群のうち，最も適切なものを選べ。</p>
+          </div>`,
+        choiceType: "list",
+        choices: [
+          { label: "ア", text: "PC が起動したらすぐに自動的に VPN 接続するように，PC を構成する。" },
+          { label: "イ", text: "これまでメールをやり取りしたことがない差出人からメールを受信した場合は，添付されているファイルを開かず，すぐに削除するよう社内ルールに定める。" },
+          { label: "ウ", text: "マルウェア定義ファイルは，10 分ごとに更新されるように，マルウェア対策ソフトの設定を変更する。" },
+          { label: "エ", text: "マルウェア定義ファイルは，8 時にも更新されるように，マルウェア対策ソフトの設定を変更する。" },
+          { label: "オ", text: "メールに添付されたファイルを開く場合は，一旦 PC に保存し，マルウェア対策ソフトでスキャンを実行してから開くよう社内ルールに定める。" }
+        ],
+        explanationHtml: `
+          <p class="mb-2">今回のマルウェアは、ベンダーが<strong>9 時に公開した最新の定義ファイル</strong>で検出可能でしたが、A 社 PC の更新設定が毎日 16 時の 1 回だけだったため、9 時 30 分に受信したメール添付ファイルを検出できませんでした。</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ウ（正）</strong>：定義ファイルを 10 分ごとに高頻度で自動更新することで、9 時公開の定義ファイルを 9 時 30 分までに適用でき、感染を防止できます。</li>
+            <li><strong>ア（誤）</strong>：感染 PC が自動的に社内ネットワークへ接続され、被害が拡大する恐れがあります。</li>
+            <li><strong>イ（誤）</strong>：頻繁にやり取りしている F さんになりすました返信型メールであったため防げません。</li>
+            <li><strong>エ（誤）</strong>：8 時の更新では 9 時公開の定義ファイルを取得できません。</li>
+            <li><strong>オ（誤）</strong>：定義ファイル自体が古いままではスキャンしても検出できません。</li>
+          </ul>`
+      }
+    ];
+
+    // =========================================================================
+    // 状態管理（localStorage 永続化＋旧R8データ引き継ぎ）
+    // =========================================================================
+    const STORAGE_KEY = "sg_r05_r08_workbook_state_v1";
+    const LEGACY_R8_KEY = "sg_r08_workbook_state_v1";
+
+    function loadState() {
+      const defaults = {
+        view: "study",
+        currentUid: "R8-1",
+        yearFilter: "all",
+        filter: "all",
+        shuffled: false,
+        shuffleOrder: [],
+        allYearFilter: "all",
+        studyAnswers: {},
+        examScope: "all",
+        examAnswers: {},
+        examSubmitted: false,
+        examElapsedSec: 0,
+        flags: {}
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          return { ...defaults, ...JSON.parse(raw) };
+        }
+        // Migrate legacy R8-only state if present
+        const legacyRaw = localStorage.getItem(LEGACY_R8_KEY);
+        if (legacyRaw) {
+          const old = JSON.parse(legacyRaw);
+          const migrateMap = (obj) => {
+            const out = {};
+            if (!obj) return out;
+            Object.entries(obj).forEach(([k, v]) => {
+              out[`R8-${k}`] = v;
+            });
+            return out;
+          };
+          return {
+            ...defaults,
+            studyAnswers: migrateMap(old.studyAnswers),
+            flags: migrateMap(old.flags)
+          };
+        }
+      } catch (e) {}
+      return defaults;
+    }
+
+    let state = loadState();
+    let timerHandle = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // ユーティリティ
+    // =========================================================================
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function getQuestionByUid(uid) {
+      return QUESTIONS.find((q) => q.uid === uid) || QUESTIONS[0];
+    }
+
+    function getExamQuestions() {
+      if (state.examScope === "all") return QUESTIONS;
+      return QUESTIONS.filter((q) => q.year === state.examScope);
+    }
+
+    function getActiveAnswers() {
+      return state.view === "exam" ? state.examAnswers : state.studyAnswers;
+    }
+
+    function isRevealed(uid) {
+      if (state.view === "study") return Boolean(state.studyAnswers[uid]);
+      if (state.view === "exam") return state.examSubmitted;
+      return true;
+    }
+
+    function getFilteredQuestions() {
+      const answers = getActiveAnswers();
+      let pool = state.view === "exam"
+        ? getExamQuestions()
+        : (state.yearFilter === "all" ? QUESTIONS : QUESTIONS.filter((q) => q.year === state.yearFilter));
+
+      pool = pool.filter((q) => {
+        if (state.filter === "A") return q.section === "A";
+        if (state.filter === "B") return q.section === "B";
+        if (state.filter === "unanswered") return !answers[q.uid];
+        if (state.filter === "wrong") {
+          const ans = answers[q.uid];
+          return Boolean(ans) && ans !== q.answer && isRevealed(q.uid);
+        }
+        if (state.filter === "flagged") return Boolean(state.flags[q.uid]);
+        return true;
+      });
+
+      if (state.view === "study" && state.shuffled && state.shuffleOrder.length > 0) {
+        const rank = new Map(state.shuffleOrder.map((uid, i) => [uid, i]));
+        return [...pool].sort((a, b) => (rank.get(a.uid) ?? 999) - (rank.get(b.uid) ?? 999));
+      }
+      return pool;
+    }
+
+    function generateShuffleOrder() {
+      const uids = QUESTIONS.map((q) => q.uid);
+      for (let i = uids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [uids[i], uids[j]] = [uids[j], uids[i]];
+      }
+      return uids;
+    }
+
+    function startOrStopTimer() {
+      if (timerHandle) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+      }
+      if (state.view === "exam" && !state.examSubmitted) {
+        timerHandle = setInterval(() => {
+          state.examElapsedSec += 1;
+          const el = document.getElementById("exam-timer");
+          if (el) el.textContent = formatTime(state.examElapsedSec);
+          if (state.examElapsedSec % 5 === 0) saveState();
+        }, 1000);
+      }
+    }
+
+    // =========================================================================
+    // レンダリング
+    // =========================================================================
+    function renderHeader() {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        const active = btn.dataset.view === state.view;
+        btn.className = `tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+          active
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)]"
+        }`;
+      });
+
+      const statsEl = document.getElementById("header-stats");
+      const flaggedCount = Object.values(state.flags).filter(Boolean).length;
+
+      if (state.view === "exam") {
+        const examQs = getExamQuestions();
+        const answeredCount = examQs.filter((q) => Boolean(state.examAnswers[q.uid])).length;
+        if (!state.examSubmitted) {
+          statsEl.innerHTML = `
+            <span>解答済 <strong class="text-[var(--foreground)]">${answeredCount}/${examQs.length}</strong></span>
+            <span>要復習 <strong class="text-[var(--foreground)]">${flaggedCount}</strong></span>
+            <span class="font-mono">⏱ <strong class="text-[var(--foreground)]">${formatTime(state.examElapsedSec)}</strong></span>
+          `;
+        } else {
+          const correctCount = examQs.filter((q) => state.examAnswers[q.uid] === q.answer).length;
+          const rate = Math.round((correctCount / examQs.length) * 100);
+          statsEl.innerHTML = `
+            <span>模試結果 <strong class="text-[var(--success)]">${correctCount}/${examQs.length}</strong> (${rate}%)</span>
+            <span>要復習 <strong class="text-[var(--warning)]">${flaggedCount}</strong></span>
+          `;
+        }
+      } else {
+        const answeredCount = Object.keys(state.studyAnswers).length;
+        const correctCount = QUESTIONS.filter((q) => state.studyAnswers[q.uid] === q.answer).length;
+        const rate = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+        statsEl.innerHTML = `
+          <span>解答済 <strong class="text-[var(--foreground)]">${answeredCount}/${QUESTIONS.length}</strong></span>
+          <span>正解 <strong class="text-[var(--success)]">${correctCount}</strong> (${rate}%)</span>
+          <span>要復習 <strong class="text-[var(--warning)]">${flaggedCount}</strong></span>
+        `;
+      }
+    }
+
+    function renderSidebar() {
+      const navPanel = document.getElementById("nav-panel");
+      const stage = document.getElementById("stage");
+
+      if (state.view === "summary" || state.view === "all") {
+        navPanel.classList.add("lg:hidden", "hidden");
+        navPanel.classList.remove("sm:block");
+        stage.className = "lg:col-span-12 min-w-0 space-y-4";
+        return;
+      } else {
+        navPanel.classList.remove("lg:hidden");
+        navPanel.classList.add("sm:block");
+        stage.className = "lg:col-span-8 xl:col-span-9 min-w-0 space-y-4";
+      }
+
+      const yearWrap = document.getElementById("year-filter-wrap");
+      const shuffleWrap = document.getElementById("shuffle-wrap");
+      const examCtrl = document.getElementById("exam-sidebar-controls");
+
+      if (state.view === "exam") {
+        yearWrap.classList.add("hidden");
+        shuffleWrap.classList.add("hidden");
+        examCtrl.classList.remove("hidden");
+        document.getElementById("exam-scope-select").value = state.examScope;
+        document.getElementById("exam-timer").textContent = formatTime(state.examElapsedSec);
+        document.getElementById("btn-submit-exam").classList.toggle("hidden", state.examSubmitted);
+        document.getElementById("btn-restart-exam").classList.toggle("hidden", !state.examSubmitted);
+      } else {
+        yearWrap.classList.remove("hidden");
+        shuffleWrap.classList.remove("hidden");
+        examCtrl.classList.add("hidden");
+        const btnShuf = document.getElementById("btn-shuffle");
+        btnShuf.textContent = state.shuffled ? "ランダム出題中" : "順番どおり";
+        btnShuf.className = `px-2.5 py-1 rounded-md text-xs font-medium border transition-colors ${
+          state.shuffled
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+            : "border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+        }`;
+      }
+
+      // Year chips
+      document.querySelectorAll(".year-chip").forEach((btn) => {
+        const active = btn.dataset.year === state.yearFilter;
+        btn.className = `year-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors ${
+          active
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+            : "bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
+        }`;
+      });
+
+      // Filter chips
+      document.querySelectorAll(".filter-chip").forEach((btn) => {
+        const active = btn.dataset.filter === state.filter;
+        btn.className = `filter-chip px-2 py-1 rounded-md text-xs font-medium border transition-colors ${
+          active
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+            : "bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
+        }`;
+      });
+
+      const filtered = getFilteredQuestions();
+      const filteredSet = new Set(filtered.map((q) => q.uid));
+      document.getElementById("nav-count").textContent = `${filtered.length}問`;
+
+      const answers = getActiveAnswers();
+      const basePool = state.view === "exam"
+        ? getExamQuestions()
+        : (state.yearFilter === "all" ? QUESTIONS : QUESTIONS.filter((q) => q.year === state.yearFilter));
+
+      const yearsInPool = YEARS.filter((y) => basePool.some((q) => q.year === y.code));
+      const grid = document.getElementById("question-grid");
+
+      grid.innerHTML = yearsInPool.map((y) => {
+        const qs = basePool.filter((q) => q.year === y.code);
+        return `
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold text-[var(--muted-foreground)] flex items-center justify-between">
+              <span>${y.label}</span>
+              <span class="font-mono font-normal">${qs.filter((q) => Boolean(answers[q.uid])).length}/${qs.length}</span>
+            </div>
+            <div class="grid grid-cols-5 gap-1.5">
+              ${qs.map((q) => {
+                const inFilter = filteredSet.has(q.uid);
+                const isCurrent = q.uid === state.currentUid;
+                const ans = answers[q.uid];
+                const revealed = isRevealed(q.uid);
+                const flagged = Boolean(state.flags[q.uid]);
+
+                let statusClass = "bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]";
+                if (ans) {
+                  if (revealed) {
+                    statusClass = ans === q.answer
+                      ? "bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]"
+                      : "bg-[var(--error)] text-[var(--primary-foreground)] border-[var(--error)]";
+                  } else {
+                    statusClass = "bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--primary)]";
+                  }
+                }
+                const ringClass = isCurrent ? "ring-2 ring-[var(--primary)] ring-offset-1 ring-offset-[var(--card)]" : "";
+                const dimClass = inFilter ? "" : "opacity-30";
+
+                return `
+                  <button type="button" data-uid="${q.uid}"
+                    class="q-nav-btn relative h-8 rounded-md text-xs font-mono font-bold border transition-all ${statusClass} ${ringClass} ${dimClass}">
+                    ${q.num}
+                    ${flagged ? `<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[var(--warning)] border border-[var(--card)]" title="要復習"></span>` : ""}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".q-nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.currentUid = btn.dataset.uid;
+          saveState();
+          render();
+          if (window.innerWidth < 640) {
+            document.getElementById("nav-panel").classList.add("hidden");
+          }
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderChoiceOptions(q, selected, revealed, interactive = true) {
+      const badgeClass = (c) => {
+        if (revealed) {
+          if (c.label === q.answer) return "bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]";
+          if (selected === c.label && c.label !== q.answer) return "bg-[var(--error)] text-[var(--primary-foreground)] border-[var(--error)]";
+        }
+        if (selected === c.label) return "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]";
+        return "bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]";
+      };
+
+      const rowStyle = (c) => {
+        if (revealed) {
+          if (c.label === q.answer) return "border-[var(--success)] bg-[var(--content)] ring-1 ring-[var(--success)]";
+          if (selected === c.label && c.label !== q.answer) return "border-[var(--error)] bg-[var(--content)] ring-1 ring-[var(--error)]";
+        }
+        if (selected === c.label) return "border-[var(--primary)] bg-[var(--content)] ring-1 ring-[var(--primary)]";
+        return "border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)]";
+      };
+
+      const statusTag = (c) => {
+        if (!revealed) return "";
+        if (c.label === q.answer) return `<span class="ml-auto shrink-0 text-xs font-bold text-[var(--success)]">✓ 正解</span>`;
+        if (selected === c.label && c.label !== q.answer) return `<span class="ml-auto shrink-0 text-xs font-bold text-[var(--error)]">✕ あなたの解答</span>`;
+        return "";
+      };
+
+      if (q.choiceType === "table") {
+        const centerCls = q.tableCenter ? "text-center" : "text-left";
+        return `
+          <div class="space-y-1.5">
+            ${q.tableCaption ? `<div class="text-xs font-semibold text-[var(--muted-foreground)]">${q.tableCaption}</div>` : ""}
+            <div class="overflow-x-auto rounded-lg border border-[var(--border)]">
+              <table class="w-full border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-[var(--content)] border-b border-[var(--border)]">
+                    <th class="py-2 px-2.5 w-14 text-center font-semibold border-r border-[var(--border)]">選択</th>
+                    ${q.tableHeaders.map((h) => `<th class="py-2 px-3 ${centerCls} font-semibold border-r last:border-r-0 border-[var(--border)]">${h}</th>`).join("")}
+                    ${revealed ? `<th class="py-2 px-2 w-20 text-center font-semibold">判定</th>` : ""}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${q.choices.map((c) => {
+                    let trBg = "bg-[var(--card)] hover:bg-[var(--content)]";
+                    if (revealed) {
+                      if (c.label === q.answer) trBg = "bg-[var(--content)] font-semibold";
+                      else if (selected === c.label) trBg = "bg-[var(--content)]";
+                    } else if (selected === c.label) {
+                      trBg = "bg-[var(--content)]";
+                    }
+                    const clickable = interactive ? `data-choice="${c.label}" tabindex="0" role="button"` : "";
+                    return `
+                      <tr ${clickable} class="choice-btn border-b last:border-b-0 border-[var(--border)] ${trBg} ${interactive ? "cursor-pointer" : ""} transition-colors">
+                        <td class="py-2.5 px-2 text-center border-r border-[var(--border)] align-middle">
+                          <span class="inline-flex items-center justify-center w-7 h-7 rounded-md text-xs font-bold border ${badgeClass(c)}">${c.label}</span>
+                        </td>
+                        ${c.cols.map((col) => `<td class="py-2.5 px-3 ${centerCls} border-r last:border-r-0 border-[var(--border)] align-middle leading-relaxed">${col}</td>`).join("")}
+                        ${revealed ? `
+                          <td class="py-2.5 px-2 text-center align-middle whitespace-nowrap">
+                            ${c.label === q.answer ? `<span class="text-xs font-bold text-[var(--success)]">✓ 正解</span>`
+                              : selected === c.label ? `<span class="text-xs font-bold text-[var(--error)]">✕ 選択</span>` : ""}
+                          </td>
+                        ` : ""}
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      const gridCls = q.choiceType === "grid4" ? "grid grid-cols-2 sm:grid-cols-4 gap-2"
+        : q.choiceType === "grid2" ? "grid grid-cols-1 sm:grid-cols-2 gap-2" : "space-y-2";
+
+      return `
+        <div class="${gridCls}">
+          ${q.choices.map((c) => `
+            <button type="button" ${interactive ? `data-choice="${c.label}"` : "disabled"}
+              class="choice-btn choice-row w-full text-left flex items-start gap-3 p-3 rounded-lg border ${rowStyle(c)} ${interactive ? "cursor-pointer" : "cursor-default"}">
+              <span class="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-md text-xs font-bold border ${badgeClass(c)}">${c.label}</span>
+              <span class="text-sm leading-relaxed pt-0.5 ${c.mono ? "font-mono font-semibold" : ""}">${c.text}</span>
+              ${statusTag(c)}
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderQuestionView() {
+      const stage = document.getElementById("stage");
+      const filtered = getFilteredQuestions();
+
+      if (filtered.length === 0) {
+        stage.innerHTML = `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center space-y-3">
+            <p class="text-sm text-[var(--muted-foreground)]">現在の絞り込み条件に一致する問題がありません。</p>
+            <button id="btn-clear-filter" type="button"
+              class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+              絞り込みを解除する
+            </button>
+          </div>
+        `;
+        document.getElementById("btn-clear-filter")?.addEventListener("click", () => {
+          state.filter = "all";
+          saveState();
+          render();
+        });
+        return;
+      }
+
+      let q = filtered.find((item) => item.uid === state.currentUid);
+      if (!q) {
+        q = filtered[0];
+        state.currentUid = q.uid;
+      }
+
+      const answers = getActiveAnswers();
+      const selected = answers[q.uid];
+      const revealed = isRevealed(q.uid);
+      const flagged = Boolean(state.flags[q.uid]);
+
+      const idx = filtered.findIndex((item) => item.uid === q.uid);
+      const prevQ = idx > 0 ? filtered[idx - 1] : null;
+      const nextQ = idx < filtered.length - 1 ? filtered[idx + 1] : null;
+
+      let examBanner = "";
+      if (state.view === "exam" && state.examSubmitted) {
+        const examQs = getExamQuestions();
+        const totalCorrect = examQs.filter((item) => state.examAnswers[item.uid] === item.answer).length;
+        const pct = Math.round((totalCorrect / examQs.length) * 100);
+        const passed = pct >= 60;
+        const scopeLabel = state.examScope === "all" ? "全60問フル模試" : YEARS.find((y) => y.code === state.examScope)?.label;
+        examBanner = `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">模擬試験（${scopeLabel}）採点結果・経過時間 ${formatTime(state.examElapsedSec)}</div>
+              <div class="text-lg font-bold">
+                ${totalCorrect} / ${examQs.length} 問正解（<span class="${passed ? "text-[var(--success)]" : "text-[var(--error)]"}">${pct}%</span>）
+                <span class="ml-2 text-xs font-semibold px-2 py-0.5 rounded ${passed ? "bg-[var(--success)]" : "bg-[var(--error)]"} text-[var(--primary-foreground)]">
+                  ${passed ? "合格ライン（60%）達成" : "合格ライン（60%）未達"}
+                </span>
+              </div>
+            </div>
+            <button id="btn-stage-restart" type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90">
+              もう一度挑戦する
+            </button>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        ${examBanner}
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-5">
+          <!-- Meta Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">
+                ${q.yearLabel} 問 ${q.num}
+              </span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--content)] border border-[var(--border)]">
+                科目${q.section}
+              </span>
+              <span class="text-xs text-[var(--muted-foreground)]">${q.category}</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="btn-flag" type="button"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
+                  flagged
+                    ? "bg-[var(--warning)] text-[var(--primary-foreground)] border-[var(--warning)]"
+                    : "bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
+                }">
+                <svg class="w-3.5 h-3.5" fill="${flagged ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                </svg>
+                ${flagged ? "要復習済" : "要復習"}
+              </button>
+              ${state.view === "study" && selected ? `
+                <button id="btn-retry-q" type="button"
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)]">
+                  解き直す
+                </button>
+              ` : ""}
+            </div>
+          </div>
+
+          <!-- Prompt -->
+          <div class="text-sm sm:text-base">${q.promptHtml}</div>
+
+          <!-- Choices -->
+          <div class="space-y-2 pt-1">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">
+              ${state.view === "exam" && !state.examSubmitted ? "解答を選択してください（何度でも変更できます）" : "解答群"}
+            </div>
+            ${renderChoiceOptions(q, selected, revealed, !(state.view === "exam" && state.examSubmitted))}
+          </div>
+
+          <!-- Explanation -->
+          ${revealed ? `
+            <div class="rounded-xl border p-4 space-y-2 ${
+              selected === q.answer ? "border-[var(--success)] bg-[var(--content)]" : "border-[var(--error)] bg-[var(--content)]"
+            }">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold text-[var(--primary-foreground)] ${
+                  selected === q.answer ? "bg-[var(--success)]" : "bg-[var(--error)]"
+                }">
+                  ${selected === q.answer ? "正解！" : selected ? "不正解" : "未解答"}
+                </span>
+                <span class="text-sm font-bold">正解：${q.answer}</span>
+                ${selected && selected !== q.answer ? `<span class="text-xs text-[var(--muted-foreground)]">（あなたの解答：${selected}）</span>` : ""}
+              </div>
+              <div class="text-sm leading-relaxed pt-1 border-t border-[var(--card-border)]">
+                ${q.explanationHtml}
+              </div>
+            </div>
+          ` : ""}
+
+          <!-- Footer Nav -->
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-[var(--card-border)]">
+            <button id="btn-prev" type="button" ${prevQ ? "" : "disabled"}
+              class="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed">
+              ← 前の問題
+            </button>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">${idx + 1} / ${filtered.length}</span>
+            ${nextQ ? `
+              <button id="btn-next" type="button"
+                class="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+                次の問題 →
+              </button>
+            ` : state.view === "exam" && !state.examSubmitted ? `
+              <button id="btn-finish-inline" type="button"
+                class="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-xs font-bold bg-[var(--success)] text-[var(--primary-foreground)] hover:opacity-90">
+                採点する ✓
+              </button>
+            ` : `
+              <button id="btn-to-summary" type="button"
+                class="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+                成績を見る →
+              </button>
+            `}
+          </div>
+        </article>
+      `;
+
+      stage.querySelectorAll(".choice-btn").forEach((el) => {
+        const handler = () => {
+          const val = el.dataset.choice;
+          if (!val) return;
+          if (state.view === "exam") {
+            if (state.examSubmitted) return;
+            state.examAnswers[q.uid] = val;
+          } else {
+            state.studyAnswers[q.uid] = val;
+          }
+          saveState();
+          render();
+        };
+        el.addEventListener("click", handler);
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handler();
+          }
+        });
+      });
+
+      document.getElementById("btn-flag")?.addEventListener("click", () => {
+        state.flags[q.uid] = !state.flags[q.uid];
+        saveState();
+        render();
+      });
+
+      document.getElementById("btn-retry-q")?.addEventListener("click", () => {
+        delete state.studyAnswers[q.uid];
+        saveState();
+        render();
+      });
+
+      document.getElementById("btn-prev")?.addEventListener("click", () => {
+        if (prevQ) {
+          state.currentUid = prevQ.uid;
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      document.getElementById("btn-next")?.addEventListener("click", () => {
+        if (nextQ) {
+          state.currentUid = nextQ.uid;
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      document.getElementById("btn-finish-inline")?.addEventListener("click", submitExam);
+      document.getElementById("btn-stage-restart")?.addEventListener("click", restartExam);
+      document.getElementById("btn-to-summary")?.addEventListener("click", () => {
+        state.view = "summary";
+        saveState();
+        render();
+      });
+    }
+
+    function renderSummaryView() {
+      const stage = document.getElementById("stage");
+      const pct = (c, t) => (t > 0 ? Math.round((c / t) * 100) : 0);
+
+      function calcStats(qs, ansMap) {
+        const total = qs.length;
+        const answered = qs.filter((q) => Boolean(ansMap[q.uid])).length;
+        const correct = qs.filter((q) => ansMap[q.uid] === q.answer).length;
+        const secA = qs.filter((q) => q.section === "A");
+        const secB = qs.filter((q) => q.section === "B");
+        return {
+          total, answered, correct,
+          aCorrect: secA.filter((q) => ansMap[q.uid] === q.answer).length, aTotal: secA.length,
+          bCorrect: secB.filter((q) => ansMap[q.uid] === q.answer).length, bTotal: secB.length
+        };
+      }
+
+      const studyStats = calcStats(QUESTIONS, state.studyAnswers);
+      const examQs = getExamQuestions();
+      const examStats = calcStats(examQs, state.examAnswers);
+
+      const baseMap = Object.keys(state.studyAnswers).length > 0 ? state.studyAnswers : (state.examSubmitted ? state.examAnswers : {});
+      const catGroups = {};
+      QUESTIONS.forEach((q) => {
+        const key = q.category.split("・")[0];
+        if (!catGroups[key]) catGroups[key] = { total: 0, answered: 0, correct: 0 };
+        catGroups[key].total += 1;
+        if (baseMap[q.uid]) {
+          catGroups[key].answered += 1;
+          if (baseMap[q.uid] === q.answer) catGroups[key].correct += 1;
+        }
+      });
+
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold">一問一答モード 進捗（全60問）</h2>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">${studyStats.answered}/${studyStats.total} 解答済</span>
+            </div>
+            <div class="text-3xl font-bold tabular-nums">
+              ${studyStats.correct} <span class="text-sm font-normal text-[var(--muted-foreground)]">/ ${studyStats.total} 問正解（正答率 ${pct(studyStats.correct, studyStats.answered || 1)}%）</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]">
+              <div class="h-full bg-[var(--success)]" style="width: ${pct(studyStats.correct, studyStats.total)}%"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
+              <div class="doc-box py-2 px-3 flex justify-between"><span>科目A</span><strong class="font-mono">${studyStats.aCorrect}/${studyStats.aTotal}</strong></div>
+              <div class="doc-box py-2 px-3 flex justify-between"><span>科目B</span><strong class="font-mono">${studyStats.bCorrect}/${studyStats.bTotal}</strong></div>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold">模擬試験モード 結果</h2>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">
+                ${state.examSubmitted ? `採点済（${formatTime(state.examElapsedSec)}）` : `${examStats.answered}/${examStats.total} 解答中`}
+              </span>
+            </div>
+            ${state.examSubmitted ? `
+              <div class="text-3xl font-bold tabular-nums">
+                ${examStats.correct} <span class="text-sm font-normal text-[var(--muted-foreground)]">/ ${examStats.total} 問正解（${pct(examStats.correct, examStats.total)}%）</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]">
+                <div class="h-full ${pct(examStats.correct, examStats.total) >= 60 ? "bg-[var(--success)]" : "bg-[var(--error)]"}" style="width: ${pct(examStats.correct, examStats.total)}%"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
+                <div class="doc-box py-2 px-3 flex justify-between"><span>科目A</span><strong class="font-mono">${examStats.aCorrect}/${examStats.aTotal}</strong></div>
+                <div class="doc-box py-2 px-3 flex justify-between"><span>科目B</span><strong class="font-mono">${examStats.bCorrect}/${examStats.bTotal}</strong></div>
+              </div>
+            ` : `
+              <p class="text-sm text-[var(--muted-foreground)] py-3">全60問フル模試（本試験相当）または年度別15問模試で実力を測れます。</p>
+              <button id="btn-go-exam" type="button"
+                class="px-4 py-2 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+                模擬試験を始める
+              </button>
+            `}
+          </div>
+        </div>
+
+        <!-- Year-by-year Breakdown -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <h2 class="text-sm font-bold">年度別 達成状況（一問一答）</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            ${YEARS.map((y) => {
+              const yQs = QUESTIONS.filter((q) => q.year === y.code);
+              const ys = calcStats(yQs, state.studyAnswers);
+              return `
+                <button type="button" data-open-year="${y.code}"
+                  class="open-year-btn text-left doc-box hover:border-[var(--primary)] transition-colors space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold">${y.label}</span>
+                    <span class="text-xs font-mono text-[var(--muted-foreground)]">${ys.answered}/${ys.total}</span>
+                  </div>
+                  <div class="text-lg font-bold font-mono">
+                    ${ys.correct}/${ys.total} <span class="text-xs font-normal text-[var(--muted-foreground)]">(${pct(ys.correct, ys.answered || 1)}%)</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-[var(--card)] overflow-hidden border border-[var(--border)]">
+                    <div class="h-full bg-[var(--success)]" style="width: ${pct(ys.correct, ys.total)}%"></div>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <!-- Category Breakdown -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <h2 class="text-sm font-bold">分野別 正答状況</h2>
+          <div class="space-y-2.5">
+            ${Object.entries(catGroups).map(([cat, g]) => `
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-medium">${cat}</span>
+                  <span class="font-mono text-[var(--muted-foreground)]">${g.correct}/${g.total} 正解（解答済 ${g.answered}問・${pct(g.correct, g.answered || 1)}%）</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]">
+                  <div class="h-full bg-[var(--primary)]" style="width: ${pct(g.correct, g.total)}%"></div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- Per-question Table -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-bold">全60問 解答一覧</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">行をクリックするとその問題へ移動します</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="exam-table">
+              <thead>
+                <tr>
+                  <th class="w-20 text-center">年度・問</th>
+                  <th class="w-16 text-center">区分</th>
+                  <th>分野</th>
+                  <th class="w-14 text-center">正解</th>
+                  <th class="w-24 text-center">一問一答</th>
+                  <th class="w-24 text-center">模擬試験</th>
+                  <th class="w-14 text-center">復習</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${QUESTIONS.map((q) => {
+                  const sAns = state.studyAnswers[q.uid];
+                  const eAns = state.examSubmitted ? state.examAnswers[q.uid] : null;
+                  const fmtAns = (ans) => {
+                    if (!ans) return `<span class="text-[var(--muted-foreground)]">-</span>`;
+                    return ans === q.answer
+                      ? `<span class="font-bold text-[var(--success)]">〇 (${ans})</span>`
+                      : `<span class="font-bold text-[var(--error)]">✕ (${ans})</span>`;
+                  };
+                  return `
+                    <tr data-jump="${q.uid}" class="jump-row cursor-pointer hover:bg-[var(--content)] transition-colors">
+                      <td class="text-center font-mono font-bold">${q.year} 問${q.num}</td>
+                      <td class="text-center">科目${q.section}</td>
+                      <td>${q.category}</td>
+                      <td class="text-center font-bold">${q.answer}</td>
+                      <td class="text-center">${fmtAns(sAns)}</td>
+                      <td class="text-center">${state.examSubmitted ? fmtAns(eAns) : `<span class="text-[var(--muted-foreground)]">-</span>`}</td>
+                      <td class="text-center">${state.flags[q.uid] ? `<span class="text-[var(--warning)] font-bold">★</span>` : "-"}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("btn-go-exam")?.addEventListener("click", () => {
+        state.view = "exam";
+        saveState();
+        render();
+      });
+
+      stage.querySelectorAll(".open-year-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.yearFilter = btn.dataset.openYear;
+          state.filter = "all";
+          state.currentUid = `${btn.dataset.openYear}-1`;
+          state.view = "study";
+          saveState();
+          render();
+        });
+      });
+
+      stage.querySelectorAll(".jump-row").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          state.currentUid = tr.dataset.jump;
+          state.yearFilter = "all";
+          state.filter = "all";
+          state.view = "study";
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderAllView() {
+      const stage = document.getElementById("stage");
+      const list = state.allYearFilter === "all"
+        ? QUESTIONS
+        : QUESTIONS.filter((q) => q.year === state.allYearFilter);
+
+      stage.innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${[{ code: "all", label: "全60問" }, ...YEARS.map((y) => ({ code: y.code, label: `${y.label} (15問)` }))].map((opt) => `
+              <button type="button" data-allyear="${opt.code}"
+                class="all-year-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                  state.allYearFilter === opt.code
+                    ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+                    : "bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
+                }">
+                ${opt.label}
+              </button>
+            `).join("")}
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-toggle-all-exp" type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+              解答・解説を隠す / 表示
+            </button>
+            <button id="btn-print" type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+              印刷する
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          ${list.map((q) => `
+            <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">${q.yearLabel} 問 ${q.num}</span>
+                  <span class="text-xs font-medium px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">科目${q.section}</span>
+                  <span class="text-xs text-[var(--muted-foreground)]">${q.category}</span>
+                </div>
+                <span class="all-exp-block text-xs font-bold text-[var(--success)]">正解：${q.answer}</span>
+              </div>
+              <div class="text-sm">${q.promptHtml}</div>
+              <div>${renderChoiceOptions(q, null, false, false)}</div>
+              <div class="all-exp-block rounded-lg border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-1.5 text-sm">
+                <div class="font-bold text-[var(--success)]">正解：${q.answer}</div>
+                <div class="leading-relaxed">${q.explanationHtml}</div>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `;
+
+      stage.querySelectorAll(".all-year-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.allYearFilter = btn.dataset.allyear;
+          saveState();
+          renderAllView();
+        });
+      });
+
+      let showExp = true;
+      document.getElementById("btn-toggle-all-exp")?.addEventListener("click", () => {
+        showExp = !showExp;
+        stage.querySelectorAll(".all-exp-block").forEach((el) => {
+          el.classList.toggle("hidden", !showExp);
+        });
+      });
+
+      document.getElementById("btn-print")?.addEventListener("click", () => window.print());
+    }
+
+    function submitExam() {
+      const examQs = getExamQuestions();
+      const unanswered = examQs.filter((q) => !state.examAnswers[q.uid]).length;
+      if (unanswered > 0) {
+        if (!confirm(`未解答の問題が ${unanswered} 問あります。このまま採点してよろしいですか？`)) return;
+      }
+      state.examSubmitted = true;
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function restartExam() {
+      state.examAnswers = {};
+      state.examSubmitted = false;
+      state.examElapsedSec = 0;
+      const examQs = getExamQuestions();
+      state.currentUid = examQs[0]?.uid || "R8-1";
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function render() {
+      renderHeader();
+      renderSidebar();
+      if (state.view === "study" || state.view === "exam") {
+        renderQuestionView();
+      } else if (state.view === "summary") {
+        renderSummaryView();
+      } else {
+        renderAllView();
+      }
+      startOrStopTimer();
+    }
+
+    // =========================================================================
+    // イベント登録
+    // =========================================================================
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.view = btn.dataset.view;
+        if (state.view === "exam") {
+          const examQs = getExamQuestions();
+          if (!examQs.some((q) => q.uid === state.currentUid)) {
+            state.currentUid = examQs[0].uid;
+          }
+        }
+        saveState();
+        render();
+      });
+    });
+
+    document.querySelectorAll(".year-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.yearFilter = btn.dataset.year;
+        const filtered = getFilteredQuestions();
+        if (filtered.length > 0 && !filtered.some((q) => q.uid === state.currentUid)) {
+          state.currentUid = filtered[0].uid;
+        }
+        saveState();
+        render();
+      });
+    });
+
+    document.querySelectorAll(".filter-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        const filtered = getFilteredQuestions();
+        if (filtered.length > 0 && !filtered.some((q) => q.uid === state.currentUid)) {
+          state.currentUid = filtered[0].uid;
+        }
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("btn-shuffle")?.addEventListener("click", () => {
+      state.shuffled = !state.shuffled;
+      if (state.shuffled) {
+        state.shuffleOrder = generateShuffleOrder();
+        const filtered = getFilteredQuestions();
+        if (filtered.length > 0) state.currentUid = filtered[0].uid;
+      }
+      saveState();
+      render();
+    });
+
+    document.getElementById("exam-scope-select")?.addEventListener("change", (e) => {
+      const nextScope = e.target.value;
+      if (Object.keys(state.examAnswers).length > 0 && !state.examSubmitted) {
+        if (!confirm("模擬試験セットを切り替えると、現在の模擬試験の解答状況がリセットされます。よろしいですか？")) {
+          e.target.value = state.examScope;
+          return;
+        }
+      }
+      state.examScope = nextScope;
+      state.examAnswers = {};
+      state.examSubmitted = false;
+      state.examElapsedSec = 0;
+      const examQs = getExamQuestions();
+      state.currentUid = examQs[0]?.uid || "R8-1";
+      saveState();
+      render();
+    });
+
+    document.getElementById("btn-toggle-nav")?.addEventListener("click", () => {
+      document.getElementById("nav-panel").classList.toggle("hidden");
+    });
+
+    document.getElementById("btn-submit-exam")?.addEventListener("click", submitExam);
+    document.getElementById("btn-restart-exam")?.addEventListener("click", restartExam);
+
+    document.getElementById("btn-reset")?.addEventListener("click", () => {
+      if (!confirm("すべての解答履歴・模擬試験の結果・要復習フラグをリセットしますか？")) return;
+      state = {
+        view: state.view,
+        currentUid: "R8-1",
+        yearFilter: "all",
+        filter: "all",
+        shuffled: false,
+        shuffleOrder: [],
+        allYearFilter: "all",
+        studyAnswers: {},
+        examScope: state.examScope,
+        examAnswers: {},
+        examSubmitted: false,
+        examElapsedSec: 0,
+        flags: {}
+      };
+      saveState();
+      render();
+    });
+
+    function updateThemeUi() {
+      const isDark = document.documentElement.classList.contains("dark");
+      const icon = document.getElementById("theme-icon");
+      const label = document.getElementById("theme-label");
+      if (icon) icon.textContent = isDark ? "☀️" : "🌙";
+      if (label) label.textContent = isDark ? "ライト" : "ダーク";
+    }
+
+    document.getElementById("btn-theme")?.addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      try { localStorage.setItem("sg_theme_v1", isDark ? "dark" : "light"); } catch (e) {}
+      updateThemeUi();
+    });
+    updateThemeUi();
+
+    // 初期描画
+    render();
+  </script>
+</body>
+</html>
