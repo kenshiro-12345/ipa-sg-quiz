@@ -274,15 +274,38 @@
           </div>
           <div class="flex items-center justify-between text-xs">
             <span class="text-[var(--muted-foreground)]">経過時間</span>
-            <span id="exam-timer" class="font-mono font-semibold text-[var(--foreground)]">00:00</span>
+            <span class="inline-flex items-center gap-1.5">
+              <span id="exam-paused-badge" class="hidden px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--warning)] text-[var(--primary-foreground)]">一時停止中</span>
+              <span id="exam-timer" class="font-mono font-semibold text-[var(--foreground)]">00:00</span>
+            </span>
           </div>
-          <button id="btn-submit-exam" type="button"
-            class="w-full py-2.5 lg:py-2 px-3 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity">
-            試験を終了して採点する
+          <button id="btn-start-exam" type="button"
+            class="hidden w-full py-2.5 lg:py-2 px-3 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity">
+            ▶ 試験をスタートする
           </button>
+          <div id="exam-running-actions" class="hidden space-y-2">
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="btn-pause-exam" type="button"
+                class="py-2 px-2.5 rounded-lg text-xs font-semibold bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] hover:opacity-90 transition-opacity">
+                ⏸ 一時停止
+              </button>
+              <button id="btn-resume-exam" type="button"
+                class="hidden py-2 px-2.5 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity">
+                ▶ 再開する
+              </button>
+              <button id="btn-abort-exam" type="button"
+                class="py-2 px-2.5 rounded-lg text-xs font-semibold bg-[var(--content)] text-[var(--error)] border border-[var(--border)] hover:opacity-90 transition-opacity">
+                終了（中止）
+              </button>
+            </div>
+            <button id="btn-submit-exam" type="button"
+              class="w-full py-2.5 lg:py-2 px-3 rounded-lg text-xs font-bold bg-[var(--success)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity">
+              試験を終了して採点する
+            </button>
+          </div>
           <button id="btn-restart-exam" type="button"
             class="hidden w-full py-2.5 lg:py-2 px-3 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition-opacity">
-            模擬試験をやり直す
+            新しい模試を始める
           </button>
         </div>
 
@@ -649,7 +672,7 @@
       {"uid": "P3-37", "year": "P3", "yearLabel": "予想問題3", "num": 37, "section": "A", "category": "法務・契約", "answer": "ア", "promptHtml": "<p class=\"leading-relaxed\">ボリュームライセンス契約を説明したものはどれか。</p>", "choiceType": "list", "choices": [{"label": "ア", "text": "企業などソフトウェアの大量購入者向けに，マスタを提供して，インストールできる許諾数をあらかじめ取り決める契約"}, {"label": "イ", "text": "使用場所を限定した契約であり，特定の施設の中であれば台数や人数に制限なく使用が許される契約"}, {"label": "ウ", "text": "ソフトウェアをインターネットからダウンロードしたとき画面に表示される契約内容に同意すると指定することで，使用が許される契約"}, {"label": "エ", "text": "標準の使用許諾条件を定め，その範囲で一定量のパッケージの包装を解いたときに，権利者と購入者との間に使用許諾契約が自動的に成立したとみなす契約"}], "explanationHtml": "<p class=\"mb-3\"><strong>ボリュームライセンス契約</strong>：大量導入する企業等向けに許諾数をまとめて契約する形態です。</p><ul class=\"list-none pl-0 space-y-1\"><li><strong>イ</strong>：サイトライセンス契約</li><li><strong>ウ</strong>：クリックラップ契約</li><li><strong>エ</strong>：シュリンクラップ契約</li></ul>"},
       {"uid": "P3-38", "year": "P3", "yearLabel": "予想問題3", "num": 38, "section": "A", "category": "テクノロジ・データベース", "answer": "イ", "promptHtml": "<p class=\"leading-relaxed\">関係データベースの表を正規化することによって得られる効果として，適切なものはどれか。</p>", "choiceType": "list", "choices": [{"label": "ア", "text": "使用頻度の高いデータを同じ表にまとめて，更新時のディスクアクセス回数を減らすことができる。"}, {"label": "イ", "text": "データの重複を排除して，更新時におけるデータの不整合の発生を防止することができる。"}, {"label": "ウ", "text": "表の大きさを均等にすることで，主記憶の使用効率を向上させることができる。"}, {"label": "エ", "text": "表の数を減らすことで，問合せへの応答時間を短縮することができる。"}], "explanationHtml": "<p>関係データベースの<strong>正規化（イ）</strong>は、表を適切に分割してデータの重複（冗長性）を排除し、更新・削除時のデータ不整合（更新時異常）を防ぐために行います。</p>"},
       {"uid": "P3-39", "year": "P3", "yearLabel": "予想問題3", "num": 39, "section": "A", "category": "テクノロジ・データベース", "answer": "ア", "promptHtml": "<p class=\"leading-relaxed mb-3\">DBMSをシステム障害発生後に再立上げするとき，前進復帰（ロールフォワード）すべきトランザクションと後退復帰（ロールバック）すべきトランザクションの組合せとして，適切なものはどれか。ここで，トランザクションの中で実行される処理内容は次のとおりとする。</p><div class=\"overflow-x-auto mb-3\"><table class=\"exam-table text-xs sm:text-sm\"><thead><tr><th class=\"text-center\">トランザクション</th><th class=\"text-center\">データベースに対する Read 回数 と Write 回数</th></tr></thead><tbody class=\"font-mono\"><tr><td class=\"text-center\">T1，T2</td><td class=\"text-center\">Read 10，Write 20</td></tr><tr><td class=\"text-center\">T3，T4</td><td class=\"text-center\">Read 100</td></tr><tr><td class=\"text-center\">T5，T6</td><td class=\"text-center\">Read 20，Write 10</td></tr></tbody></table></div><div class=\"doc-box overflow-x-auto\"><svg viewBox=\"0 0 460 220\" class=\"w-full max-w-md mx-auto h-auto text-[var(--foreground)]\" role=\"img\" aria-label=\"チェックポイントとトランザクションのタイムライン\"><line x1=\"70\" y1=\"22\" x2=\"420\" y2=\"22\" stroke=\"currentColor\" stroke-width=\"1.5\"/><polygon points=\"424,22 414,17 414,27\" fill=\"currentColor\"/><text x=\"398\" y=\"14\" font-size=\"11\" fill=\"currentColor\">時間</text><rect x=\"185\" y=\"30\" width=\"30\" height=\"140\" fill=\"var(--card)\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"200\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">チ</text><text x=\"200\" y=\"65\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">ェ</text><text x=\"200\" y=\"78\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">ッ</text><text x=\"200\" y=\"91\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">ク</text><text x=\"200\" y=\"104\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">ポ</text><text x=\"200\" y=\"117\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">イ</text><text x=\"200\" y=\"130\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">ン</text><text x=\"200\" y=\"143\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\">ト</text><line x1=\"365\" y1=\"24\" x2=\"365\" y2=\"175\" stroke=\"var(--error)\" stroke-width=\"2\"/><text x=\"382\" y=\"95\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--error)\">障害</text><text x=\"382\" y=\"110\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--error)\">発生</text><text x=\"45\" y=\"48\" font-size=\"12\" font-family=\"monospace\" fill=\"currentColor\">T1</text><line x1=\"80\" y1=\"44\" x2=\"165\" y2=\"44\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"165\" cy=\"44\" r=\"4\" fill=\"currentColor\"/><text x=\"45\" y=\"71\" font-size=\"12\" font-family=\"monospace\" fill=\"currentColor\">T2</text><line x1=\"110\" y1=\"67\" x2=\"280\" y2=\"67\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"280\" cy=\"67\" r=\"4\" fill=\"currentColor\"/><text x=\"45\" y=\"94\" font-size=\"12\" font-family=\"monospace\" fill=\"currentColor\">T3</text><line x1=\"150\" y1=\"90\" x2=\"365\" y2=\"90\" stroke=\"currentColor\" stroke-width=\"1.8\"/><text x=\"45\" y=\"117\" font-size=\"12\" font-family=\"monospace\" fill=\"currentColor\">T4</text><line x1=\"80\" y1=\"113\" x2=\"365\" y2=\"113\" stroke=\"currentColor\" stroke-width=\"1.8\"/><text x=\"45\" y=\"140\" font-size=\"12\" font-family=\"monospace\" fill=\"currentColor\">T5</text><line x1=\"230\" y1=\"136\" x2=\"325\" y2=\"136\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"325\" cy=\"136\" r=\"4\" fill=\"currentColor\"/><text x=\"45\" y=\"163\" font-size=\"12\" font-family=\"monospace\" fill=\"currentColor\">T6</text><line x1=\"245\" y1=\"159\" x2=\"365\" y2=\"159\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"90\" y1=\"192\" x2=\"155\" y2=\"192\" stroke=\"currentColor\" stroke-width=\"1.8\"/><text x=\"165\" y=\"196\" font-size=\"11\" fill=\"var(--muted-foreground)\">はコミットされていないトランザクションを示す。</text><line x1=\"90\" y1=\"210\" x2=\"155\" y2=\"210\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"155\" cy=\"210\" r=\"4\" fill=\"currentColor\"/><text x=\"165\" y=\"214\" font-size=\"11\" fill=\"var(--muted-foreground)\">はコミットされたトランザクションを示す。</text></svg></div>", "choiceType": "table", "tableHeaders": ["前進復帰", "後退復帰"], "tableCenter": true, "choices": [{"label": "ア", "cols": ["T2，T5", "T6"]}, {"label": "イ", "cols": ["T2，T5", "T3，T6"]}, {"label": "ウ", "cols": ["T1，T2，T5", "T6"]}, {"label": "エ", "cols": ["T1，T2，T5", "T3，T6"]}], "explanationHtml": "<ul class=\"list-none pl-0 space-y-1\"><li>まず <strong>T3・T4 は Read のみ</strong>（データ更新なし）なので復帰処理は不要です。</li><li><strong>T1</strong> はチェックポイント前にコミット済みなので DB に反映済み（対象外）。</li><li><strong>前進復帰（ロールフォワード）</strong>：チェックポイント後にコミットされた更新トランザクション → <strong>T2，T5</strong>。</li><li><strong>後退復帰（ロールバック）</strong>：障害発生時に未コミットの更新トランザクション → <strong>T6</strong>。</li></ul><p class=\"mt-1\">よって <strong>ア</strong> が正解です。</p>"},
-      {"uid": "P3-40", "year": "P3", "yearLabel": "予想問題3", "num": 40, "section": "A", "category": "テクノロジ・ネットワーク", "answer": "エ", "promptHtml": "<p class=\"leading-relaxed\">TCP/IPネットワークでDNSが果たす役割はどれか。</p>", "choiceType": "list", "choices": [{"label": "ア", "text": "PCやプリンタなどからのIPアドレス付与の要求に対し，サーバに登録してあるIPアドレスの中から使用されていないIPアドレスを割り当てる。"}, {"label": "イ", "text": "サーバにあるプログラムを，サーバのIPアドレスを意識することなく，プログラム名の指定だけで呼び出すようにする。"}, {"label": "ウ", "text": "社内のプライベートIPアドレスをグローバルIPアドレスに変換し，インターネットへのアクセスを可能にする。"}, {"label": "エ", "text": "ドメイン名やホスト名などとIPアドレスとを対応付ける。"}], "explanationHtml": "<p class=\"mb-3\"><strong>DNS（Domain Name System）</strong>：ドメイン名・ホスト名と IP アドレスを対応付ける（名前解決）仕組みです。</p><ul class=\"list-none pl-0 space-y-1\"><li><strong>ア</strong>：DHCP（Dynamic Host Configuration Protocol）</li><li><strong>ウ</strong>：NAT（Network Address Translation）</li></ul>"},
+      {"uid": "P3-40", "year": "P3", "yearLabel": "予想問題3", "num": 40, "section": "A", "category": "テクノロジ・ネットワーク", "answer": "エ", "promptHtml": "<p class=\"leading-relaxed\">TCP/IPネットワークでDNSが果たす役割はどれか。</p>", "choiceType": "list", "choices": [{"label": "ア", "text": "PCやプリンタなどからのIPアドレス付与の要求に対し，サーバに登録してあるIPアドレスの中から使用されていないIPアドレスを割り当てる。"}, {"label": "イ", "text": "サーバにあるプログラムを，サーバのIPアドレスを意識することなく，プログラム名の指定だけで呼び出すようにする。"}, {"label": "ウ", "text": "社内のプライベートIPアドレスをグローバルIPアドレスに変換し，インターネットへのアクセスを可能にする。"}, {"label": "エ", "text": "ドメイン名やホスト名などとIPアドレスとを対応付ける。"}], "explanationHtml": "<p class=\"mb-3\"><strong>DNS（Domain Name System）</strong>：ドメイン名・ホスト名と IP アドレスを対応付ける（名前解決）仕組みです。</p><ul class=\"list-none pl-0 space-y-1\"><li><strong>ア</strong>：DHCP（Dynamic Host Configuration Protocol）</li><li><strong>イ</strong>：RPC（Remote Procedure Call／遠隔手続き呼出し）</li><li><strong>ウ</strong>：NAT（Network Address Translation）</li></ul>"},
       {"uid": "P3-41", "year": "P3", "yearLabel": "予想問題3", "num": 41, "section": "A", "category": "セキュリティ・メール", "answer": "エ", "promptHtml": "<p class=\"leading-relaxed\">電子メールの内容の機密性を高めるために用いられるプロトコルはどれか。</p>", "choiceType": "grid4", "choices": [{"label": "ア", "text": "IMAP4"}, {"label": "イ", "text": "POP3"}, {"label": "ウ", "text": "SMTP"}, {"label": "エ", "text": "S/MIME"}], "explanationHtml": "<p class=\"mb-3\"><strong>S/MIME（Secure/Multipurpose Internet Mail Extensions）</strong>：電子メールの本文・添付ファイルを暗号化（機密性確保）し、デジタル署名（完全性・送信元認証）を付加するための規格です。</p><ul class=\"list-none pl-0 space-y-1\"><li><strong>ア：IMAP4（Internet Message Access Protocol version 4）</strong>：メールをサーバ上で管理したままフォルダ分類や閲覧を行える、電子メールの<strong>受信</strong>プロトコルです。</li><li><strong>イ：POP3（Post Office Protocol version 3）</strong>：メールサーバからクライアント端末へメールをダウンロードして管理する、電子メールの<strong>受信</strong>プロトコルです。</li><li><strong>ウ：SMTP（Simple Mail Transfer Protocol）</strong>：クライアントからサーバ、またはサーバ間で電子メールを<strong>送信・転送</strong>するためのプロトコルです。</li></ul>"},
       {"uid": "P3-42", "year": "P3", "yearLabel": "予想問題3", "num": 42, "section": "A", "category": "マネジメント・プロジェクト管理", "answer": "イ", "promptHtml": "<p class=\"leading-relaxed\">プロジェクトスコープマネジメントにおいて，WBS作成のプロセスで行うことはどれか。</p>", "choiceType": "list", "choices": [{"label": "ア", "text": "作業の工数を算定して，コストを見積もる。"}, {"label": "イ", "text": "作業を階層的に細分化する。"}, {"label": "ウ", "text": "作業を順序付けして，スケジュールとして組み立てる。"}, {"label": "エ", "text": "成果物を生成するためのアクティビティを定義する。"}], "explanationHtml": "<p class=\"mb-3\"><strong>WBS（Work Breakdown Structure）作成</strong>：プロジェクトスコープマネジメントにおいて、成果物や作業を管理可能な単位まで階層的に細分化する作業です。</p><ul class=\"list-none pl-0 space-y-1\"><li><strong>ア</strong>：プロジェクトコストマネジメント（コスト見積り）で行う作業です。</li><li><strong>ウ</strong>：プロジェクトタイムマネジメント（スケジュール作成）で行う作業です。</li><li><strong>エ</strong>：プロジェクトタイムマネジメント（アクティビティ定義）で行う作業です。</li></ul>"},
       {"uid": "P3-43", "year": "P3", "yearLabel": "予想問題3", "num": 43, "section": "A", "category": "マネジメント・システム運用", "answer": "ウ", "promptHtml": "<p class=\"leading-relaxed\">システムの移行方式の一つである一斉移行方式の特徴として，最も適切なものはどれか。</p>", "choiceType": "list", "choices": [{"label": "ア", "text": "新旧システム間を接続するアプリケーションが必要となる。"}, {"label": "イ", "text": "新旧システムを並行させて運用し，ある時点で新システムに移行する。"}, {"label": "ウ", "text": "新システムへの移行時のトラブルの影響が大きい。"}, {"label": "エ", "text": "並行して稼働させるための運用コストが発生する。"}], "explanationHtml": "<p><strong>一斉移行方式（ウ）</strong>は旧システムから新システムへ一度に切り替えるため、移行期間は短く並行運用コストはかかりませんが、万一トラブルが発生した際の業務影響が大きい特徴があります（アは段階移行、イ・エは並行移行の特徴）。</p>"},
@@ -684,6 +707,8 @@
         studyPrevAnswers: {},
         examScope: "public",
         examAnswers: {},
+        examStarted: false,
+        examPaused: false,
         examSubmitted: false,
         examElapsedSec: 0,
         flags: {}
@@ -691,7 +716,14 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const merged = { ...defaults, ...JSON.parse(raw) };
+          const parsed = JSON.parse(raw);
+          const merged = { ...defaults, ...parsed };
+          if (typeof parsed.examStarted !== "boolean") {
+            merged.examStarted = Boolean(merged.examSubmitted || Object.keys(merged.examAnswers || {}).length > 0);
+          }
+          if (merged.examStarted && !merged.examSubmitted) {
+            merged.examPaused = true;
+          }
           if (merged.filter === "A" || merged.filter === "B") {
             merged.categoryFilter = merged.filter;
             merged.filter = "all";
@@ -794,6 +826,8 @@
         state.examAnswers = { ...(data.examAnswers || {}) };
         state.examSubmitted = Boolean(data.examSubmitted);
         state.examElapsedSec = Number(data.examElapsedSec || 0);
+        state.examStarted = Boolean(state.examSubmitted || Object.keys(state.examAnswers).length > 0);
+        state.examPaused = Boolean(state.examStarted && !state.examSubmitted);
       } else {
         state.studyAnswers = { ...(state.studyAnswers || {}), ...(data.studyAnswers || {}) };
         state.studyPrevAnswers = { ...(state.studyPrevAnswers || {}), ...(data.studyPrevAnswers || {}) };
@@ -807,6 +841,10 @@
           state.examAnswers = { ...(state.examAnswers || {}), ...(data.examAnswers || {}) };
           state.examSubmitted = Boolean(state.examSubmitted || data.examSubmitted);
           state.examElapsedSec = Math.max(state.examElapsedSec || 0, Number(data.examElapsedSec || 0));
+          state.examStarted = Boolean(state.examSubmitted || Object.keys(state.examAnswers).length > 0);
+          if (state.examStarted && !state.examSubmitted && state.view !== "exam") {
+            state.examPaused = true;
+          }
         }
       }
       saveState(skipCloudPush);
@@ -1067,11 +1105,16 @@
         clearInterval(timerHandle);
         timerHandle = null;
       }
-      if (state.view === "exam" && !state.examSubmitted) {
+      if (state.view === "exam" && state.examStarted && !state.examPaused && !state.examSubmitted) {
         timerHandle = setInterval(() => {
           state.examElapsedSec += 1;
+          const formatted = formatTime(state.examElapsedSec);
           const el = document.getElementById("exam-timer");
-          if (el) el.textContent = formatTime(state.examElapsedSec);
+          if (el) el.textContent = formatted;
+          const liveEl = document.getElementById("exam-live-timer");
+          if (liveEl) liveEl.textContent = formatted;
+          const headerEl = document.getElementById("exam-header-timer");
+          if (headerEl) headerEl.textContent = formatted;
           if (state.examElapsedSec % 5 === 0) saveState();
         }, 1000);
       }
@@ -1114,11 +1157,16 @@
       if (state.view === "exam") {
         const examQs = getExamQuestions();
         const answeredCount = examQs.filter((q) => Boolean(state.examAnswers[q.uid])).length;
-        if (!state.examSubmitted) {
+        if (!state.examStarted && !state.examSubmitted) {
+          statsEl.innerHTML = `
+            <span>模試待機中 <strong class="text-[var(--foreground)]">${examQs.length}問</strong></span>
+            <span>要復習 <strong class="text-[var(--warning)]">${flaggedCount}</strong></span>
+          `;
+        } else if (!state.examSubmitted) {
           statsEl.innerHTML = `
             <span>解答済 <strong class="text-[var(--foreground)]">${answeredCount}/${examQs.length}</strong></span>
-            <span>要復習 <strong class="text-[var(--foreground)]">${flaggedCount}</strong></span>
-            <span class="font-mono">⏱ <strong class="text-[var(--foreground)]">${formatTime(state.examElapsedSec)}</strong></span>
+            <span>${state.examPaused ? `<strong class="text-[var(--warning)]">一時停止中</strong>` : `要復習 <strong class="text-[var(--warning)]">${flaggedCount}</strong>`}</span>
+            <span class="font-mono">⏱ <strong id="exam-header-timer" class="text-[var(--foreground)]">${formatTime(state.examElapsedSec)}</strong></span>
           `;
         } else {
           const correctCount = examQs.filter((q) => state.examAnswers[q.uid] === q.answer).length;
@@ -1145,6 +1193,8 @@
       const stage = document.getElementById("stage");
       const bottomBar = document.getElementById("mobile-bottom-bar");
 
+      const examIsWaitingOrPaused = state.view === "exam" && !state.examSubmitted && (!state.examStarted || state.examPaused);
+
       if (state.view === "summary" || state.view === "all") {
         navPanel.classList.add("lg:hidden", "hidden");
         navPanel.classList.remove("lg:block");
@@ -1156,7 +1206,7 @@
       } else {
         navPanel.classList.remove("lg:hidden");
         navPanel.classList.add("lg:block");
-        bottomBar?.classList.remove("hidden");
+        bottomBar?.classList.toggle("hidden", examIsWaitingOrPaused);
         stage.className = "lg:col-span-8 xl:col-span-9 min-w-0 space-y-4";
       }
 
@@ -1164,20 +1214,27 @@
       const yearWrap = document.getElementById("year-filter-wrap");
       const shuffleWrap = document.getElementById("shuffle-wrap");
       const examCtrl = document.getElementById("exam-sidebar-controls");
+      const statusWrap = document.getElementById("status-filter-wrap");
 
       if (state.view === "exam") {
         catWrap?.classList.add("hidden");
         yearWrap.classList.add("hidden");
         shuffleWrap.classList.add("hidden");
+        statusWrap?.classList.toggle("hidden", examIsWaitingOrPaused);
         examCtrl.classList.remove("hidden");
         document.getElementById("exam-scope-select").value = state.examScope;
         document.getElementById("exam-timer").textContent = formatTime(state.examElapsedSec);
-        document.getElementById("btn-submit-exam").classList.toggle("hidden", state.examSubmitted);
-        document.getElementById("btn-restart-exam").classList.toggle("hidden", !state.examSubmitted);
+        document.getElementById("exam-paused-badge")?.classList.toggle("hidden", !(state.examStarted && state.examPaused && !state.examSubmitted));
+        document.getElementById("btn-start-exam")?.classList.toggle("hidden", state.examStarted || state.examSubmitted);
+        document.getElementById("exam-running-actions")?.classList.toggle("hidden", !state.examStarted || state.examSubmitted);
+        document.getElementById("btn-pause-exam")?.classList.toggle("hidden", state.examPaused);
+        document.getElementById("btn-resume-exam")?.classList.toggle("hidden", !state.examPaused);
+        document.getElementById("btn-restart-exam")?.classList.toggle("hidden", !state.examSubmitted);
       } else {
         catWrap?.classList.remove("hidden");
         yearWrap.classList.remove("hidden");
         shuffleWrap.classList.remove("hidden");
+        statusWrap?.classList.remove("hidden");
         examCtrl.classList.add("hidden");
         const btnShuf = document.getElementById("btn-shuffle");
         btnShuf.textContent = state.shuffled ? "ランダム出題中" : "順番どおり";
@@ -1242,6 +1299,11 @@
       const yearsInPool = YEARS.filter((y) => basePool.some((q) => q.year === y.code));
       const currentQ = getQuestionByUid(state.currentUid);
       const grid = document.getElementById("question-grid");
+
+      if (examIsWaitingOrPaused) {
+        grid.innerHTML = `<p class="text-xs text-[var(--muted-foreground)] py-2 text-center">${state.examPaused ? "一時停止中です。「再開する」を押すと問題一覧に戻れます。" : "「試験をスタートする」を押すと出題が始まります。"}</p>`;
+        return;
+      }
 
       grid.innerHTML = yearsInPool.map((y) => {
         const qs = basePool.filter((q) => q.year === y.code);
@@ -1416,8 +1478,129 @@
       `;
     }
 
+    function getExamScopeLabel(scope) {
+      if (scope === "all") return "全210問 通し模試";
+      if (scope === "public") return "公開問題 全60問（本試験相当）";
+      if (scope === "practice") return "予想問題 全150問（予想1〜3）";
+      const found = YEARS.find((y) => y.code === scope);
+      return found ? `${found.label}（${QUESTIONS.filter((q) => q.year === scope).length}問）` : "模擬試験";
+    }
+
     function renderQuestionView() {
       const stage = document.getElementById("stage");
+
+      // Exam Start Screen (before clicking Start)
+      if (state.view === "exam" && !state.examStarted && !state.examSubmitted) {
+        const examQs = getExamQuestions();
+        const aCnt = examQs.filter((q) => q.section === "A").length;
+        const bCnt = examQs.filter((q) => q.section === "B").length;
+        const scopeOptions = [
+          { value: "public", label: "公開問題 全60問（本試験相当）" },
+          { value: "R8", label: "令和8年度 公開問題（15問）" },
+          { value: "R7", label: "令和7年度 公開問題（15問）" },
+          { value: "R6", label: "令和6年度 公開問題（15問）" },
+          { value: "R5", label: "令和5年度 公開問題（15問）" },
+          { value: "P1", label: "予想問題1（50問）" },
+          { value: "P2", label: "予想問題2（50問）" },
+          { value: "P3", label: "予想問題3（50問）" },
+          { value: "practice", label: "予想問題 全150問（予想1〜3）" },
+          { value: "all", label: "全210問 通し模試" }
+        ];
+        stage.innerHTML = `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 sm:p-8 max-w-xl mx-auto space-y-6">
+            <div class="space-y-1.5">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">模擬試験モード</span>
+              <h2 class="text-xl font-bold pt-1">模擬試験の開始準備</h2>
+              <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+                試験セットを選んで「試験をスタートする」を押すと、タイマーが開始されて出題が始まります。試験中はいつでも一時停止・終了ができます。
+              </p>
+            </div>
+
+            <div class="space-y-2">
+              <label for="stage-exam-scope" class="text-xs font-semibold text-[var(--muted-foreground)]">模擬試験セット</label>
+              <select id="stage-exam-scope"
+                class="w-full px-3 py-2.5 rounded-lg text-base sm:text-sm border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+                ${scopeOptions.map((o) => `<option value="${o.value}" ${o.value === state.examScope ? "selected" : ""}>${o.label}</option>`).join("")}
+              </select>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="doc-box py-3 px-2">
+                <div class="text-[11px] text-[var(--muted-foreground)]">出題数</div>
+                <div class="text-lg font-bold font-mono">${examQs.length}問</div>
+              </div>
+              <div class="doc-box py-3 px-2">
+                <div class="text-[11px] text-[var(--muted-foreground)]">科目A / B</div>
+                <div class="text-lg font-bold font-mono">${aCnt} / ${bCnt}</div>
+              </div>
+              <div class="doc-box py-3 px-2">
+                <div class="text-[11px] text-[var(--muted-foreground)]">合格目安</div>
+                <div class="text-lg font-bold font-mono">60%</div>
+              </div>
+            </div>
+
+            <button id="btn-stage-start-exam" type="button"
+              class="w-full py-3.5 px-4 rounded-xl text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 active:scale-[0.99] transition-all">
+              ▶ 試験をスタートする
+            </button>
+          </div>
+        `;
+        document.getElementById("stage-exam-scope")?.addEventListener("change", (e) => {
+          state.examScope = e.target.value;
+          saveState();
+          render();
+        });
+        document.getElementById("btn-stage-start-exam")?.addEventListener("click", startExam);
+        return;
+      }
+
+      // Exam Paused Screen
+      if (state.view === "exam" && state.examStarted && state.examPaused && !state.examSubmitted) {
+        const examQs = getExamQuestions();
+        const answeredCount = examQs.filter((q) => Boolean(state.examAnswers[q.uid])).length;
+        stage.innerHTML = `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 sm:p-8 max-w-xl mx-auto text-center space-y-5">
+            <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[var(--warning)] text-[var(--primary-foreground)]">
+              ⏸ 一時停止中
+            </div>
+            <div class="space-y-1">
+              <h2 class="text-lg font-bold">${getExamScopeLabel(state.examScope)}</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">タイマーは停止しています。準備ができたら再開してください。</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="doc-box py-3 px-2">
+                <div class="text-[11px] text-[var(--muted-foreground)]">経過時間</div>
+                <div class="text-xl font-bold font-mono">${formatTime(state.examElapsedSec)}</div>
+              </div>
+              <div class="doc-box py-3 px-2">
+                <div class="text-[11px] text-[var(--muted-foreground)]">解答済</div>
+                <div class="text-xl font-bold font-mono">${answeredCount} / ${examQs.length}</div>
+              </div>
+            </div>
+            <div class="space-y-2.5 pt-1">
+              <button id="btn-stage-resume-exam" type="button"
+                class="w-full py-3 px-4 rounded-xl text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+                ▶ 試験を再開する
+              </button>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="btn-stage-submit-exam" type="button"
+                  class="py-2.5 px-3 rounded-lg text-xs font-bold bg-[var(--success)] text-[var(--primary-foreground)] hover:opacity-90">
+                  終了して採点する
+                </button>
+                <button id="btn-stage-abort-exam" type="button"
+                  class="py-2.5 px-3 rounded-lg text-xs font-semibold bg-[var(--content)] text-[var(--error)] border border-[var(--border)] hover:opacity-90">
+                  試験を中止する
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById("btn-stage-resume-exam")?.addEventListener("click", resumeExam);
+        document.getElementById("btn-stage-submit-exam")?.addEventListener("click", submitExam);
+        document.getElementById("btn-stage-abort-exam")?.addEventListener("click", abortExam);
+        return;
+      }
+
       const filtered = getFilteredQuestions();
 
       if (filtered.length === 0) {
@@ -1467,12 +1650,38 @@
       const nextQ = idx < filtered.length - 1 ? filtered[idx + 1] : null;
 
       let examBanner = "";
-      if (state.view === "exam" && state.examSubmitted) {
+      if (state.view === "exam" && state.examStarted && !state.examSubmitted) {
+        const examQs = getExamQuestions();
+        const answeredCount = examQs.filter((item) => Boolean(state.examAnswers[item.uid])).length;
+        examBanner = `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+              <span class="font-bold text-[var(--foreground)]">${getExamScopeLabel(state.examScope)}</span>
+              <span class="font-mono text-[var(--muted-foreground)]">経過 <strong id="exam-live-timer" class="text-[var(--foreground)]">${formatTime(state.examElapsedSec)}</strong></span>
+              <span class="font-mono text-[var(--muted-foreground)]">解答 <strong class="text-[var(--foreground)]">${answeredCount}/${examQs.length}</strong></span>
+            </div>
+            <div class="flex items-center gap-1.5 ml-auto">
+              <button id="btn-bar-pause-exam" type="button"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] hover:opacity-90 whitespace-nowrap">
+                ⏸ 一時停止
+              </button>
+              <button id="btn-bar-submit-exam" type="button"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--success)] text-[var(--primary-foreground)] hover:opacity-90 whitespace-nowrap">
+                終了・採点
+              </button>
+              <button id="btn-bar-abort-exam" type="button"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--content)] text-[var(--error)] border border-[var(--border)] hover:opacity-90 whitespace-nowrap">
+                中止
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (state.view === "exam" && state.examSubmitted) {
         const examQs = getExamQuestions();
         const totalCorrect = examQs.filter((item) => state.examAnswers[item.uid] === item.answer).length;
         const pct = Math.round((totalCorrect / examQs.length) * 100);
         const passed = pct >= 60;
-        const scopeLabel = state.examScope === "all" ? "全210問通し模試" : state.examScope === "public" ? "公開問題 全60問" : state.examScope === "practice" ? "予想問題 全150問" : (YEARS.find((y) => y.code === state.examScope)?.label || "");
+        const scopeLabel = getExamScopeLabel(state.examScope);
         examBanner = `
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
             <div class="space-y-0.5">
@@ -1486,7 +1695,7 @@
             </div>
             <button id="btn-stage-restart" type="button"
               class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90">
-              もう一度挑戦する
+              新しい模試を始める
             </button>
           </div>
         `;
@@ -1497,14 +1706,19 @@
         <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-5">
           <!-- Meta Header -->
           <div class="space-y-2 pb-3 border-b border-[var(--card-border)]">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
                 <span class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] whitespace-nowrap">
                   ${q.yearLabel} 問 ${q.num}
                 </span>
                 <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--content)] border border-[var(--border)] whitespace-nowrap">
                   科目${q.section}
                 </span>
+                ${hasPastAnswer ? `
+                  <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] whitespace-nowrap">
+                    前回解答済
+                  </span>
+                ` : ""}
               </div>
 
               <div class="shrink-0 flex items-center gap-1.5 sm:gap-2">
@@ -1533,14 +1747,7 @@
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs text-[var(--muted-foreground)]">${q.category}</span>
-              ${hasPastAnswer ? `
-                <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
-                  前回解答済
-                </span>
-              ` : ""}
-            </div>
+            <div class="text-xs text-[var(--muted-foreground)]">${q.category}</div>
           </div>
 
           <!-- Prompt -->
@@ -1737,6 +1944,9 @@
         }
       });
 
+      document.getElementById("btn-bar-pause-exam")?.addEventListener("click", pauseExam);
+      document.getElementById("btn-bar-submit-exam")?.addEventListener("click", submitExam);
+      document.getElementById("btn-bar-abort-exam")?.addEventListener("click", abortExam);
       document.getElementById("btn-finish-inline")?.addEventListener("click", submitExam);
       document.getElementById("btn-stage-restart")?.addEventListener("click", restartExam);
       document.getElementById("btn-to-summary")?.addEventListener("click", () => {
@@ -2094,13 +2304,64 @@
       document.getElementById("btn-print")?.addEventListener("click", () => window.print());
     }
 
+    function startExam() {
+      state.examAnswers = {};
+      state.examStarted = true;
+      state.examPaused = false;
+      state.examSubmitted = false;
+      state.examElapsedSec = 0;
+      state.filter = "all";
+      const examQs = getExamQuestions();
+      state.currentUid = examQs[0]?.uid || "R8-1";
+      saveState();
+      closeNavSheet();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function pauseExam() {
+      if (!state.examStarted || state.examSubmitted) return;
+      state.examPaused = true;
+      saveState();
+      closeNavSheet();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resumeExam() {
+      if (!state.examStarted || state.examSubmitted) return;
+      state.examPaused = false;
+      saveState();
+      closeNavSheet();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function submitExam() {
       const examQs = getExamQuestions();
       const unanswered = examQs.filter((q) => !state.examAnswers[q.uid]).length;
       if (unanswered > 0) {
-        if (!confirm(`未解答の問題が ${unanswered} 問あります。このまま採点してよろしいですか？`)) return;
+        if (!confirm(`未解答の問題が ${unanswered} 問あります。このまま終了して採点してよろしいですか？`)) return;
       }
+      state.examStarted = true;
+      state.examPaused = false;
       state.examSubmitted = true;
+      saveState();
+      closeNavSheet();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function abortExam() {
+      if (Object.keys(state.examAnswers).length > 0 || state.examElapsedSec > 0) {
+        if (!confirm("模擬試験を中止してスタート画面に戻ります。現在の解答状況はリセットされますがよろしいですか？")) return;
+      }
+      state.examAnswers = {};
+      state.examStarted = false;
+      state.examPaused = false;
+      state.examSubmitted = false;
+      state.examElapsedSec = 0;
+      state.filter = "all";
       saveState();
       closeNavSheet();
       render();
@@ -2109,8 +2370,11 @@
 
     function restartExam() {
       state.examAnswers = {};
+      state.examStarted = false;
+      state.examPaused = false;
       state.examSubmitted = false;
       state.examElapsedSec = 0;
+      state.filter = "all";
       const examQs = getExamQuestions();
       state.currentUid = examQs[0]?.uid || "R8-1";
       saveState();
@@ -2140,9 +2404,12 @@
     // =========================================================================
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (state.view === "exam" && btn.dataset.view !== "exam" && state.examStarted && !state.examSubmitted) {
+          state.examPaused = true;
+        }
         state.view = btn.dataset.view;
         studyViewSession = { uid: null, revealed: false, peekOnly: false, prevChoice: null };
-        if (state.view === "exam") {
+        if (state.view === "exam" && state.examStarted) {
           const examQs = getExamQuestions();
           if (!examQs.some((q) => q.uid === state.currentUid)) {
             state.currentUid = examQs[0].uid;
@@ -2213,14 +2480,16 @@
 
     document.getElementById("exam-scope-select")?.addEventListener("change", (e) => {
       const nextScope = e.target.value;
-      if (Object.keys(state.examAnswers).length > 0 && !state.examSubmitted) {
-        if (!confirm("模擬試験セットを切り替えると、現在の模擬試験の解答状況がリセットされます。よろしいですか？")) {
+      if (state.examStarted && !state.examSubmitted && (Object.keys(state.examAnswers).length > 0 || state.examElapsedSec > 0)) {
+        if (!confirm("模擬試験セットを切り替えると、現在の模擬試験の解答状況がリセットされスタート画面に戻ります。よろしいですか？")) {
           e.target.value = state.examScope;
           return;
         }
       }
       state.examScope = nextScope;
       state.examAnswers = {};
+      state.examStarted = false;
+      state.examPaused = false;
       state.examSubmitted = false;
       state.examElapsedSec = 0;
       const examQs = getExamQuestions();
@@ -2239,6 +2508,10 @@
       }
     });
 
+    document.getElementById("btn-start-exam")?.addEventListener("click", startExam);
+    document.getElementById("btn-pause-exam")?.addEventListener("click", pauseExam);
+    document.getElementById("btn-resume-exam")?.addEventListener("click", resumeExam);
+    document.getElementById("btn-abort-exam")?.addEventListener("click", abortExam);
     document.getElementById("btn-submit-exam")?.addEventListener("click", submitExam);
     document.getElementById("btn-restart-exam")?.addEventListener("click", restartExam);
 
@@ -2259,6 +2532,8 @@
         studyPrevAnswers: {},
         examScope: state.examScope,
         examAnswers: {},
+        examStarted: false,
+        examPaused: false,
         examSubmitted: false,
         examElapsedSec: 0,
         flags: {}
