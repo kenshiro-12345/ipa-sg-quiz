@@ -1,0 +1,15 @@
+{
+  "name": "ipa-sg-quiz",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SG_SYNC",
+      "id": "9ec7623b74ce4230a1a4dc1e0cc465c4"
+    }
+  ]
+}

@@ -1,27 +1,14 @@
-# 情報セキュリティマネジメント試験 公開問題集（令和5〜8年度・全60問）
+# 情報セキュリティマネジメント試験 問題集（公開60問＋予想150問＝全210問）
 
-令和5年度〜令和8年度の公開問題（全60問：科目A 48問・科目B 12問）をブラウザで解ける静的 Web アプリです。
+令和5〜8年度の公開問題（60問）および予想問題1〜3（150問）をブラウザで解ける Web アプリです。  
+Cloudflare Workers + Workers KV による端末間の進捗自動同期（`/api/sync`）と、コード／JSON ファイルによる手動バックアップに対応しています。
 
-## 公開手順（無料）
+## ディレクトリ構成
 
-### 方法1：Cloudflare Pages にドラッグ＆ドロップ（最速）
-1. [Cloudflare ダッシュボード](https://dash.cloudflare.com/) に `dmpj.jp@gmail.com` でログイン
-2. 左メニュー **Workers & Pages** → **作成** → **Pages** タブ → **アセットをアップロード**
-3. プロジェクト名（例：`sg-workbook`）を入力し、このフォルダ（`sg-workbook`）をドラッグ＆ドロップ
-4. **サイトをデプロイ** で完了（`https://sg-workbook.pages.dev` などの URL が発行されます）
+- `public/index.html` : 問題集アプリ本体（静的アセット）
+- `src/worker.js` : Cloudflare Workers（`/api/sync` で KV へ進捗を保存・取得、それ以外は `ASSETS` を配信）
+- `wrangler.jsonc` : Cloudflare Workers 設定（アプリ名 `ipa-sg-quiz`、KV バインディング `SG_SYNC`）
 
-### 方法2：GitHub（非公開リポジトリ）＋ Cloudflare Pages 連携（更新が楽）
-1. GitHub（`kenshiro-12345`）で新しい **Private** リポジトリ（例：`sg-workbook`）を作成
-2. ターミナルでこのフォルダに移動し、以下を実行：
-   ```bash
-   git init
-   git add index.html README.md
-   git commit -m "Add SG workbook (R5-R8, 60 questions)"
-   git branch -M main
-   git remote add origin https://github.com/kenshiro-12345/sg-workbook.git
-   git push -u origin main
-   ```
-3. Cloudflare ダッシュボード → **Workers & Pages** → **作成** → **Pages** → **Git に接続**
-4. `kenshiro-12345/sg-workbook` を選択し、ビルドコマンドは**空欄**、出力ディレクトリは `/`（空欄のまま）でデプロイ
+## デプロイ
 
-> 個人専用にしたい場合は、デプロイ後の Cloudflare Pages プロジェクト画面 → **設定** → **アクセス制御** から Cloudflare Access（無料枠あり）を有効にし、自分のメールアドレスのみ許可できます。
+GitHub（`kenshiro-12345/ipa-sg-quiz`）の `main` ブランチへ push すると、Cloudflare Workers が `npx wrangler deploy` で自動デプロイします。
