@@ -19,6 +19,10 @@ function sanitizePayload(raw) {
     raw.studyAnswers && typeof raw.studyAnswers === "object" && !Array.isArray(raw.studyAnswers)
       ? raw.studyAnswers
       : {};
+  const studyPrevAnswers =
+    raw.studyPrevAnswers && typeof raw.studyPrevAnswers === "object" && !Array.isArray(raw.studyPrevAnswers)
+      ? raw.studyPrevAnswers
+      : {};
   const examAnswers =
     raw.examAnswers && typeof raw.examAnswers === "object" && !Array.isArray(raw.examAnswers)
       ? raw.examAnswers
@@ -35,6 +39,7 @@ function sanitizePayload(raw) {
         ? raw.updatedAt
         : Date.now(),
     studyAnswers,
+    studyPrevAnswers,
     examScope: typeof raw.examScope === "string" ? raw.examScope.slice(0, 32) : "public",
     examAnswers,
     examSubmitted: Boolean(raw.examSubmitted),
