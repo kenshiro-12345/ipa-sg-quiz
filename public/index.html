@@ -1323,12 +1323,12 @@
         if (!revealed) return "";
         const tags = [];
         if (prevChoice === c.label) {
-          tags.push(`<span class="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">前回選択</span>`);
+          tags.push(`<span class="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] whitespace-nowrap">前回選択</span>`);
         }
         if (c.label === q.answer) {
-          tags.push(`<span class="text-xs font-bold text-[var(--success)]">✓ 正解</span>`);
+          tags.push(`<span class="text-xs font-bold text-[var(--success)] whitespace-nowrap">✓ 正解</span>`);
         } else if (selected === c.label && c.label !== q.answer) {
-          tags.push(`<span class="text-xs font-bold text-[var(--error)]">✕ あなたの解答</span>`);
+          tags.push(`<span class="text-xs font-bold text-[var(--error)] whitespace-nowrap">✕ あなたの解答</span>`);
         }
         if (tags.length === 0) return "";
         return `<span class="ml-auto shrink-0 flex flex-wrap items-center justify-end gap-1.5">${tags.join("")}</span>`;
@@ -1402,16 +1402,13 @@
         `;
       }
 
-      const gridCls = q.choiceType === "grid4" ? "grid grid-cols-2 sm:grid-cols-4 gap-2"
-        : q.choiceType === "grid2" ? "grid grid-cols-1 sm:grid-cols-2 gap-2" : "space-y-2.5 sm:space-y-2";
-
       return `
-        <div class="${gridCls}">
+        <div class="space-y-2.5 sm:space-y-2">
           ${q.choices.map((c) => `
             <button type="button" ${interactive ? `data-choice="${c.label}"` : "disabled"}
-              class="choice-btn choice-row w-full text-left flex items-start gap-3 min-h-[50px] p-3.5 sm:p-3 rounded-xl sm:rounded-lg border active:scale-[0.99] ${rowStyle(c)} ${interactive ? "cursor-pointer" : "cursor-default"}">
+              class="choice-btn choice-row w-full min-w-0 overflow-hidden text-left flex flex-wrap sm:flex-nowrap items-start gap-3 min-h-[50px] p-3.5 sm:p-3 rounded-xl sm:rounded-lg border active:scale-[0.99] ${rowStyle(c)} ${interactive ? "cursor-pointer" : "cursor-default"}">
               <span class="shrink-0 inline-flex items-center justify-center w-8 h-8 sm:w-7 sm:h-7 rounded-lg sm:rounded-md text-xs font-bold border ${badgeClass(c)}">${c.label}</span>
-              <span class="text-[15px] sm:text-sm leading-relaxed pt-0.5 ${c.mono ? "font-mono font-semibold" : ""}">${c.text}</span>
+              <span class="flex-1 min-w-0 break-words text-[15px] sm:text-sm leading-relaxed pt-0.5 ${c.mono ? "font-mono font-semibold" : ""}">${c.text}</span>
               ${statusTag(c)}
             </button>
           `).join("")}
