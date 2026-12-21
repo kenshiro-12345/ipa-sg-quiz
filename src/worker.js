@@ -27,6 +27,9 @@ function sanitizePayload(raw) {
     raw.examAnswers && typeof raw.examAnswers === "object" && !Array.isArray(raw.examAnswers)
       ? raw.examAnswers
       : {};
+  const examRandomUids = Array.isArray(raw.examRandomUids)
+    ? raw.examRandomUids.filter((id) => typeof id === "string").slice(0, 210)
+    : [];
   const flags =
     raw.flags && typeof raw.flags === "object" && !Array.isArray(raw.flags)
       ? raw.flags
@@ -40,8 +43,9 @@ function sanitizePayload(raw) {
         : Date.now(),
     studyAnswers,
     studyPrevAnswers,
-    examScope: typeof raw.examScope === "string" ? raw.examScope.slice(0, 32) : "public",
+    examScope: typeof raw.examScope === "string" ? raw.examScope.slice(0, 32) : "randomA48",
     examAnswers,
+    examRandomUids,
     examSubmitted: Boolean(raw.examSubmitted),
     examElapsedSec:
       typeof raw.examElapsedSec === "number" && Number.isFinite(raw.examElapsedSec)

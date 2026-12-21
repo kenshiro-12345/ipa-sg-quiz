@@ -299,6 +299,7 @@
             <label for="exam-scope-select" class="text-xs font-medium text-[var(--muted-foreground)]">模擬試験セット</label>
             <select id="exam-scope-select"
               class="w-full px-2.5 py-2 lg:py-1.5 rounded-lg text-base lg:text-xs border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+              <option value="randomA48">科目A 48問ランダム</option>
               <option value="public">公開問題 全60問（本試験相当）</option>
               <option value="R8">令和8年度 公開問題（15問）</option>
               <option value="R7">令和7年度 公開問題（15問）</option>
@@ -744,8 +745,10 @@
         summaryYearFilter: "all",
         studyAnswers: {},
         studyPrevAnswers: {},
-        examScope: "public",
+        examScope: "randomA48",
+        examDefaultMigratedV2: true,
         examAnswers: {},
+        examRandomUids: [],
         examStarted: false,
         examPaused: false,
         examSubmitted: false,
@@ -759,6 +762,10 @@
           const merged = { ...defaults, ...parsed };
           if (typeof parsed.examStarted !== "boolean") {
             merged.examStarted = Boolean(merged.examSubmitted || Object.keys(merged.examAnswers || {}).length > 0);
+          }
+          if (!parsed.examDefaultMigratedV2 && !merged.examStarted && !merged.examSubmitted) {
+            merged.examScope = "randomA48";
+            merged.examDefaultMigratedV2 = true;
           }
           if (merged.examStarted && !merged.examSubmitted) {
             merged.examPaused = true;
@@ -823,8 +830,9 @@
         updatedAt: state.updatedAt || Date.now(),
         studyAnswers: state.studyAnswers || {},
         studyPrevAnswers: state.studyPrevAnswers || {},
-        examScope: state.examScope || "public",
+        examScope: state.examScope || "randomA48",
         examAnswers: state.examAnswers || {},
+        examRandomUids: Array.isArray(state.examRandomUids) ? state.examRandomUids : [],
         examSubmitted: Boolean(state.examSubmitted),
         examElapsedSec: state.examElapsedSec || 0,
         flags: state.flags || {}
@@ -863,6 +871,7 @@
         state.flags = { ...(data.flags || {}) };
         state.examScope = data.examScope || state.examScope;
         state.examAnswers = { ...(data.examAnswers || {}) };
+        state.examRandomUids = Array.isArray(data.examRandomUids) ? [...data.examRandomUids] : [];
         state.examSubmitted = Boolean(data.examSubmitted);
         state.examElapsedSec = Number(data.examElapsedSec || 0);
         state.examStarted = Boolean(state.examSubmitted || Object.keys(state.examAnswers).length > 0);
@@ -878,6 +887,9 @@
         if (data.examAnswers && Object.keys(data.examAnswers).length > Object.keys(state.examAnswers || {}).length) {
           state.examScope = data.examScope || state.examScope;
           state.examAnswers = { ...(state.examAnswers || {}), ...(data.examAnswers || {}) };
+          if (Array.isArray(data.examRandomUids) && data.examRandomUids.length > 0) {
+            state.examRandomUids = [...data.examRandomUids];
+          }
           state.examSubmitted = Boolean(state.examSubmitted || data.examSubmitted);
           state.examElapsedSec = Math.max(state.examElapsedSec || 0, Number(data.examElapsedSec || 0));
           state.examStarted = Boolean(state.examSubmitted || Object.keys(state.examAnswers).length > 0);
@@ -1061,10 +1073,25 @@
       return QUESTIONS.find((q) => q.uid === uid) || QUESTIONS[0];
     }
 
+    function generateRandomSectionAUids(count = 48) {
+      const uids = QUESTIONS.filter((q) => q.section === "A").map((q) => q.uid);
+      for (let i = uids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [uids[i], uids[j]] = [uids[j], uids[i]];
+      }
+      return uids.slice(0, Math.min(count, uids.length));
+    }
+
     function getExamQuestions() {
       if (state.examScope === "all") return QUESTIONS;
       if (state.examScope === "public") return QUESTIONS.filter((q) => ["R8", "R7", "R6", "R5"].includes(q.year));
       if (state.examScope === "practice") return QUESTIONS.filter((q) => ["P1", "P2", "P3"].includes(q.year));
+      if (state.examScope === "randomA48") {
+        const uids = Array.isArray(state.examRandomUids) ? state.examRandomUids : [];
+        const picked = uids.map((uid) => QUESTIONS.find((q) => q.uid === uid)).filter(Boolean);
+        if (picked.length > 0) return picked;
+        return QUESTIONS.filter((q) => q.section === "A").slice(0, 48);
+      }
       return QUESTIONS.filter((q) => q.year === state.examScope);
     }
 
@@ -1364,51 +1391,70 @@
         return;
       }
 
-      grid.innerHTML = yearsInPool.map((y) => {
-        const qs = basePool.filter((q) => q.year === y.code);
-        const isOpen = yearsInPool.length === 1 || currentQ.year === y.code;
+      const renderNavButtons = (qs, useSequentialNum = false) => qs.map((q, i) => {
+        const inFilter = filteredSet.has(q.uid);
+        const isCurrent = q.uid === state.currentUid;
+        const ans = answers[q.uid];
+        const graded = state.view === "exam" ? state.examSubmitted : Boolean(ans);
+        const flagged = Boolean(state.flags[q.uid]);
+
+        let statusClass = "bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]";
+        if (ans) {
+          if (graded) {
+            statusClass = ans === q.answer
+              ? "bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]"
+              : "bg-[var(--error)] text-[var(--primary-foreground)] border-[var(--error)]";
+          } else {
+            statusClass = "bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--primary)]";
+          }
+        }
+        const ringClass = isCurrent ? "ring-2 ring-[var(--primary)] ring-offset-1 ring-offset-[var(--card)]" : "";
+        const dimClass = inFilter ? "" : "opacity-30";
+
         return `
-          <details ${isOpen ? "open" : ""} class="group rounded-lg border border-[var(--card-border)] bg-[var(--content)]/40 p-2">
+          <button type="button" data-uid="${q.uid}"
+            class="q-nav-btn relative h-10 lg:h-8 rounded-lg lg:rounded-md text-xs font-mono font-bold border transition-all ${statusClass} ${ringClass} ${dimClass}">
+            ${useSequentialNum ? i + 1 : q.num}
+            ${flagged ? `<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[var(--warning)] border border-[var(--card)]" title="要復習"></span>` : ""}
+          </button>
+        `;
+      }).join("");
+
+      if (state.view === "exam" && state.examScope === "randomA48") {
+        grid.innerHTML = `
+          <details open class="group rounded-lg border border-[var(--card-border)] bg-[var(--content)]/40 p-2">
             <summary class="cursor-pointer list-none text-xs font-bold text-[var(--foreground)] flex items-center justify-between select-none">
               <span class="inline-flex items-center gap-1.5">
                 <span class="text-[10px] text-[var(--muted-foreground)] transition-transform group-open:rotate-90">▶</span>
-                ${y.label}
+                科目A ランダム48問
               </span>
-              <span class="font-mono font-normal text-[var(--muted-foreground)]">${qs.filter((q) => Boolean(answers[q.uid])).length}/${qs.length}</span>
+              <span class="font-mono font-normal text-[var(--muted-foreground)]">${basePool.filter((q) => Boolean(answers[q.uid])).length}/${basePool.length}</span>
             </summary>
             <div class="grid grid-cols-5 gap-1.5 pt-2">
-              ${qs.map((q) => {
-                const inFilter = filteredSet.has(q.uid);
-                const isCurrent = q.uid === state.currentUid;
-                const ans = answers[q.uid];
-                const graded = state.view === "exam" ? state.examSubmitted : Boolean(ans);
-                const flagged = Boolean(state.flags[q.uid]);
-
-                let statusClass = "bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]";
-                if (ans) {
-                  if (graded) {
-                    statusClass = ans === q.answer
-                      ? "bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]"
-                      : "bg-[var(--error)] text-[var(--primary-foreground)] border-[var(--error)]";
-                  } else {
-                    statusClass = "bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--primary)]";
-                  }
-                }
-                const ringClass = isCurrent ? "ring-2 ring-[var(--primary)] ring-offset-1 ring-offset-[var(--card)]" : "";
-                const dimClass = inFilter ? "" : "opacity-30";
-
-                return `
-                  <button type="button" data-uid="${q.uid}"
-                    class="q-nav-btn relative h-10 lg:h-8 rounded-lg lg:rounded-md text-xs font-mono font-bold border transition-all ${statusClass} ${ringClass} ${dimClass}">
-                    ${q.num}
-                    ${flagged ? `<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[var(--warning)] border border-[var(--card)]" title="要復習"></span>` : ""}
-                  </button>
-                `;
-              }).join("")}
+              ${renderNavButtons(basePool, true)}
             </div>
           </details>
         `;
-      }).join("");
+      } else {
+        grid.innerHTML = yearsInPool.map((y) => {
+          const qs = basePool.filter((q) => q.year === y.code);
+          const isOpen = yearsInPool.length === 1 || currentQ.year === y.code;
+          return `
+            <details ${isOpen ? "open" : ""} class="group rounded-lg border border-[var(--card-border)] bg-[var(--content)]/40 p-2">
+              <summary class="cursor-pointer list-none text-xs font-bold text-[var(--foreground)] flex items-center justify-between select-none">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="text-[10px] text-[var(--muted-foreground)] transition-transform group-open:rotate-90">▶</span>
+                  ${y.label}
+                </span>
+                <span class="font-mono font-normal text-[var(--muted-foreground)]">${qs.filter((q) => Boolean(answers[q.uid])).length}/${qs.length}</span>
+              </summary>
+              <div class="grid grid-cols-5 gap-1.5 pt-2">
+                ${renderNavButtons(qs, false)}
+              </div>
+            </details>
+          `;
+        }).join("");
+      }
 
       grid.querySelectorAll(".q-nav-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1540,6 +1586,7 @@
     function getExamScopeLabel(scope) {
       if (scope === "all") return "全210問 通し模試";
       if (scope === "public") return "公開問題 全60問（本試験相当）";
+      if (scope === "randomA48") return "科目A 48問ランダム";
       if (scope === "practice") return "予想問題 全150問（予想1〜3）";
       const found = YEARS.find((y) => y.code === scope);
       return found ? `${found.label}（${QUESTIONS.filter((q) => q.year === scope).length}問）` : "模擬試験";
@@ -1554,6 +1601,7 @@
         const aCnt = examQs.filter((q) => q.section === "A").length;
         const bCnt = examQs.filter((q) => q.section === "B").length;
         const scopeOptions = [
+          { value: "randomA48", label: "科目A 48問ランダム" },
           { value: "public", label: "公開問題 全60問（本試験相当）" },
           { value: "R8", label: "令和8年度 公開問題（15問）" },
           { value: "R7", label: "令和7年度 公開問題（15問）" },
@@ -1768,11 +1816,16 @@
             <div class="flex items-start justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
                 <span class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] whitespace-nowrap">
-                  ${q.yearLabel} 問 ${q.num}
+                  ${state.view === "exam" && state.examScope === "randomA48" ? `科目A模試 問 ${getExamQuestions().findIndex((item) => item.uid === q.uid) + 1}` : `${q.yearLabel} 問 ${q.num}`}
                 </span>
                 <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--content)] border border-[var(--border)] whitespace-nowrap">
                   科目${q.section}
                 </span>
+                ${state.view === "exam" && state.examScope === "randomA48" && state.examSubmitted ? `
+                  <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)] whitespace-nowrap">
+                    出典：${q.yearLabel} 問${q.num}
+                  </span>
+                ` : ""}
                 ${hasPastAnswer ? `
                   <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] whitespace-nowrap">
                     前回解答済
@@ -2086,7 +2139,7 @@
                 <div class="doc-box py-2 px-3 flex justify-between"><span>科目B</span><strong class="font-mono">${examStats.bCorrect}/${examStats.bTotal}</strong></div>
               </div>
             ` : `
-              <p class="text-sm text-[var(--muted-foreground)] py-3">公開問題60問（本試験相当）・年度別15問・予想問題各50問で実力を測れます。</p>
+              <p class="text-sm text-[var(--muted-foreground)] py-3">公開問題60問（本試験相当）・科目A 48問ランダム・年度別15問・予想問題各50問で実力を測れます。</p>
               <button id="btn-go-exam" type="button"
                 class="px-4 py-2 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
                 模擬試験を始める
@@ -2365,6 +2418,7 @@
 
     function startExam() {
       state.examAnswers = {};
+      state.examRandomUids = state.examScope === "randomA48" ? generateRandomSectionAUids(48) : [];
       state.examStarted = true;
       state.examPaused = false;
       state.examSubmitted = false;
@@ -2416,6 +2470,7 @@
         if (!confirm("模擬試験を中止してスタート画面に戻ります。現在の解答状況はリセットされますがよろしいですか？")) return;
       }
       state.examAnswers = {};
+      state.examRandomUids = [];
       state.examStarted = false;
       state.examPaused = false;
       state.examSubmitted = false;
@@ -2429,6 +2484,7 @@
 
     function restartExam() {
       state.examAnswers = {};
+      state.examRandomUids = [];
       state.examStarted = false;
       state.examPaused = false;
       state.examSubmitted = false;
@@ -2580,6 +2636,7 @@
       }
       state.examScope = nextScope;
       state.examAnswers = {};
+      state.examRandomUids = [];
       state.examStarted = false;
       state.examPaused = false;
       state.examSubmitted = false;
@@ -2622,8 +2679,10 @@
         summaryYearFilter: "all",
         studyAnswers: {},
         studyPrevAnswers: {},
-        examScope: state.examScope,
+        examScope: "randomA48",
+        examDefaultMigratedV2: true,
         examAnswers: {},
+        examRandomUids: [],
         examStarted: false,
         examPaused: false,
         examSubmitted: false,
