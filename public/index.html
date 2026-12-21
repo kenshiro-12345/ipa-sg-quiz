@@ -120,7 +120,7 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
   <div id="app" class="max-w-5xl mx-auto px-2.5 sm:px-6 pt-2.5 sm:pt-6 pb-24 lg:pb-8 space-y-3 sm:space-y-4">
     <!-- Header -->
-    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-5 space-y-2.5 sm:space-y-3 no-print">
+    <header id="app-header" class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2 sm:p-5 space-y-1.5 sm:space-y-3 no-print">
       <div class="flex items-center justify-between gap-2">
         <div class="min-w-0">
           <div class="hidden sm:flex flex-wrap items-center gap-2 mb-1">
@@ -129,57 +129,96 @@
             </span>
             <span class="text-xs text-[var(--muted-foreground)]">全210問（公開60問＋予想150問）</span>
           </div>
-          <h1 class="text-base sm:text-xl font-bold tracking-tight truncate">
-            <span class="sm:hidden">SG問題集 <span class="text-xs font-normal text-[var(--muted-foreground)]">全210問</span></span>
+          <h1 class="text-sm sm:text-xl font-bold tracking-tight truncate flex items-center gap-1.5">
+            <span class="sm:hidden">SG問題集</span>
+            <button id="mobile-mode-pill" type="button"
+              class="sm:hidden inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+              一問一答
+            </button>
             <span class="hidden sm:inline">情報セキュリティマネジメント試験 問題集</span>
           </h1>
         </div>
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+
+        <!-- Mobile Unified Menu Toggle -->
+        <button id="btn-mobile-menu" type="button" aria-expanded="false" aria-controls="mobile-header-menu"
+          class="sm:hidden relative inline-flex items-center gap-1 h-7 px-2.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] active:scale-95 transition-transform shrink-0">
+          <svg id="mobile-menu-icon-open" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="mobile-menu-icon-close" class="hidden w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+          <span>メニュー</span>
+          <span id="sync-dot-mobile" class="hidden absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[var(--success)] border border-[var(--card)]"></span>
+        </button>
+
+        <!-- Desktop Action Buttons -->
+        <div class="hidden sm:flex items-center gap-2 shrink-0">
           <button id="btn-sync-modal" type="button" title="進捗の保存・復元・同期"
-            class="relative inline-flex items-center justify-center gap-1.5 min-w-[36px] h-9 px-2 sm:px-2.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">
-            <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            class="relative inline-flex items-center justify-center gap-1.5 min-w-[36px] h-9 px-2.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
             </svg>
-            <span class="hidden sm:inline">保存・同期</span>
+            <span>保存・同期</span>
             <span id="sync-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[var(--success)] border border-[var(--card)]"></span>
           </button>
           <button id="btn-theme" type="button" title="ライト／ダーク切替"
-            class="inline-flex items-center justify-center gap-1.5 min-w-[36px] h-9 px-2 sm:px-2.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">
+            class="inline-flex items-center justify-center gap-1.5 min-w-[36px] h-9 px-2.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">
             <span id="theme-icon">🌙</span>
-            <span class="hidden sm:inline" id="theme-label">ダーク</span>
+            <span id="theme-label">ダーク</span>
           </button>
           <button id="btn-reset" type="button" title="記録リセット"
-            class="inline-flex items-center justify-center gap-1.5 min-w-[36px] h-9 px-2 sm:px-3 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">
-            <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            class="inline-flex items-center justify-center gap-1.5 min-w-[36px] h-9 px-3 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
-            <span class="hidden sm:inline">記録リセット</span>
+            <span>記録リセット</span>
           </button>
         </div>
       </div>
 
-      <!-- Mode Tabs & Stats -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 pt-2 border-t border-[var(--card-border)]">
-        <div class="grid grid-cols-4 sm:flex items-center gap-1 sm:gap-1.5" role="tablist">
-          <button data-view="study" role="tab" class="tab-btn px-1.5 sm:px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-center transition-colors">
-            <span class="sm:hidden">一問一答</span>
-            <span class="hidden sm:inline">一問一答（即時解説）</span>
+      <!-- Mobile Collapsible Menu (Tabs + Actions bundled) -->
+      <div id="mobile-header-menu" class="hidden sm:hidden pt-2 border-t border-[var(--card-border)] space-y-2">
+        <div class="grid grid-cols-4 gap-1" role="tablist">
+          <button data-view="study" role="tab" class="tab-btn px-1.5 py-2 rounded-lg text-xs font-semibold text-center transition-colors">一問一答</button>
+          <button data-view="exam" role="tab" class="tab-btn px-1.5 py-2 rounded-lg text-xs font-semibold text-center transition-colors">模試</button>
+          <button data-view="summary" role="tab" class="tab-btn px-1.5 py-2 rounded-lg text-xs font-semibold text-center transition-colors">成績</button>
+          <button data-view="all" role="tab" class="tab-btn px-1.5 py-2 rounded-lg text-xs font-semibold text-center transition-colors">一覧</button>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button id="btn-sync-modal-mobile" type="button"
+            class="relative inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+            <span>保存・同期</span>
+            <span id="sync-dot-menu" class="hidden w-2 h-2 rounded-full bg-[var(--success)]"></span>
           </button>
-          <button data-view="exam" role="tab" class="tab-btn px-1.5 sm:px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-center transition-colors">
-            <span class="sm:hidden">模試</span>
-            <span class="hidden sm:inline">模擬試験モード</span>
+          <button id="btn-theme-mobile" type="button"
+            class="inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+            <span id="theme-icon-mobile">🌙</span>
+            <span id="theme-label-mobile">ダーク</span>
           </button>
-          <button data-view="summary" role="tab" class="tab-btn px-1.5 sm:px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-center transition-colors">
-            <span class="sm:hidden">成績</span>
-            <span class="hidden sm:inline">成績・分野分析</span>
-          </button>
-          <button data-view="all" role="tab" class="tab-btn px-1.5 sm:px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-center transition-colors">
-            <span class="sm:hidden">一覧</span>
-            <span class="hidden sm:inline">全問・解説一覧</span>
+          <button id="btn-reset-mobile" type="button"
+            class="inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--error)]">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>リセット</span>
           </button>
         </div>
+      </div>
 
-        <div id="header-stats" class="flex flex-wrap items-center justify-between sm:justify-end gap-x-3 gap-y-1 text-xs tabular-nums text-[var(--muted-foreground)]"></div>
+      <!-- Mode Tabs (Desktop) & Stats -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3 sm:pt-2 sm:border-t sm:border-[var(--card-border)]">
+        <div class="hidden sm:flex items-center gap-1.5" role="tablist">
+          <button data-view="study" role="tab" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-center transition-colors">一問一答（即時解説）</button>
+          <button data-view="exam" role="tab" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-center transition-colors">模擬試験モード</button>
+          <button data-view="summary" role="tab" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-center transition-colors">成績・分野分析</button>
+          <button data-view="all" role="tab" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-center transition-colors">全問・解説一覧</button>
+        </div>
+
+        <div id="header-stats" class="flex flex-wrap items-center justify-between sm:justify-end gap-x-3 gap-y-0.5 text-[11px] sm:text-xs tabular-nums text-[var(--muted-foreground)]"></div>
       </div>
     </header>
 
@@ -903,7 +942,12 @@
       const key = getSyncKey();
       const input = document.getElementById("input-sync-key");
       const badge = document.getElementById("cloud-sync-badge");
-      const dot = document.getElementById("sync-dot");
+      const dots = [
+        document.getElementById("sync-dot"),
+        document.getElementById("sync-dot-mobile"),
+        document.getElementById("sync-dot-menu")
+      ];
+      const setSyncDots = (show) => dots.forEach((d) => d?.classList.toggle("hidden", !show));
       const btnUrl = document.getElementById("btn-copy-sync-url");
       const btnClear = document.getElementById("btn-clear-sync-key");
       const note = document.getElementById("cloud-sync-note");
@@ -918,26 +962,26 @@
           badge.className = "text-[11px] font-semibold px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]";
         }
         if (note) note.textContent = "ローカルファイル（file://）で開いているため、下の「コピー＆ペースト」または「JSONファイル」で引き継げます。公開URL＋Cloudflare KV設定後に自動同期が利用できます。";
-        dot?.classList.add("hidden");
+        setSyncDots(false);
       } else if (cloudSyncAvailable === false) {
         if (badge) {
           badge.textContent = "サーバー未接続";
           badge.className = "text-[11px] font-semibold px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--warning)]";
         }
         if (note) note.textContent = "現在このサイトは静的HTMLのみで稼働中のため自動同期APIが未設定です。下の「コピー＆ペースト」または「JSONファイル」をご利用ください（Cloudflare KV を紐づけると自動同期が有効になります）。";
-        dot?.classList.add("hidden");
+        setSyncDots(false);
       } else if (key) {
         if (badge) {
           badge.textContent = lastSyncedLabel ? `同期済 ${lastSyncedLabel}` : "自動同期ON";
           badge.className = "text-[11px] font-semibold px-2 py-0.5 rounded bg-[var(--success)] text-[var(--primary-foreground)]";
         }
-        dot?.classList.remove("hidden");
+        setSyncDots(true);
       } else {
         if (badge) {
           badge.textContent = "未設定";
           badge.className = "text-[11px] font-semibold px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]";
         }
-        dot?.classList.add("hidden");
+        setSyncDots(false);
       }
     }
 
@@ -1141,7 +1185,22 @@
       document.body.style.overflow = "";
     }
 
+    function setMobileMenuOpen(open) {
+      const menu = document.getElementById("mobile-header-menu");
+      const btn = document.getElementById("btn-mobile-menu");
+      const iconOpen = document.getElementById("mobile-menu-icon-open");
+      const iconClose = document.getElementById("mobile-menu-icon-close");
+      menu?.classList.toggle("hidden", !open);
+      btn?.setAttribute("aria-expanded", open ? "true" : "false");
+      iconOpen?.classList.toggle("hidden", open);
+      iconClose?.classList.toggle("hidden", !open);
+    }
+
     function renderHeader() {
+      const modeNames = { study: "一問一答", exam: "模試", summary: "成績", all: "一覧" };
+      const pill = document.getElementById("mobile-mode-pill");
+      if (pill) pill.textContent = modeNames[state.view] || "一問一答";
+
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         const active = btn.dataset.view === state.view;
         btn.className = `tab-btn px-1.5 sm:px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-center transition-colors ${
@@ -2416,8 +2475,41 @@
           }
         }
         saveState();
+        setMobileMenuOpen(false);
         render();
       });
+    });
+
+    document.getElementById("btn-mobile-menu")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const menu = document.getElementById("mobile-header-menu");
+      setMobileMenuOpen(menu?.classList.contains("hidden"));
+    });
+
+    document.getElementById("mobile-mode-pill")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const menu = document.getElementById("mobile-header-menu");
+      setMobileMenuOpen(menu?.classList.contains("hidden"));
+    });
+
+    document.addEventListener("click", (e) => {
+      const header = document.getElementById("app-header");
+      const menu = document.getElementById("mobile-header-menu");
+      if (menu && !menu.classList.contains("hidden") && header && !header.contains(e.target)) {
+        setMobileMenuOpen(false);
+      }
+    });
+
+    document.getElementById("btn-sync-modal-mobile")?.addEventListener("click", () => {
+      setMobileMenuOpen(false);
+      openSyncModal();
+    });
+    document.getElementById("btn-theme-mobile")?.addEventListener("click", () => {
+      document.getElementById("btn-theme")?.click();
+    });
+    document.getElementById("btn-reset-mobile")?.addEventListener("click", () => {
+      setMobileMenuOpen(false);
+      document.getElementById("btn-reset")?.click();
     });
 
     document.querySelectorAll(".cat-chip").forEach((btn) => {
@@ -2547,8 +2639,12 @@
       const isDark = document.documentElement.classList.contains("dark");
       const icon = document.getElementById("theme-icon");
       const label = document.getElementById("theme-label");
+      const iconM = document.getElementById("theme-icon-mobile");
+      const labelM = document.getElementById("theme-label-mobile");
       if (icon) icon.textContent = isDark ? "☀️" : "🌙";
       if (label) label.textContent = isDark ? "ライト" : "ダーク";
+      if (iconM) iconM.textContent = isDark ? "☀️" : "🌙";
+      if (labelM) labelM.textContent = isDark ? "ライト" : "ダーク";
     }
 
     document.getElementById("btn-theme")?.addEventListener("click", () => {
