@@ -139,26 +139,73 @@
           </h1>
         </div>
 
-        <!-- Mobile Mode Menu Toggle -->
+        <!-- Mobile Unified Menu Toggle -->
         <button id="btn-mobile-menu" type="button" aria-expanded="false" aria-controls="mobile-header-menu"
-          class="sm:hidden inline-flex items-center gap-1 h-7 px-2.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] active:scale-95 transition-transform shrink-0">
+          class="sm:hidden relative inline-flex items-center gap-1 h-7 px-2.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] active:scale-95 transition-transform shrink-0">
           <svg id="mobile-menu-icon-open" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
           <svg id="mobile-menu-icon-close" class="hidden w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
-          <span>モード</span>
+          <span>メニュー</span>
+          <span id="sync-dot-mobile" class="hidden absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[var(--success)] border border-[var(--card)]"></span>
         </button>
+
+        <!-- Desktop Action Buttons -->
+        <div class="hidden sm:flex items-center gap-2 shrink-0">
+          <button id="btn-sync-modal" type="button" title="進捗の保存・復元・同期"
+            class="relative inline-flex items-center justify-center gap-1.5 min-w-[36px] h-9 px-2.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+            <span>保存・同期</span>
+            <span id="sync-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[var(--success)] border border-[var(--card)]"></span>
+          </button>
+          <button id="btn-theme" type="button" title="ライト／ダーク切替"
+            class="inline-flex items-center justify-center gap-1.5 min-w-[36px] h-9 px-2.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-label">ダーク</span>
+          </button>
+          <button id="btn-reset" type="button" title="記録リセット"
+            class="inline-flex items-center justify-center gap-1.5 min-w-[36px] h-9 px-3 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>記録リセット</span>
+          </button>
+        </div>
       </div>
 
-      <!-- Mobile Collapsible Mode Switcher -->
-      <div id="mobile-header-menu" class="hidden sm:hidden pt-2 border-t border-[var(--card-border)]">
+      <!-- Mobile Collapsible Menu (Tabs + Actions bundled) -->
+      <div id="mobile-header-menu" class="hidden sm:hidden pt-2 border-t border-[var(--card-border)] space-y-2">
         <div class="grid grid-cols-4 gap-1" role="tablist">
           <button data-view="study" role="tab" class="tab-btn px-1.5 py-2 rounded-lg text-xs font-semibold text-center transition-colors">一問一答</button>
           <button data-view="exam" role="tab" class="tab-btn px-1.5 py-2 rounded-lg text-xs font-semibold text-center transition-colors">模試</button>
           <button data-view="summary" role="tab" class="tab-btn px-1.5 py-2 rounded-lg text-xs font-semibold text-center transition-colors">成績</button>
           <button data-view="all" role="tab" class="tab-btn px-1.5 py-2 rounded-lg text-xs font-semibold text-center transition-colors">一覧</button>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button id="btn-sync-modal-mobile" type="button"
+            class="relative inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+            <span>保存・同期</span>
+            <span id="sync-dot-menu" class="hidden w-2 h-2 rounded-full bg-[var(--success)]"></span>
+          </button>
+          <button id="btn-theme-mobile" type="button"
+            class="inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+            <span id="theme-icon-mobile">🌙</span>
+            <span id="theme-label-mobile">ダーク</span>
+          </button>
+          <button id="btn-reset-mobile" type="button"
+            class="inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--error)]">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>リセット</span>
+          </button>
         </div>
       </div>
 
@@ -316,32 +363,8 @@
       <main id="stage" class="lg:col-span-8 xl:col-span-9 min-w-0 space-y-4"></main>
     </div>
 
-    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3 no-print">
-      <div class="grid grid-cols-3 sm:flex sm:items-center sm:justify-center gap-2">
-        <button id="btn-sync-modal" type="button" title="進捗の保存・復元・同期"
-          class="relative inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-          </svg>
-          <span class="whitespace-nowrap">保存・同期</span>
-          <span id="sync-dot" class="hidden w-2 h-2 rounded-full bg-[var(--success)] shrink-0"></span>
-        </button>
-        <button id="btn-theme" type="button" title="ライト／ダーク切替"
-          class="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
-          <span id="theme-icon">🌙</span>
-          <span id="theme-label" class="whitespace-nowrap">ダーク</span>
-        </button>
-        <button id="btn-reset" type="button" title="記録リセット"
-          class="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--error)] hover:border-[var(--error)] transition-colors">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
-          <span class="whitespace-nowrap">リセット</span>
-        </button>
-      </div>
-      <div class="text-center text-[11px] sm:text-xs text-[var(--muted-foreground)] pt-2.5 border-t border-[var(--card-border)]">
-        収録：IPA 公開問題（令和5〜8年度・60問）＋ 情報セキュリティマネジメント 予想問題1〜3（150問）
-      </div>
+    <footer class="text-center text-xs text-[var(--muted-foreground)] py-3 border-t border-[var(--card-border)]">
+      収録：IPA 公開問題（令和5〜8年度・60問）＋ 情報セキュリティマネジメント 予想問題1〜3（150問）
     </footer>
   </div>
 
@@ -919,8 +942,12 @@
       const key = getSyncKey();
       const input = document.getElementById("input-sync-key");
       const badge = document.getElementById("cloud-sync-badge");
-      const dot = document.getElementById("sync-dot");
-      const setSyncDots = (show) => dot?.classList.toggle("hidden", !show);
+      const dots = [
+        document.getElementById("sync-dot"),
+        document.getElementById("sync-dot-mobile"),
+        document.getElementById("sync-dot-menu")
+      ];
+      const setSyncDots = (show) => dots.forEach((d) => d?.classList.toggle("hidden", !show));
       const btnUrl = document.getElementById("btn-copy-sync-url");
       const btnClear = document.getElementById("btn-clear-sync-key");
       const note = document.getElementById("cloud-sync-note");
@@ -2473,6 +2500,18 @@
       }
     });
 
+    document.getElementById("btn-sync-modal-mobile")?.addEventListener("click", () => {
+      setMobileMenuOpen(false);
+      openSyncModal();
+    });
+    document.getElementById("btn-theme-mobile")?.addEventListener("click", () => {
+      document.getElementById("btn-theme")?.click();
+    });
+    document.getElementById("btn-reset-mobile")?.addEventListener("click", () => {
+      setMobileMenuOpen(false);
+      document.getElementById("btn-reset")?.click();
+    });
+
     document.querySelectorAll(".cat-chip").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.categoryFilter = btn.dataset.cat;
@@ -2600,8 +2639,12 @@
       const isDark = document.documentElement.classList.contains("dark");
       const icon = document.getElementById("theme-icon");
       const label = document.getElementById("theme-label");
+      const iconM = document.getElementById("theme-icon-mobile");
+      const labelM = document.getElementById("theme-label-mobile");
       if (icon) icon.textContent = isDark ? "☀️" : "🌙";
       if (label) label.textContent = isDark ? "ライト" : "ダーク";
+      if (iconM) iconM.textContent = isDark ? "☀️" : "🌙";
+      if (labelM) labelM.textContent = isDark ? "ライト" : "ダーク";
     }
 
     document.getElementById("btn-theme")?.addEventListener("click", () => {
